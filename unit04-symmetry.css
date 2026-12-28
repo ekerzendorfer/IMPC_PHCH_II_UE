@@ -1,0 +1,712 @@
+/* Keep C1 styles local to the pair task and its companion. */
+#c1,
+#symmetry {
+  --edge: var(--stroke);
+  --dark: #12233d;
+  --teal: #086c61;
+  --green: #e9f5f1;
+  --rust: #994518;
+  --warm: #fff4e5;
+  --tone: var(--rust);
+  --light: var(--warm);
+}
+#symmetry {
+  --tone: var(--teal);
+  --light: #e9f5f1;
+}
+#release-form {
+  margin-top: 1.06rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #53677e;
+  color: #f0f5ff;
+  font-size: 0.91rem;
+}
+#release-form input {
+  width: min(100%, 14.5rem);
+}
+#status-inclass {
+  margin-left: auto;
+  color: #c2dcec;
+  font-size: 0.88rem;
+}
+#release-status {
+  font-size: 0.92rem;
+  margin: 0.48rem 0 0;
+}
+#release-status:empty {
+  display: none;
+}
+#release-status a {
+  font-weight: 650;
+}
+#c1 .lock-note {
+  padding: 0.95rem 0 0;
+  margin-top: 0.95rem;
+  border-top: 1px solid var(--stroke);
+}
+#c1 .lock-note a {
+  font-weight: 650;
+  white-space: nowrap;
+}
+#c1 .solution {
+  --tone: var(--teal);
+  --light: #eef8f5;
+  background: white;
+}
+#c1 .solution summary {
+  background: var(--light);
+  color: var(--teal);
+}
+#c1 .solution h3 {
+  margin-top: 0.95rem;
+}
+#c1 .solution .keyBoard h3 {
+  margin-top: 0.72rem;
+}
+#c1 .solution .answers {
+  margin: 0.8rem 0;
+}
+#c1 .controls button,
+#c1 .testtools button {
+  touch-action: manipulation;
+}
+#c1 #pos {
+  max-width: 100%;
+  min-height: 2rem;
+}
+#c1 .testtools .scale-top {
+  color: var(--ink);
+}
+@media (max-width: 620px) {
+  #status-inclass {
+    margin-left: 0;
+  }
+  #release-form input {
+    width: 100%;
+    font-size: 16px;
+  }
+  #c1 .solution > div {
+    padding: 0.2rem 0.48rem 0.6rem;
+  }
+  #c1 .solution .answers {
+    table-layout: fixed;
+  }
+}
+:is(#c1, #symmetry) .c1-body {
+  padding: 1.35rem 1.4rem;
+}
+:is(#c1, #symmetry) .controls,
+:is(#c1, #symmetry) .scale-top,
+:is(#c1, #symmetry) .actions,
+:is(#c1, #symmetry) .slider,
+:is(#c1, #symmetry) #scrub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  flex-wrap: wrap;
+}
+:is(#c1, #symmetry) h3 {
+  font-size: 1.09rem;
+  line-height: 1.34;
+  margin: 1.05rem 0 0.45rem;
+}
+:is(#c1, #symmetry) p,
+:is(#c1, #symmetry) figure {
+  margin: 0 0 0.68rem;
+}
+:is(#c1, #symmetry) p:last-child {
+  margin: 0;
+}
+:is(#c1, #symmetry) .turn-board {
+  margin: 0;
+}
+:is(#c1, #symmetry) .note {
+  font-weight: 400;
+  border: 0;
+}
+:is(#c1, #symmetry) .write,
+:is(#c1, #symmetry) .print-note {
+  display: none;
+}
+:is(#c1, #symmetry) .lead {
+  font-size: 1.05rem;
+  max-width: 90ch;
+  line-height: 1.55;
+  margin-bottom: 1.12rem;
+}
+:is(#c1, #symmetry) .split,
+:is(#c1, #symmetry) .theory-two {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+:is(#c1, #symmetry) .tasks section + section {
+  margin-top: 1.05rem;
+}
+:is(#c1, #symmetry) .tasks h3,
+:is(#c1, #symmetry) .models h3 {
+  display: flex;
+  gap: 0.36rem 0.62rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 0.42rem;
+}
+:is(#c1, #symmetry) .tasks h3 span {
+  color: white;
+  background: var(--rust);
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  font-size: 0.92rem;
+}
+:is(#c1, #symmetry) .tasks p {
+  font-size: 0.96rem;
+}
+:is(#c1, #symmetry) small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 520;
+}
+:is(#c1, #symmetry) .tasks small {
+  margin-left: auto;
+}
+:is(#c1, #symmetry) .turn-board,
+:is(#c1, #symmetry) .water {
+  background: #f9fbfe;
+  border-radius: 0.8rem;
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+:is(#c1, #symmetry) .controls {
+  padding: 0.82rem 0.94rem 0.72rem;
+}
+:is(#c1, #symmetry) .seg {
+  display: flex;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+:is(#c1, #symmetry) button,
+:is(#c1, #symmetry) input {
+  font: inherit;
+  color: var(--ink);
+}
+:is(#c1, #symmetry) button {
+  cursor: pointer;
+  background: white;
+  border: 1px solid #b6c8d7;
+  border-radius: 0.45rem;
+  font-weight: 640;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding: 0.44rem 0.73rem;
+}
+:is(#c1, #symmetry) button:hover {
+  border-color: var(--teal);
+  background: var(--green);
+}
+:is(#c1, #symmetry) :focus-visible {
+  outline: 3px solid #db8631;
+  outline-offset: 3px;
+}
+:is(#c1, #symmetry) button[aria-pressed='true'],
+:is(#c1, #symmetry) #check,
+:is(#c1, #symmetry) #play {
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+:is(#c1, #symmetry) .models {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: white;
+  border-top: 1px solid var(--edge);
+}
+:is(#c1, #symmetry) .models section + section {
+  border-left: 1px solid var(--edge);
+}
+:is(#c1, #symmetry) .models h3 {
+  justify-content: center;
+  margin: 0.9rem 0 0;
+  font-size: 1.2rem;
+}
+:is(#c1, #symmetry) .models svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  max-height: 300px;
+}
+:is(#c1, #symmetry) .models small {
+  font-size: 0.87rem;
+}
+:is(#c1, #symmetry) .caption,
+:is(#c1, #symmetry) .water figcaption {
+  color: var(--muted);
+  font-size: 0.89rem;
+  line-height: 1.44;
+  padding: 0.72rem 0.95rem;
+  border-top: 1px solid var(--edge);
+}
+:is(#c1, #symmetry) .testtools {
+  border-top: 1px solid var(--edge);
+  padding: 0.85rem 1rem 1rem;
+}
+:is(#c1, #symmetry) .scale-top {
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+:is(#c1, #symmetry) #scrub {
+  margin-top: 0.68rem;
+}
+:is(#c1, #symmetry) .slider {
+  flex: auto;
+  gap: 0.5rem;
+}
+:is(#c1, #symmetry) .slider input {
+  width: 7rem;
+  min-width: 60px;
+  flex: auto;
+  accent-color: var(--teal);
+}
+:is(#c1, #symmetry) output {
+  min-width: 3.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+:is(#c1, #symmetry) #c1-guide {
+  margin: 0.65rem 0 0;
+}
+:is(#c1, #symmetry) .entry {
+  margin-top: 1.45rem;
+  border-top: 1px solid var(--edge);
+}
+:is(#c1, #symmetry) .entry h3 {
+  margin-bottom: 0.24rem;
+}
+:is(#c1, #symmetry) table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+:is(#c1, #symmetry) th,
+:is(#c1, #symmetry) td {
+  text-align: left;
+  padding: 0.47rem 0.68rem;
+  border-bottom: 1px solid var(--edge);
+  vertical-align: middle;
+}
+:is(#c1, #symmetry) thead th {
+  background: #f1f5f9;
+}
+:is(#c1, #symmetry) tbody th {
+  font-weight: 610;
+}
+:is(#c1, #symmetry) .responses {
+  table-layout: fixed;
+}
+:is(#c1, #symmetry) .responses th:first-child {
+  width: 39%;
+}
+:is(#c1, #symmetry) .responses input[type='text'] {
+  width: 96%;
+  max-width: 11rem;
+  padding: 0.38rem 0.5rem;
+  border-radius: 0.35rem;
+  border: 1px solid #8da1b4;
+  background: #fff;
+}
+:is(#c1, #symmetry) .responses input[type='text'].good {
+  border-color: #237361;
+  background: #eaf8f3;
+}
+:is(#c1, #symmetry) .responses input[type='text'].retry {
+  border-color: #ba5529;
+  background: #fff5e8;
+}
+:is(#c1, #symmetry) .actions {
+  justify-content: flex-start;
+  margin-top: 0.85rem;
+  gap: 0.55rem 0.65rem;
+}
+:is(#c1, #symmetry) #result {
+  color: var(--muted);
+  font-size: 0.92rem;
+  flex: 1 1 270px;
+  white-space: pre-line;
+}
+:is(#c1, #symmetry) .note {
+  padding: 0.97rem 1.15rem;
+  margin: 1rem 0;
+  background: var(--green);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 0.55rem 0.55rem 0;
+}
+:is(#c1, #symmetry) .note b {
+  color: #06594e;
+}
+:is(#c1, #symmetry) .note p:first-of-type {
+  margin-top: 0.25rem;
+}
+:is(#c1, #symmetry) .prompt {
+  background: var(--warm);
+  border-color: var(--rust);
+}
+:is(#c1, #symmetry) .theory-two {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+}
+:is(#c1, #symmetry) .theory-two h3 {
+  margin-top: 0;
+}
+:is(#c1, #symmetry) .water svg {
+  display: block;
+  max-height: 210px;
+  width: 100%;
+  padding: 0.55rem;
+}
+:is(#c1, #symmetry) .flow {
+  margin: 0.8rem 0 0.5rem;
+}
+:is(#c1, #symmetry) .fork {
+  text-align: center;
+  background: var(--dark);
+  color: white;
+  font-weight: 650;
+  padding: 0.55rem;
+  border-radius: 0.48rem 0.48rem 0 0;
+}
+:is(#c1, #symmetry) .routes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+:is(#c1, #symmetry) .routes > div {
+  background: var(--green);
+  padding: 0.68rem 0.9rem;
+}
+:is(#c1, #symmetry) .routes > div + div {
+  background: #f0f2ff;
+}
+:is(#c1, #symmetry) .routes p {
+  margin-top: 0.2rem;
+}
+:is(#c1, #symmetry) sub {
+  font-size: 0.8em;
+  line-height: 0;
+}
+:is(#c1, #symmetry) .keyBoard {
+  margin: 0.94rem auto;
+  max-width: 840px;
+}
+:is(#c1, #symmetry) .keyBoard .models {
+  border-top: 0;
+}
+:is(#c1, #symmetry) .keyBoard .models svg {
+  max-height: 224px;
+}
+:is(#c1, #symmetry) .answers td {
+  width: 42%;
+  vertical-align: top;
+}
+:is(#c1, #symmetry) .answers .decision {
+  background: var(--warm);
+}
+@media (max-width: 900px) {
+  :is(#c1, #symmetry) .split,
+  :is(#c1, #symmetry) .theory-two {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  :is(#c1, #symmetry) .tasks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  :is(#c1, #symmetry) .tasks section + section {
+    margin-top: 0;
+  }
+}
+@media (max-width: 620px) {
+  :is(#c1, #symmetry) .c1-body {
+    padding: 1rem;
+  }
+  :is(#c1, #symmetry) .tasks,
+  :is(#c1, #symmetry) .routes {
+    grid-template-columns: 1fr;
+  }
+  :is(#c1, #symmetry) .models h3 {
+    font-size: 1rem;
+    text-align: center;
+  }
+  :is(#c1, #symmetry) .models small {
+    font-size: 0.75rem;
+    flex-basis: 100%;
+  }
+  :is(#c1, #symmetry) .controls,
+  :is(#c1, #symmetry) .testtools {
+    padding: 0.62rem;
+  }
+  :is(#c1, #symmetry) .controls {
+    gap: 0.3rem;
+  }
+  :is(#c1, #symmetry) .seg {
+    gap: 0.25rem;
+  }
+  :is(#c1, #symmetry) button {
+    padding: 0.39rem 0.54rem;
+    font-size: 0.85rem;
+  }
+  :is(#c1, #symmetry) .responses,
+  :is(#c1, #symmetry) .answers {
+    font-size: 0.86rem;
+  }
+  :is(#c1, #symmetry) th,
+  :is(#c1, #symmetry) td {
+    padding: 0.34rem 0.25rem;
+    overflow-wrap: anywhere;
+  }
+  :is(#c1, #symmetry) .answers th:first-child {
+    width: 24%;
+  }
+  :is(#c1, #symmetry) .answers td {
+    width: 38%;
+  }
+  :is(#c1, #symmetry) .responses input[type='text'] {
+    font-size: 16px;
+  }
+  :is(#c1, #symmetry) .note {
+    padding: 0.78rem 0.8rem;
+  }
+}
+
+/* Keep the student worksheet blank on paper. An open, released solution is separate. */
+@media print {
+  main:has(> #c1),
+  main:has(> #symmetry) {
+    padding-bottom: 0;
+  }
+  #c1,
+  #symmetry {
+    margin-bottom: 0;
+  }
+  #release-form,
+  #release-status,
+  #c1 .controls,
+  #c1 .testtools,
+  #c1 .actions,
+  #c1 .screen-tip,
+  #c1 .prompt,
+  #c1 .lock-note,
+  #c1 [data-release][hidden],
+  #c1 [data-release]:not([open]) {
+    display: none !important;
+  }
+  #c1,
+  #symmetry {
+    font:
+      10.3pt/1.35 system-ui,
+      sans-serif;
+  }
+  :is(#c1, #symmetry) .c1-body {
+    padding: 0.4rem 0.6rem;
+  }
+  :is(#c1, #symmetry) > header {
+    padding: 0.22rem 0.6rem;
+  }
+  :is(#c1, #symmetry) h2 {
+    font-size: 16pt;
+  }
+  :is(#c1, #symmetry) .lead {
+    font-size: 10.8pt;
+    line-height: 1.36;
+    margin-bottom: 3mm;
+  }
+  :is(#c1, #symmetry) p {
+    margin-bottom: 2.2mm;
+  }
+  :is(#c1, #symmetry) > footer {
+    padding: 2mm;
+    font-size: 8.6pt;
+  }
+  #c1 .split {
+    display: block;
+  }
+  #c1 .tasks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm 6mm;
+  }
+  #c1 .tasks h3 {
+    margin: 0 0 1.4mm;
+    font-size: 10.5pt;
+  }
+  #c1 .tasks h3 span {
+    width: 5mm;
+    height: 5mm;
+    color: var(--rust);
+    background: white;
+  }
+  #c1 .tasks p {
+    font-size: 9.85pt;
+    line-height: 1.36;
+  }
+  #c1 .tasks section + section {
+    margin: 0;
+  }
+  #c1 .tasks small {
+    font-size: 8.7pt;
+  }
+  #c1 .turn-board {
+    margin: 2.6mm 0 1.5mm;
+    position: relative;
+    background: #fff;
+    break-inside: avoid;
+  }
+  #c1 .models svg {
+    max-height: 31mm;
+  }
+  #c1 .models h3 {
+    margin: 1mm 0 0;
+    font-size: 11pt;
+  }
+  #c1 .models small {
+    font-size: 8.8pt;
+    flex-basis: auto;
+  }
+  #c1 .models {
+    border: 0;
+  }
+  #c1 .caption {
+    padding: 1.4mm 3mm;
+    font-size: 8.8pt;
+  }
+  #c1 .print-note {
+    display: block;
+    color: #40576e;
+    font-size: 8.8pt;
+    border-top: 1px solid var(--edge);
+    padding: 1mm 3mm;
+    height: 23mm;
+  }
+  #c1 .entry {
+    border: none;
+    margin-top: 1mm;
+  }
+  #c1 .entry h3 {
+    margin-top: 0;
+    font-size: 11pt;
+  }
+  #c1 .entry .small {
+    margin-bottom: 1mm;
+    font-size: 9pt;
+  }
+  #c1 .responses input {
+    display: none;
+  }
+  #c1 .responses th,
+  #c1 .responses td {
+    font-size: 9.7pt;
+    padding: 1.45mm 2mm;
+    border: 1px solid var(--edge);
+    height: 7.6mm;
+  }
+  #c1 .responses th:first-child {
+    width: 53%;
+  }
+  #c1 .write {
+    display: block;
+    margin: 2.5mm 0 0;
+    font-size: 9.4pt;
+  }
+  #c1 .write div {
+    height: 6mm;
+    border-bottom: 1px solid #97aabd;
+  }
+  #c1 .write b {
+    display: block;
+    margin-top: 2mm;
+  }
+  #c1 details.solution[open] {
+    break-before: page;
+    break-inside: auto;
+    margin-top: 0;
+    border: 0;
+  }
+  #c1 .solution .keyBoard .models svg {
+    max-height: 32mm;
+  }
+  #c1 .solution .keyBoard h3 {
+    margin: 1mm 0 0;
+  }
+  #c1 .solution summary {
+    padding: 1.5mm 2mm;
+    font-size: 11pt;
+  }
+  #c1 .solution .note {
+    margin: 1.5mm 0;
+    padding: 1.3mm 2mm;
+    break-inside: avoid;
+  }
+  #c1 .solution p {
+    margin-bottom: 1.6mm;
+  }
+  #c1 .solution .answers {
+    margin: 1.5mm 0;
+  }
+  #c1 .solution > div {
+    font:
+      9.9pt/1.28 system-ui,
+      sans-serif;
+    padding: 0 2mm;
+  }
+  #c1 .solution .answers th,
+  #c1 .solution .answers td {
+    padding: 1.25mm;
+    font-size: 9.5pt;
+  }
+  #c1 .solution h3 {
+    margin: 2mm 0;
+    font-size: 11.5pt;
+  }
+  #c1 .solution summary::after {
+    display: none;
+  }
+  #symmetry .theory-two {
+    display: grid;
+    grid-template-columns: 1.16fr 0.84fr;
+    gap: 4mm;
+  }
+  #symmetry .water figcaption {
+    font-size: 8.9pt;
+    padding: 1.8mm 2mm;
+  }
+  #symmetry .water svg {
+    max-height: 39mm;
+    padding: 1mm;
+  }
+  #symmetry .flow {
+    margin: 2mm 0;
+  }
+  #symmetry .routes {
+    grid-template-columns: 1fr 1fr;
+  }
+  #symmetry .fork {
+    padding: 1.6mm;
+    color: #142942;
+    background: white;
+    border-bottom: 1px solid var(--edge);
+  }
+  #symmetry .routes > div {
+    padding: 2mm 3mm;
+  }
+  :is(#c1, #symmetry) .note {
+    padding: 2mm 3mm;
+    margin: 3mm 0;
+  }
+  #symmetry h3 {
+    margin: 3mm 0 1mm;
+    font-size: 11.5pt;
+  }
+}

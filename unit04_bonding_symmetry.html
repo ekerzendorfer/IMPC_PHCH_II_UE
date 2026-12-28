@@ -6,6 +6,10 @@
   <title>UE 04 · Bonding &amp; Symmetry | Physical Chemistry II</title>
   <link rel="stylesheet" href="unit02_style.css">
   <link rel="stylesheet" href="unit04.css">
+  <link rel="stylesheet" href="unit04-symmetry.css">
+  <script defer src="codes.js?v=ue04-1"></script>
+  <script defer src="unit04-release.js"></script>
+  <script defer src="unit04-symmetry.js"></script>
   <script defer src="unit04-oxygen.js"></script>
   <script defer src="unit04.js"></script>
   <script defer src="calculator-dock.js"></script>
@@ -22,13 +26,20 @@
       <h1>Bonding &amp; Symmetry</h1>
       <a class="companion" href="unit04_theory.html">Theory companion →</a>
     </div>
+    <form id="release-form">
+      <label for="release-code">Solution unlock code</label>
+      <input id="release-code" type="text" placeholder="Enter the announced code" autocomplete="off" spellcheck="false">
+      <button type="submit">Unlock solutions</button>
+      <span id="status-inclass">In-class solutions locked</span>
+    </form>
+    <p id="release-status" role="status"></p>
   </div>
 </header>
 <main>
-  <nav class="sections" aria-label="Guided examples">
-    <a href="#g1">G1 · Oxygen</a><a href="#g2">G2 · Tropylium</a><a href="#sources">Sources</a>
+  <nav class="sections" aria-label="In-class activities">
+    <a href="#g1">G1 · Oxygen</a><a href="#g2">G2 · Tropylium</a><a href="#c1">C1 · Symmetry</a><a href="#sources">Sources</a>
   </nav>
-  <p class="intro"><strong>Work on paper first.</strong> Sketch each diagram, then open a guided step to compare it with your own. Close the step to hide the answer.</p>
+  <p class="intro"><strong>Work on paper first.</strong> For G1 and G2, sketch the diagram before opening each guided step. Work in pairs for C1. Your lecturer will announce the in-class code after practice.</p>
 
   <section class="lesson" id="g1" aria-labelledby="g1-title">
     <header>
@@ -192,10 +203,100 @@
     </aside>
     <footer>L23 · Slides 45–48 · Exercise 13, PDF pp. 129 and 134 <span>Try-Test Q8 · Question p. 42 · Solution p. 12</span></footer>
   </section>
+  <section class="lesson" id="c1" aria-labelledby="c1-title">
+ <header>
+  <div class="eyebrow">C1 &nbsp; · &nbsp; Concept &nbsp; · &nbsp; Pair work &nbsp; · &nbsp; 15 min</div>
+  <h2 id="c1-title">Do these molecules have the same symmetry?</h2>
+  <a class="jump" href="unit04_theory.html#symmetry">Theory · Point groups →</a>
+ </header>
+ <div class="c1-body">
+  <p class="lead">Look straight down at NH₃ and BF₃. The outer atoms form an equilateral triangle in both views. Which rotation could tell the two structures apart?</p>
+  <div class="split">
+   <div class="tasks">
+    <section><h3><span>1</span> Sketch separately <small>3 min</small></h3>
+     <p>Partner A takes NH₃ and partner B takes BF₃. Use a Lewis structure to predict the shape. Sketch a side view and mark the principal axis. Which rotation takes every atom to an equivalent position?</p></section>
+    <section><h3><span>2</span> Compare the routes <small>6 min</small></h3>
+     <p>Trace both paths on the flow chart in L24, slide 16. Circle the <strong>first question</strong> that you answer differently. Locate the mirror planes needed to finish each path. Record your results below.</p></section>
+    <section><h3><span>3</span> Swap molecules <small>4 min</small></h3>
+     <p>Predict the effect of a half-turn about a line through the central atom, perpendicular to the principal axis. Show your partner what happens to each outer atom. Then test a dipole arrow across the principal axis and one along it.</p></section>
+    <section><h3><span>4</span> Agree on a reason <small>2 min</small></h3>
+     <p>Explain the first difference in the two paths. Which direction, if any, can a permanent dipole have in each molecule? Give an operation that rules out each rejected direction.</p></section>
+   </div>
+   <figure class="turn-board">
+    <div class="controls"><div class="seg" role="group" aria-label="Camera view"><button type="button" data-pose="top" aria-pressed="true">Top</button><button type="button" data-pose="tilt" aria-pressed="false">Tilted</button><button type="button" data-pose="side" aria-pressed="false">Side</button></div><button type="button" id="reset">Reset</button></div>
+    <div class="models">
+     <section><h3>NH₃ <small>Ammonia</small></h3><div id="a"></div></section>
+     <section><h3>BF₃ <small>Boron trifluoride</small></h3><div id="b"></div></section>
+    </div>
+    <figcaption class="caption" id="observation" aria-live="polite">Top view. The sketches use the same projected radius. Numbers track identical atoms.</figcaption>
+    <div class="testtools">
+     <div class="scale-top"><strong>Test your prediction</strong><small>Step 3</small></div>
+     <div class="seg" role="group" aria-label="Test rotation"><button type="button" data-test="three" aria-pressed="false">120° · main axis</button><button type="button" data-test="two" aria-pressed="false">180° · crosswise</button></div>
+     <div id="scrub" hidden><div class="slider"><button type="button" id="play">Play</button><input id="pos" type="range" min="0" max="180" value="0" aria-label="Rotation angle in degrees"><output id="angle" for="pos">0°</output></div><button type="button" id="end">End position</button></div>
+     <p class="small" id="c1-guide">Make a sketch before changing the view. Choose a rotation when you are ready to compare it with your prediction.</p>
+    </div>
+    <div class="print-note">Sketch the side view of each molecule here. Mark the principal axis.</div>
+   </figure>
+  </div>
+  <div class="entry">
+   <h3>Record both paths</h3>
+   <p class="small">Use Schoenflies symbols. Count each axis once. <span class="screen-tip">Numbers on the atoms are tracking labels. CHECK gives feedback without revealing the full explanation.</span></p>
+   <table class="responses">
+    <thead><tr><th>Property</th><th>NH₃</th><th>BF₃</th></tr></thead>
+    <tbody>
+     <tr><th>Principal axis</th><td><input type="text" spellcheck="false" aria-label="Principal axis of ammonia" id="a0"></td><td><input type="text" spellcheck="false" aria-label="Principal axis of boron trifluoride" id="b0"></td></tr>
+     <tr><th>C₂ axes perpendicular to the main axis (number)</th><td><input type="text" spellcheck="false" aria-label="Perpendicular twofold axes of ammonia" inputmode="numeric" id="a1"></td><td><input type="text" spellcheck="false" aria-label="Perpendicular twofold axes of boron trifluoride" inputmode="numeric" id="b1"></td></tr>
+     <tr><th>Point group</th><td><input type="text" spellcheck="false" aria-label="Point group of ammonia" id="a2"></td><td><input type="text" spellcheck="false" aria-label="Point group of boron trifluoride" id="b2"></td></tr>
+    </tbody>
+   </table>
+   <div class="actions"><button type="button" id="check">CHECK</button><button type="button" id="clear">Clear entries</button><div id="result" role="status">You can type plain numbers in symbols, as in C2v.</div></div>
+  </div>
+  <div class="write"><b>First different decision and evidence</b><div></div><div></div><b>Permanent dipole and symmetry argument</b><div></div><div></div></div>
+  <aside class="note prompt"><strong>For your joint answer on paper</strong><p>“Our paths first differ at … . In one molecule the turn …, whereas in the other … . A permanent dipole … because … .”</p></aside>
+    <div class="release-area">
+      <p class="lock-note" data-lock-note="inclass">The full explanation and links to the two 3D models will be available after practice. <a href="#release-form">Enter the in-class code ↑</a></p>
+      <details class="solution" id="solution-c1" data-release="inclass" hidden>
+        <summary>Show complete solution · C1</summary>
+        <div>
+          <h3>Where do the paths first differ?</h3>
+          <p>Both molecules are non-linear. Each has only one rotation axis of order greater than two. A 120° turn about it cycles the three outer atoms. The principal axis is C₃ in each case.</p>
+          <p>On slide 16, the first different answer is to <strong>“Are there three C₂ axes perpendicular to C₃?”</strong> Try a half-turn about the orange line through the central atom.</p>
+          <figure class="turn-board keyBoard">
+            <div class="models">
+              <section><h3>NH₃ <small>Positions do not match</small></h3><div id="aa"></div></section>
+              <section><h3>BF₃ <small>Positions match</small></h3><div id="bb"></div></section>
+            </div>
+            <figcaption class="caption">After the 180° turn, compare the outer atoms with the dashed circles marking their starting positions. Identical atoms may exchange places.</figcaption>
+          </figure>
+          <table class="answers">
+            <thead><tr><th scope="col">Test</th><th scope="col">NH₃</th><th scope="col">BF₃</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Shape</th><td>Trigonal pyramidal. N has three bonds and one lone pair.</td><td>Trigonal planar. B has three bonds and no lone pair.</td></tr>
+              <tr><th scope="row">Main axis</th><td>C₃ runs through N and the centre of the triangle of H atoms.</td><td>C₃ passes through B perpendicular to the molecular plane.</td></tr>
+              <tr class="decision"><th scope="row">C₂ axes ⟂ C₃</th><td><strong>None.</strong> A half-turn about any such line through N takes all three H atoms to the opposite side of the plane through N perpendicular to C₃. All three positions are empty.</td><td><strong>Three.</strong> Each B–F bond lies on a C₂′ axis. In the example, B and F₁ stay in place while F₂ and F₃ exchange positions.</td></tr>
+              <tr><th scope="row">Mirrors</th><td>No σ<sub>h</sub>. Each of the three σ<sub>v</sub> planes contains C₃ and one N–H bond.</td><td>The molecular plane is σ<sub>h</sub>. This settles the D branch. There are also three σ<sub>v</sub> planes.</td></tr>
+              <tr><th scope="row">Point group</th><td><b>C₃ᵥ</b></td><td><b>D₃ₕ</b></td></tr>
+              <tr><th scope="row">Dipole</th><td>Allowed along C₃. NH₃ is polar.</td><td>No permanent dipole. μ = 0.</td></tr>
+            </tbody>
+          </table>
+          <h3>Test the two possible directions</h3>
+          <p>A 120° rotation changes any component perpendicular to C₃. The only possible permanent dipole lies along C₃. In NH₃, all three vertical mirror planes preserve an axial arrow. In BF₃, reflection in the molecular plane reverses it. A perpendicular C₂ rotation would also reverse it.</p>
+          <p><b>Check your reasoning.</b> Reflect N in the plane of the three hydrogen atoms. Its new position is empty, so this plane is not a mirror plane. Symmetry alone gives neither the magnitude of the dipole in NH₃ nor which way along the axis it points.</p>
+          <aside class="note">
+            <b>One possible team answer</b>
+            <p>“Both molecules have a C₃ axis. Our paths split at the perpendicular C₂ test. A half-turn about a B–F bond exchanges two F atoms. In NH₃ all H atoms would move to the other side of N. The mirror planes give D₃ₕ for BF₃ and C₃ᵥ for NH₃. Only NH₃ permits an axial dipole. In BF₃ the horizontal mirror plane reverses it.”</p>
+          </aside>
+          <p><b>Explore further in ChemTube3D.</b> In <a href="https://www.chemtube3d.com/Sym-C3VAmmonianew/" target="_blank" rel="noopener">NH₃ ↗</a>, choose a vertical plane and find the H atom that stays in place. In <a href="https://www.chemtube3d.com/sym-d3hbf3new/" target="_blank" rel="noopener">BF₃ ↗</a>, choose a twofold axis and predict which F atom stays in place. These models show the equilibrium structures.</p>
+        </div>
+      </details>
+    </div>
+    </div>
+    <footer>L24 · Slides 6, 8, 16, 19, 21 and 26 <span>Try-Test Q14–16 · PDF pp. 48–50</span></footer>
+  </section>
   <section id="sources" class="references">
     <h2>Sources &amp; further exploration</h2>
-    <p>Manfred Kerschbaumer · <i>L23, Covalent Particles</i> and <i>Try-Test for the Final Exam, 26 June 2026</i>. Page numbers refer to the course PDFs. Orbital numbering follows the valence-only convention in L23.</p>
-    <p><a href="unit04_theory.html#oxygen-view">View the O₂ orbitals in 3D</a> · <a href="unit04_theory.html#compare">Compare rings in PhysSandbox</a> · <a href="#g1">Back to G1 ↑</a></p>
+    <p>Manfred Kerschbaumer · <i>L23, Covalent Particles</i>, <i>L24, Symmetry</i> and <i>Try-Test for the Final Exam, 26 June 2026</i>. Page numbers refer to the course PDFs. Orbital numbering follows the valence-only convention in L23.</p>
+    <p><a href="unit04_theory.html#oxygen-view">View the O₂ orbitals in 3D</a> · <a href="unit04_theory.html#compare">Compare rings in PhysSandbox</a> · <a href="unit04_theory.html#symmetry">Point groups and dipoles</a> · <a href="#g1">Back to G1 ↑</a></p>
   </section>
   <dialog class="magnifier" aria-labelledby="zoom-title">
     <div class="board-title"><span id="zoom-title"></span><button type="button" autofocus>Close ×</button></div>

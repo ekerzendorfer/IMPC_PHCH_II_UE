@@ -6,6 +6,7 @@
   <title>UE 04 · Theory companion | Physical Chemistry II</title>
   <link rel="stylesheet" href="unit02_style.css">
   <link rel="stylesheet" href="unit04.css">
+  <link rel="stylesheet" href="unit04-symmetry.css">
   <script defer src="calculator-dock.js"></script>
 </head>
 <body>
@@ -18,13 +19,13 @@
     </div>
     <div class="headline">
       <h1>Theory companion</h1>
-      <a class="companion" href="unit04_bonding_symmetry.html">← Guided examples</a>
+      <a class="companion" href="unit04_bonding_symmetry.html">← Exercises</a>
     </div>
   </div>
 </header>
 <main>
   <nav class="sections" aria-label="Theory topics">
-    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Frost formula</a><a href="#frost-app">Optional 3D app</a>
+    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Frost formula</a><a href="#frost-app">Optional 3D app</a><a href="#symmetry">C1 · Point groups</a><a href="#symmetry-dipole">Dipole test</a>
   </nav>
 
   <article class="lesson theory" id="mo">
@@ -179,6 +180,59 @@
       </aside>
     </div>
     <footer><span>L23 · Slides 45–48 · Exercise 13 · Try-Test Q8 · <a href="https://goldbook.iupac.org/terms/view/H02867" target="_blank" rel="noopener">IUPAC · Hückel rule ↗</a></span> <a href="unit04_bonding_symmetry.html#g2">← Back to G2</a></footer>
+  </article>
+  <article class="lesson theory" id="symmetry" aria-labelledby="symmetry-title">
+ <header>
+  <div class="eyebrow">C1 &nbsp; · &nbsp; Theory companion</div>
+  <h2 id="symmetry-title">What has to stay the same?</h2>
+  <a class="jump" href="unit04_bonding_symmetry.html#c1">← Back to C1</a>
+ </header>
+ <div class="c1-body">
+  <p class="lead">Imagine taking a snapshot before and after a turn. Does every atom land on a position occupied by an atom of the same element? Identical atoms may exchange places. Hold the reference frame fixed and compare the final positions.</p>
+  <div class="theory-two">
+   <section>
+    <h3>Separate the motion from its axis</h3>
+    <p>A rotation is a <b>symmetry operation</b> if it leaves the molecule indistinguishable from its starting arrangement. Its axis is a <b>symmetry element</b>. The complete set of operations of a molecule forms its point group.</p>
+    <p>A C<sub>n</sub> axis allows a turn of 360°/n. C₂ means 180° and C₃ means 120°. The principal axis has the highest order n. Turning by 120° and by 240° about one line still gives just one axis.</p>
+   </section>
+   <figure class="water">
+    <svg viewBox="0 0 400 198" role="img" aria-label="A bent water molecule before and after a half-turn around its bisector. The two hydrogens swap places.">
+     <defs>
+      <g id="waterBase">
+       <path d="M0 -46V93" stroke="#3947ab" stroke-width="2.2" stroke-dasharray="6 4"/>
+       <path d="M-59 46L0 0L59 46" fill="none" stroke="#8699ad" stroke-width="7" stroke-linecap="round"/>
+       <circle r="20" fill="#b6452d"/><text y="6" fill="white">O</text>
+       <g stroke="#86a1b6" stroke-width="1.7" fill="white"><circle r="17" cx="-59" cy="46"/><circle r="17" cx="59" cy="46"/></g>
+       <text y="-52" fill="#3947ab">C₂</text>
+      </g>
+     </defs>
+     <g text-anchor="middle" fill="#1c324b" font-size="16" font-weight="650">
+      <g transform="translate(90 70)"><use href="#waterBase"/><text x="-59" y="52">H₁</text><text x="59" y="52">H₂</text></g>
+      <g transform="translate(310 70)"><use href="#waterBase"/><text x="-59" y="52">H₂</text><text x="59" y="52">H₁</text></g>
+      <path d="M173 82H227M219 76L227 82L219 88" fill="none" stroke="#086c61" stroke-width="2.8"/><text x="200" y="69" fill="#086c61">180°</text>
+      <text x="90" y="186">Before</text><text x="310" y="186">After</text>
+     </g>
+    </svg>
+    <figcaption>Water has a C₂ axis along the H–O–H angle bisector. The small numbers only track the two H atoms.</figcaption>
+   </figure>
+  </div>
+  <h3>Read the relevant part of the flow chart</h3>
+  <p>Start with the early questions in L24. For a non-linear molecule with one principal axis of order n ≥ 2 and no second axis of order greater than two, use this part of the chart. The prime in C₂′ marks a twofold axis perpendicular to the principal axis.</p>
+  <div class="flow">
+   <div class="fork">Are there n distinct C₂ axes perpendicular to C<sub>n</sub>?</div>
+   <div class="routes">
+    <div><b>No &nbsp; · &nbsp; Check for σ<sub>h</sub></b><p>If present, choose C<sub>nh</sub>. Otherwise look for n vertical planes. If they exist, choose C<sub>nv</sub>.</p></div>
+    <div><b>Yes &nbsp; · &nbsp; Check for σ<sub>h</sub></b><p>If present, choose D<sub>nh</sub>. If absent, continue along the D branch in the full chart.</p></div>
+   </div>
+  </div>
+  <p class="small">This extract covers the paths needed here. Follow slide 16 if you reach a case without a label.</p>
+  <p>A <b>vertical mirror plane</b> σ<sub>v</sub> contains the principal axis. A <b>horizontal mirror plane</b> σ<sub>h</sub> is perpendicular to it. Use the axis as your reference, even if you turn the page. A reflection must map <em>every</em> atom to a matching position.</p>
+  <aside class="note"><b>Try the path for water</b><p>There is no C₂ axis perpendicular to the bisector. Reflection across a plane through O perpendicular to the bisector would move both H atoms to the other side. Two vertical mirror planes contain the bisector. One is the molecular plane. The other swaps the H atoms. Water belongs to <b>C₂ᵥ</b>.</p></aside>
+  <h3 id="symmetry-dipole">Does a permanent dipole fit?</h3>
+  <p>Imagine an arrow fixed to the molecule. Every valid symmetry operation has to leave that arrow pointing in the same direction. Under a rotation of order n ≥ 2, only an arrow parallel to the axis stays unchanged. A mirror plane containing the arrow preserves it. A plane perpendicular to it reverses it.</p>
+  <p><strong>Water again.</strong> The bisector survives both mirror tests and the half-turn. Symmetry permits a dipole along that line. Its magnitude and which way it points depend on the charge distribution. If every possible direction fails a test, the permanent dipole must be zero.</p>
+    </div>
+    <footer>L24 · Slides 6, 8, 15–16, 19, 21 and 26–27 · Try-Test Q14–16 <a href="unit04_bonding_symmetry.html#c1">← Back to C1</a></footer>
   </article>
 </main>
 <footer class="credit">IMC Krems · Physical Chemistry II · Lecture by Manfred Kerschbaumer · Coaching by Erich Kerzendorfer</footer>
