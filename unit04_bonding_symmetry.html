@@ -85,64 +85,117 @@
   <section class="lesson" id="g2" aria-labelledby="g2-title">
     <header>
       <div class="eyebrow">G2 <span>Guided · 12 min</span></div>
-      <h2 id="g2-title">A Frost circle for tropylium</h2>
-      <a class="jump" href="unit04_theory.html#frost">Theory · Energy scales →</a>
+      <h2 id="g2-title">Is the tropylium ion aromatic?</h2>
+      <a class="jump" href="unit04_theory.html#frost">Theory · Reading a Frost circle →</a>
     </header>
     <div class="exercise">
       <div class="task">
-        <p>Draw a Frost circle for the planar, fully conjugated ion <strong>C₇H₇⁺</strong>. How many π orbitals and π electrons does it have?</p>
-        <p>Calculate the distinct energy levels, fill them and explain whether the ion is aromatic. Use <strong>DEG</strong> for the lecture formula.</p>
+        <p>The cycloheptatrienyl cation <strong>C₇H₇⁺</strong> (tropylium) is a planar ring with continuous π conjugation.</p>
+        <ol class="brief">
+          <li>Count the π orbitals and π electrons separately. Draw the Frost circle on paper.</li>
+          <li>Calculate the relative energies. Draw one short line for each orbital at the correct height.</li>
+          <li>Add the ground-state electrons. Is the ion aromatic, antiaromatic or non-aromatic? Explain.</li>
+        </ol>
+        <div class="paper-scale" id="frost-scale">
+          <div class="scale-top"><strong>Frost–Musulin formula</strong><span>DEG</span></div>
+          <div class="math">h<sub>m</sub> = 2 sin(m × 360° / 7 − 90°)</div>
+          <p>Use m = 0 to 6. The centre line α has height 0. Measure heights in B = |β|. The radius is 2B. Round only the final values to two decimal places.</p>
+        </div>
       </div>
       <figure class="board" id="frost-board">
-        <div class="board-title">C₇H₇⁺ · Frost–Musulin circle
+        <div class="board-title">C₇H₇⁺ · Frost circle
           <button class="zoom" type="button" aria-haspopup="dialog">Enlarge ↗</button></div>
-        <div class="switch" role="group" aria-label="Energy unit" hidden>
-            <button type="button" aria-pressed="true" data-unit="1">|β|</button>
-            <button type="button" aria-pressed="false" data-unit="2">2|β|</button>
-        </div>
         <div class="ring"></div>
-        <div class="level-picker" role="group" aria-label="Highlight a set of orbitals" hidden>
-          <button type="button" aria-pressed="true" data-m="all">All</button>
+        <div class="level-picker" role="group" aria-label="Trace a height and reveal its value" hidden>
           <button type="button" aria-pressed="false" data-m="0">m = 0</button>
-          <button type="button" aria-pressed="false" data-m="1">1, 6</button>
-          <button type="button" aria-pressed="false" data-m="2">2, 5</button>
-          <button type="button" aria-pressed="false" data-m="3">3, 4</button>
+          <button type="button" aria-pressed="false" data-m="1">1 &amp; 6</button>
+          <button type="button" aria-pressed="false" data-m="2">2 &amp; 5</button>
+          <button type="button" aria-pressed="false" data-m="3">3 &amp; 4</button>
+          <button type="button" aria-pressed="true" data-m="all">Show all</button>
         </div>
         <figcaption aria-live="polite"></figcaption>
+        <form class="height-test" hidden>
+          <div class="practice-title">Check your two heights <span>Optional</span></div>
+          <div class="height-fields">
+            <label>m = 2 <input id="h2" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="height-feedback"></label>
+            <label>m = 3 <input id="h3" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="height-feedback"></label>
+            <button type="submit">Check</button>
+          </div>
+          <p class="feedback" id="height-feedback" role="status"></p>
+        </form>
       </figure>
       <div class="steps">
         <details name="tropylium">
-          <summary>Count orbitals and electrons</summary>
+          <summary>Count, then draw the polygon</summary>
           <div>
-            <p>Each of the seven carbon atoms supplies one perpendicular p orbital. Their combinations give <strong>seven π MOs</strong>. The positive charge removes one electron from the neutral count, leaving <strong>six π electrons</strong>.</p>
-            <p>Inscribe a regular heptagon with one vertex down. Start at m = 0 there and number the vertices around the ring. Which vertices share a height?</p>
+            <p>Each of the seven C atoms has a p orbital perpendicular to the ring. Combining them gives <strong>seven π orbitals</strong>. The positive charge reduces the electron count by one, so there are <strong>7 − 1 = 6 π electrons</strong>. The three double bonds in one resonance structure give the same count.</p>
+            <p>Inscribe a regular heptagon with <strong>one vertex down</strong>. Start there at m = 0. Number the remaining vertices anticlockwise. For each vertex, draw one orbital line at its height.</p>
+            <p>Trace 1 and 6. Why do you need two lines even though the height is the same?</p>
           </div>
         </details>
         <details name="tropylium">
-          <summary>Calculate the relative energies</summary>
+          <summary>Calculate and match the heights</summary>
           <div>
-            <p>Set the centre at α. In units of <b>B = |β|</b>, calculate the signed height</p>
-            <p class="math">h<sub>m</sub> = 2 sin(360° m / 7 − 90°).</p>
-            <p>At m = 0, h₀ = −2. For m = 1, use <code>2*sin(360/7-90)</code> in DEG mode. The result is −1.247. Now try m = 2 and 3 on paper. Select each pair to check its value.</p>
-            <p>For m = 1, 2 and 3, the partner 7 − m has the same energy. Changing the unit to 2|β| halves every number.</p>
+            <p>For <strong>m = 0</strong>, the angle is −90°. The height is 2 × (−1) = <strong>−2.00</strong>, exactly one radius below the centre.</p>
+            <p>For <strong>m = 1</strong>, enter <code>2*sin(360/7-90)</code> in DEG mode. This gives −1.2469796… ≈ <strong>−1.25</strong>. Vertex 6 is its mirror image. Two orbitals at the same energy are <strong>degenerate</strong>, as in G1.</p>
+            <p><strong>Your turn.</strong> Work out m = 2 and m = 3 on paper. Which two remaining vertices have the same heights? Check each pair in the diagram.</p>
+            <p>Before opening step 3, add the electrons to your drawing. How many different energies do the occupied orbitals have?</p>
           </div>
         </details>
         <details name="tropylium">
-          <summary>Fill the levels and decide</summary>
+          <summary>Fill the orbitals and decide</summary>
           <div>
-            <p>Put two electrons in the lowest orbital and four in the next two orbitals. <strong>Three filled orbitals occupy two distinct energy levels.</strong> All four higher orbitals are empty.</p>
-            <p>The ring is planar and fully conjugated. Its closed π shell has 6 = 4k + 2 electrons with k = 1. The tropylium ion is <strong>aromatic</strong>.</p>
-            <a href="unit04_theory.html#compare">Compare your drawing with PhysSandbox →</a>
+            <p>Place two electrons with opposite spins in the lowest orbital. Place one in each orbital of the next pair with parallel spins, then add a partner to each. In G1 only two electrons entered the final pair. Here <strong>all four places</strong> in the pair are filled.</p>
+            <p>Count <strong>seven lines at four heights</strong>. Three orbitals at two heights are doubly occupied. The remaining four orbitals are empty.</p>
+            <p><strong>Conclusion.</strong> Tropylium is cyclic, planar and fully conjugated. Its six π electrons fill a closed shell and satisfy 4k + 2 with k = 1. The ion is <strong>aromatic</strong>.</p>
           </div>
         </details>
       </div>
     </div>
-    <footer>L23 · Slides 43–48 · Exercise 13, PDF p. 129 <span>Try-Test Q8 · PDF p. 42</span></footer>
+    <div class="paper-only">
+      <div class="print-head">
+        <p><b>π orbitals</b> <span></span> &nbsp; <b>π electrons</b> <span></span></p>
+        <svg viewBox="0 0 94 93" width="21mm" height="21mm" role="img" aria-label="One resonance form of tropylium">
+          <g fill="none" stroke="#162740" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M47 70L74.36 56.82L81.12 27.21L62.19 3.47H31.81L12.88 27.21L19.64 56.82Z"/>
+            <path d="M70.32 53.61L76.14 28.33M59.77 8.22H34.23M17.86 28.33L23.68 53.61"/>
+          </g>
+          <text x="47" y="87" font-size="16" text-anchor="middle" fill="#162740">+</text>
+        </svg>
+      </div>
+      <svg class="print-circle" viewBox="0 0 600 270" role="img" aria-label="Blank Frost circle with one vertex down and room for the orbital lines">
+        <g fill="none" stroke="#526982" stroke-width="1.2">
+          <path d="M19 240V23m-5 8 5-8 5 8"/>
+          <circle cx="166" cy="130" r="115"/>
+          <path d="M35 130H581" stroke-dasharray="4 4"/>
+        </g>
+        <circle cx="166" cy="245" r="3" fill="#162740"/>
+        <g text-anchor="middle" fill="#162740" font-size="14">
+          <text x="19" y="15">E</text><text x="590" y="135">α</text>
+          <text x="166" y="264">m = 0</text><text x="392" y="15">π orbitals</text><text x="529" y="15">(E − α) / B</text>
+        </g>
+      </svg>
+      <table aria-label="Relative orbital energies">
+        <tr><th scope="row">m</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr>
+        <tr><th scope="row">h<sub>m</sub></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+      <p><strong>Classification and reasoning</strong></p>
+      <div class="answer-line"></div><div class="answer-line"></div>
+    </div>
+    <aside class="after-g2" id="orbitals">
+      <div>
+        <div class="eyebrow">Optional · After G2</div>
+        <h3>Can two different orbitals have the same energy?</h3>
+        <p>Choose <strong>p contributions</strong> for 1 &amp; 6. Switch between A and B. Watch C₀ and the highlighted energy. You can finish G2 without using the app or any matrix algebra.</p>
+      </div>
+      <a class="launch-app" href="UE04_Hueckel_Matrix.html">Explore π orbitals in 3D →</a>
+    </aside>
+    <footer>L23 · Slides 45–48 · Exercise 13, PDF pp. 129 and 134 <span>Try-Test Q8 · Question p. 42 · Solution p. 12</span></footer>
   </section>
   <section id="sources" class="references">
     <h2>Sources &amp; further exploration</h2>
     <p>Manfred Kerschbaumer · <i>L23, Covalent Particles</i> and <i>Try-Test for the Final Exam, 26 June 2026</i>. Page numbers refer to the course PDFs. Orbital numbering follows the valence-only convention in L23.</p>
-    <p><a href="unit04_theory.html#oxygen-view">View the O₂ orbitals in 3D</a> · <a href="unit04_theory.html#compare">Explore the Frost circle</a> · <a href="#g1">Back to G1 ↑</a></p>
+    <p><a href="unit04_theory.html#oxygen-view">View the O₂ orbitals in 3D</a> · <a href="unit04_theory.html#compare">Compare rings in PhysSandbox</a> · <a href="#g1">Back to G1 ↑</a></p>
   </section>
   <dialog class="magnifier" aria-labelledby="zoom-title">
     <div class="board-title"><span id="zoom-title"></span><button type="button" autofocus>Close ×</button></div>

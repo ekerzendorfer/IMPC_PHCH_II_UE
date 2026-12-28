@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>π orbitals of the tropylium ion · UE 04</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e46;--green:#00675c;--indigo:#4344a2;--rust:#9c3811;--pale:#e7f5f0;--stroke:#cfdae3;--gray:#425b72;font:16px/1.53 system-ui,sans-serif;background:#f3f6fa;color:var(--ink)}
+body{margin:0} header{background:#122c41;color:white;border-bottom:4px solid #148272}
+main,.wrap{max-width:1220px;margin:auto;padding-inline:clamp(12px,3vw,34px)}
+.wrap{padding-block:20px} header p{color:#d7e5ef;margin:0}
+h1,h2,h3,p{margin:0 0 .58rem} header p:last-child{margin:0}
+h1{font:500 clamp(1.9rem,3.8vw,2.55rem)/1.14 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(1.16rem,2.2vw,1.42rem);line-height:1.28;letter-spacing:-.025em}h3{font-size:1.02rem}
+.sub{font-weight:750;letter-spacing:.075em;font-size:.78rem;text-transform:uppercase;color:var(--green);margin-bottom:.48rem}
+header .sub{color:#91ecdd}
+p:last-child{margin-bottom:0}
+section,article,details{border:1px solid var(--stroke);border-radius:.9rem;background:white;padding:clamp(13px,1.7vw,21px);margin-top:1rem;min-width:0}
+.grid{display:grid;grid-template-columns:1.02fr 1fr;gap:1rem}
+.rows,.controls,.modes,.rowchoice,.legend{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.controls{justify-content:space-between;gap:.65rem}
+button{color:var(--ink);background:white;border:1px solid #bacbd8;border-radius:.5rem;padding:.45rem .8rem;font:600 .94rem/1.45 system-ui,sans-serif;cursor:pointer}
+button:hover{border-color:var(--green);background:#eff9f7}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #dc802f;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+.small,.legend,footer{font-size:.9rem;color:var(--gray)}
+.legend{margin-top:.75rem;gap:.5rem 1rem}
+#where{font-size:.94rem;margin-top:.7rem;line-height:1.52;color:var(--gray)}
+.matrixbox{display:grid;grid-template-columns:1fr 24.5%;gap:.6rem;align-items:center;margin:.9rem 0 .68rem}
+.matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;position:relative;padding-inline:6px;border-inline:2px solid var(--ink)}
+.matrix:before,.matrix:after{content:'';position:absolute;inset:0 auto 0 -1px;width:.65rem;border-block:2px solid var(--ink);pointer-events:none}
+.matrix:after{left:auto;right:-1px}
+.cell{background:#f5f8fc;display:grid;place-items:center;color:#8a9cac;font-size:1rem;height:2.1rem;border-radius:.2rem;font-family:Georgia,serif}
+.diag{background:#e8eaff;color:var(--indigo);font-weight:bold}
+.couple{background:#e2f2eb;color:var(--green);font-weight:bold}
+.active{box-shadow:inset 0 2px var(--indigo),inset 0 -2px var(--indigo);border-radius:0}
+.active.couple,.hit{color:var(--rust);background:#ffead9}
+.active.diag,.focusCell{color:white;background:var(--indigo)}
+.coeff{display:grid;gap:2px}
+.coeff div{display:grid;grid-template-columns:1.2rem 1fr;align-items:center;height:2.1rem;padding:0 .24rem;font-size:.89rem;font-variant-numeric:tabular-nums;border-radius:.25rem}
+.coeff span:last-child{text-align:right;font-weight:650}
+.rowchoice button{padding:.32rem .62rem}
+.rowchoice button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo)}
+.math{padding:.65rem .85rem;background:var(--pale);color:#114b47;border-left:3px solid var(--green);font:1.1rem/1.55 Georgia,serif;margin:.8rem 0}
+#test{font:650 .97rem/1.48 system-ui,sans-serif;color:var(--green);font-variant-numeric:tabular-nums}
+#frost svg{width:100%;height:auto;display:block}
+#frost{margin:.65rem 0 .15rem}
+svg{fill:var(--ink);font:600 16px system-ui,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums}
+#chart{overflow-x:auto}
+#chart svg{min-width:430px;display:block;width:100%;margin:auto}
+#result{color:var(--green);font:600 1.08rem/1.45 system-ui,sans-serif;margin-bottom:.3rem}
+a{color:var(--indigo)}summary{font-weight:700;cursor:pointer}details[open] summary{margin-bottom:1rem}
+footer{padding-block:1.25rem 1.6rem}
+.mobile{display:none}
+@media(max-width:950px){.grid{grid-template-columns:minmax(0,1fr);gap:0}#chart svg{max-width:550px}.matrixbox{max-width:550px}.coeff div{font-size:.95rem}}
+@media(max-width:540px){.cell,.coeff div{font-size:.8rem;height:1.95rem}.coeff div{grid-template-columns:1rem 1fr;padding:0 2px}.matrixbox{gap:.23rem;grid-template-columns:1fr 27%}.matrix{padding-inline:3px}.rows,.controls,.modes,.rowchoice{gap:.31rem}button{font-size:.87rem;padding:.46rem .57rem}.rowchoice button{padding:.35rem .48rem}.mobile{display:block;color:var(--gray);font-size:.83rem}#frost{overflow:auto}#frost svg{min-width:440px}}
+@media print{body,header{background:white;color:var(--ink)}header p,header .sub{color:var(--ink)}.grid{display:block}article,section{break-inside:avoid}.mobile{display:none}button:not([aria-pressed=true]){display:none}#frost svg,#chart svg{max-width:28rem}}
+[hidden]{display:none!important}
+:root{font-size:15.5px}
+.wrap,main{max-width:1510px;padding-inline:clamp(12px,2.4vw,36px)}
+.wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:19px}
+h1{font-size:clamp(1.7rem,3vw,2.25rem);margin:0}h1 span{white-space:nowrap;color:#a6e5d7}
+header .sub{margin-bottom:.35rem}
+.switcher{display:flex;gap:.22rem;padding:.24rem;border:1px solid #7998a9;border-radius:.72rem}
+.switcher button{color:#d8e6ee;background:transparent;border:none}
+.switcher button[aria-pressed=true]{color:#102b41;background:white}
+.toolbar{display:flex;gap:1.55rem;align-items:center;flex-wrap:wrap;padding-block:.85rem}
+.smallhead{color:var(--gray);font-size:.85rem;font-weight:650;margin-bottom:.3rem}
+button{transition:background .12s}
+#observation{flex:1 1 270px;color:var(--ink);font-size:.95rem;line-height:1.44;padding:.4rem 0 .4rem 1.25rem;border-left:2px solid #b2d8d0}
+.work{display:grid;grid-template-columns:1.22fr 1fr;gap:1rem;align-items:start}
+.work.advanced{grid-template-columns:1.19fr 1fr .99fr}
+article{padding:clamp(.89rem,1.3vw,1.25rem)}
+.panelhead, .viewbar, .phases, .try, .parameter, dialog form{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:space-between}
+article .sub{margin-bottom:.3rem} article h2{margin-bottom:.65rem}
+.soft,.viewbar button,.drawmodes button{font-size:.87rem;padding:.36rem .65rem}
+.soft{color:#2c5368}
+.drawmodes{gap:.3rem}
+.drawmodes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#fff 10%,#f2f7fb 92%);border-radius:.7rem;border:1px solid #e0e9f1;margin:.68rem 0 .5rem}
+#model{touch-action:none;width:100%;height:clamp(318px,28vw,406px);cursor:grab;display:block}
+.advanced #model{height:clamp(285px,24.5vw,365px)}
+#model:active{cursor:grabbing}#model:focus-visible{outline:2px solid var(--indigo);outline-offset:-3px}
+.axiscontrols{display:flex;flex-direction:column;position:absolute;right:.4rem;top:.4rem;gap:.23rem}
+.axiscontrols button{font-size:1.2rem;line-height:1.15;padding:.29rem;text-align:center;width:2rem;color:#153a51;background:#fffffff0}
+.viewbar label{display:flex;gap:.18rem;align-items:center;font-size:.86rem;color:var(--gray);cursor:pointer}
+input{accent-color:var(--green)}
+.phases{justify-content:flex-start;font-size:.88rem;margin-top:.7rem;color:var(--gray)}
+.phases b{padding:.02rem .43rem;border-radius:.4rem;display:inline-block}
+.az{background:#dcecff;color:#105297}.co{background:#ffe5de;color:#9e331a}
+#gesture{margin:.44rem 0 .25rem;font-size:.84rem}
+.atomline{font-size:.92rem;margin:.75rem 0 0;padding:.58rem .7rem;border-radius:.52rem;background:#efeffb;color:#39347d}
+#frost{margin:1rem auto .5rem;max-width:620px;overflow:visible}
+#frost svg{min-width:0;width:100%;display:block}
+#frost g[data-level]{cursor:pointer}
+#frost .target{fill:transparent;stroke:none}#frost g[data-level]:hover .target,#frost g[data-level]:focus-visible .target{fill:#20887d18;stroke:#0a8e83;stroke-width:1.25}
+#frost g[data-level]:focus{outline:none}
+#energy{margin:.8rem 0;padding:.65rem .82rem;border-left:3px solid #b75a1b;background:#fff3e7;color:#85350d;font-size:1.02rem;font-weight:700}
+#expl{font-size:.97rem}
+#pairnote{color:#00675c;font-weight:550}
+#calc .rowchoice button{padding:.28rem .53rem}
+#calc .rowchoice{gap:.25rem}
+#calc .cell,#calc .coeff div{height:clamp(1.76rem,2.45vw,2.18rem);cursor:pointer}
+#calc .coeff div{font-size:.83rem}#calc .coeff div:hover,#calc .cell:hover{outline:1px solid var(--indigo)}
+#calc .matrixbox{grid-template-columns:1fr max(24%,82px);gap:.57rem}
+#calc .math{font-size:1.02rem;padding:.5rem .7rem}
+#test{font-size:.92rem}
+.reading,.formulas{display:grid;grid-template-columns:1fr 1fr;gap:1.65rem;line-height:1.6}
+.reading h3{margin-top:.7rem}
+.parameter{justify-content:flex-start;background:#f3f6fa;padding:.7rem .8rem;gap:.6rem 1rem;margin-top:1rem;font-size:.88rem}
+.parameter label{font-weight:bold}
+.parameter output{font-variant-numeric:tabular-nums}
+.try{gap:.65rem 1.1rem;background:#e8f5f1;border-color:#c5e1d6}
+.try>div:first-child{flex:1 1 470px}.try h2{font-size:1.11rem;margin:0 0 .28rem}
+.try .sub{margin:0 0 .24rem}.try p{font-size:.96rem;margin:0}
+#answer{margin-top:.6rem;color:#064c48}
+#again{background:#00675c;color:white;border:1px solid #00675c}
+#chart{overflow:auto}
+dialog{border:none;border-radius:1rem;width:min(92vw,1110px);padding:1.15rem;max-height:96dvh;color:var(--ink)}
+dialog::backdrop{background:#0b2239c9}
+dialog form{margin-bottom:.65rem}
+dialog #model{height:clamp(235px,64dvh,780px)}body:has(dialog[open]){overflow:hidden}
+@media (max-width:1190px){
+ .work.advanced{grid-template-columns:1fr 1fr}.advanced #calc{grid-column:1/-1}
+ #calc .matrixbox{max-width:535px}
+ .advanced #model{height:clamp(300px,32vw,410px)}
+}
+@media(max-width:850px){
+ .work,.work.advanced{grid-template-columns:minmax(0,1fr);gap:0}
+ .toolbar{gap:.75rem 1rem}#observation{flex-basis:100%}
+ .reading,.formulas{grid-template-columns:1fr;gap:.2rem}
+ #model,.advanced #model{height:clamp(280px,63vw,425px)}
+ #frost{max-width:540px}
+}
+@media(max-width:480px){
+ .wrap{gap:.7rem;padding-block:1rem}section,article,details{margin-top:.72rem}
+ #observation{padding:.2rem 0 .2rem .72rem}
+ .soft,.viewbar button,.drawmodes button{font-size:.81rem;padding:.36rem .46rem}
+ .soft{margin-bottom:.4rem}#view h2{font-size:1.13rem}#view .sub{font-size:.72rem}
+ #modes{gap:.24rem}#modes button{font-size:.8rem;padding:.45rem .45rem}
+ #calc .matrixbox{gap:.25rem;grid-template-columns:1fr 74px}
+ #calc .coeff div{font-size:.77rem}#calc .rowchoice button{padding:.33rem .45rem}
+ header h1 span{font-size:.85em}
+ dialog{width:98vw;padding:.78rem}
+}
+@media print{.axiscontrols,.switcher,.try,.viewbar,.soft,#gesture,.parameter{display:none}.work,.work.advanced{display:block}#model{height:74mm}#frost{max-width:125mm}}
+
+#bigSelect{display:flex;gap:.45rem 1rem;flex-wrap:wrap;border-top:1px solid var(--stroke);padding:.6rem 0}
+#bigSelect .smallhead{display:none}
+#bigSelect button{font-size:.84rem;padding:.36rem .53rem}
+#big #model{height:clamp(200px,100dvh - 315px,765px)}
+#energy span{white-space:nowrap;display:inline-block}
+@media(max-width:620px){#big #model{height:clamp(200px,100dvh - 385px,550px)}}
+@media(max-width:375px){#modes{display:grid;grid-template-columns:1fr 1fr}.phases span{font-size:.8rem}#big #model{height:clamp(200px,100dvh - 440px,470px)}}
+.back-g2{color:#c3f1e7;display:inline-block;text-decoration:underline;text-underline-offset:.18em;padding:.2rem .15rem;margin-right:1rem}
+.back-g2:hover,.back-g2:focus-visible{color:white}
+@media(max-width:500px){.drawmodes button{padding-inline:.38rem;font-size:.78rem}}
+@media(max-width:360px){.drawmodes button{padding-inline:.3rem;font-size:.72rem}}
+</style>
+<header><div class="wrap"><div><div class="sub"><a class="back-g2" href="unit04_bonding_symmetry.html#g2">← Back to G2</a>Physical Chemistry II &nbsp; / &nbsp; UE 04 &nbsp; · &nbsp; Optional exploration</div>
+<h1>π orbitals of the tropylium ion <span>C₇H₇⁺</span></h1></div>
+<div class="switcher" role="group" aria-label="View"><button id="simple" aria-pressed="true">Explore</button><button id="deep" aria-pressed="false">With matrix</button></div></div></header>
+<main>
+<section id="toolbar" class="toolbar" aria-label="Choose a molecular orbital">
+<div class="group"><div class="smallhead">Energy level</div><div id="modes" class="rows" role="group" aria-label="Orbital indices"></div></div>
+<div class="group"><div class="smallhead">Orbital shape</div><div class="rows" role="group" aria-label="Real orbitals"><button id="cos" title="A, cosine">Orbital A</button><button id="sin" title="B, sine">Orbital B</button></div></div>
+<div id="observation" aria-live="polite"></div>
+</section>
+<div class="work" id="work">
+<article id="view">
+<div class="panelhead"><div><div class="sub">01 &nbsp; / &nbsp; Molecule</div><h2>Orbital shape</h2></div>
+<button id="expand" class="soft" aria-label="Enlarge 3D view" aria-haspopup="dialog">Enlarge</button></div>
+<div id="modelBox">
+<div class="rows drawmodes" role="group" aria-label="Orbital representation">
+<button data-kind="mo" aria-pressed="true">Whole orbital</button><button data-kind="p" aria-pressed="false">p contributions</button><button data-kind="skeleton" aria-pressed="false">Skeleton</button></div>
+<div class="stage">
+<canvas id="model" tabindex="0" role="img" aria-label="Rotatable model of the tropylium ion" aria-describedby="gesture"></canvas>
+<div class="axiscontrols"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+</div>
+<div class="viewbar"><div class="rows" role="group" aria-label="Orientation"><button data-view="reset" title="Reset view">Tilted</button><button data-view="top">Top</button><button data-view="side">Side</button></div><label><input id="labels" type="checkbox" checked> C labels</label></div>
+<div class="phases" id="phaseLegend"><b class="az">+ψ</b> <b class="co">−ψ</b><span>Sign of the wave function · qualitative model</span></div>
+<p class="small" id="gesture">Drag or use the arrow keys to rotate. Select a carbon atom by tapping it or its label.</p>
+</div>
+<p class="atomline" id="atomline"></p>
+</article>
+<article id="level">
+<div class="sub">02 &nbsp; / &nbsp; Energy</div><h2>Frost circle</h2>
+<p class="small">Choose a vertex or an orbital line. The index <i>m</i> labels the vertices. Their height gives the relative energy.</p>
+<div id="frost"></div>
+<div id="energy" aria-live="polite"></div>
+<p id="expl"></p>
+<p class="small" id="scaleNote"></p>
+<p class="small" id="pairnote"></p>
+</article>
+<article id="calc" hidden>
+<div class="sub">03 &nbsp; / &nbsp; Hückel matrix</div><h2>Which atoms are neighbours?</h2>
+<p class="small">Choose a row or a coefficient. Purple marks the selected carbon atom and gold marks its two neighbours.</p>
+<div class="rowchoice" id="rows" role="group" aria-label="Select a matrix row"><b>j</b></div>
+<div class="matrixbox"><div id="matrix" class="matrix" role="img"></div><div id="vector" class="coeff" aria-label="Eigenvector coefficients"></div></div>
+<div class="math" id="eq"></div>
+<p id="test" aria-live="polite"></p>
+<p id="special" class="small"></p>
+<p class="small">In M = (H − αI)/B, an entry of −1 connects neighbouring carbon atoms. The columns run from C₀ to C₆. The vector on the right shows the coefficients cⱼ before normalisation.</p>
+</article>
+</div>
+<section class="try">
+<div><div class="sub">Try it</div><h2 id="quizTitle"></h2><p id="quizBody"></p><p id="answer" hidden></p></div>
+<div class="rows"><button id="show" aria-expanded="false">Show explanation</button><button id="again">Next question →</button></div>
+</section>
+<details id="how"><summary>How to read the 3D model</summary>
+<div class="reading">
+<div><h3>What do the colours mean?</h3>
+<p>Blue and coral show the positive and negative signs of the selected π orbital’s wave function ψ. The colours tell you nothing about the charges on the atoms. An occupied orbital contributes to the electron density in proportion to |ψ|².</p>
+<p>Choose <b>Side</b> to compare the regions above and below the ring. Their signs are opposite. In the plane of the ring, ψ is zero for all seven π orbitals. Reversing the sign of the entire orbital leaves every observable property unchanged.</p>
+<h3>What does each number mean?</h3>
+<p><b>C₀ to C₆</b> label the atoms. Choosing one selects its matrix row j. <b>0 to 6 on the Frost circle</b> are the orbital indices m. Each line represents one orbital. A and B label two real orbitals at the same energy. Neither has a unique assignment to one of the two vertices at that height. Each arrow represents one electron. Selecting an empty orbital leaves the ground-state occupation unchanged.</p></div>
+<div><h3>How are the surfaces drawn?</h3>
+<p>The <b>p contributions</b> view shows how each of the seven atomic p orbitals contributes to the selected orbital. A larger |cⱼ| gives a larger lobe. If cⱼ = 0, this p orbital makes no contribution to the selected molecular orbital. It can still contribute to other molecular orbitals.</p>
+<p>The <b>Whole orbital</b> view shows the sum of those contributions. Where they overlap, they can reinforce or cancel each other. The two surfaces trace equal magnitudes of ψ with opposite signs. A lobe may disappear at a particular threshold even if its coefficient is nonzero.</p>
+<p>The Hückel calculation gives the relative energies and the coefficients. To draw the orbitals we also choose a radial shape for the atomic p orbitals and a threshold for the surfaces. This qualitative model cannot give you the ion’s quantitative electron density.</p>
+</div></div>
+<div class="parameter"><label for="iso">Threshold |ψ|</label><input type="range" min="14" max="30" step="1" value="22" id="iso"><output for="iso" id="isonum">0.022</output><button id="isoReset">Reset</button><span>Applies to Whole orbital. Lower the threshold to see more of the outer regions.</span></div>
+</details>
+<div id="more" hidden>
+<section>
+<div class="sub">04 &nbsp; / &nbsp; All seven rows at once</div>
+<h2>Does multiplication preserve the pattern?</h2>
+<div class="formulas"><div class="math" id="where"></div><div class="math"><span id="result"></span><br>h<sub>m</sub> = 2 sin(360° · m/7 − 90°) &nbsp; · &nbsp; E<sub>m</sub> = α + B h<sub>m</sub></div></div>
+<p>For each atom, the left bar shows c<sub>j</sub>. The right bar shows −(c<sub>j−1</sub> + c<sub>j+1</sub>), the result of multiplying the matrix row by the vector. The dots show h<sub>m</sub> c<sub>j</sub> calculated independently from the Frost circle.</p>
+<div class="legend"><b style="color:#4344a2">▰ &nbsp;Eigenvector c</b><b style="color:#00675c">▰ &nbsp;Matrix product Mc</b><b style="color:#9c3811">● &nbsp;Frost height × c</b></div>
+<div id="chart"></div>
+<p id="check" class="small"></p>
+</section>
+<details><summary>Why the matrix gives the Frost heights</summary>
+<p>One trip around the ring takes seven steps. A sine or cosine wave fits the ring if its angle changes by a whole number of turns in those seven steps. The angle θ per step therefore satisfies 7θ = m · 360°.</p>
+<div class="math">c<sub>j</sub> = cos(jθ) &nbsp; or &nbsp; c<sub>j</sub> = sin(jθ)<br>c<sub>j−1</sub> + c<sub>j+1</sub> = 2 cos(θ) c<sub>j</sub><br>(Mc)<sub>j</sub> = −2 cos(θ) c<sub>j</sub> = h<sub>m</sub> c<sub>j</sub></div>
+<p>The same factor multiplies every component. Thus c is an eigenvector and h<sub>m</sub> is the corresponding eigenvalue of the dimensionless matrix M. The minus sign comes from the negative coupling β = −B.</p>
+<p>The first vertex points down. On a circle of radius 2, the height at angle θ − 90° is 2 sin(θ − 90°). This equals −2 cos θ, exactly the factor we found above.</p>
+<h3>Why seven eigenvectors?</h3>
+<p>At m = 0 the cosine gives a constant vector. The sine gives the zero vector, which cannot be an eigenvector. At each of m = 1, 2 and 3, cosine and sine give two independent vectors with the same eigenvalue. In total there are 1 + 2 + 2 + 2 = 7 independent eigenvectors.</p>
+<p>For each pair the app uses the smaller index for both real functions. The indices m and 7 − m give identical cosine vectors and opposite sine vectors. Any orthonormal basis of this two-dimensional space describes the same degenerate energy level.</p>
+<h3>Check with the determinant</h3>
+<p>The characteristic polynomial is det(hI − M) = (h + 2)(h³ − h² − 2h + 1)². The root −2 occurs once. Each of the three roots of the cubic occurs twice. Counting all seven eigenvalues gives a sum of zero, equal to the trace of M.</p>
+</details>
+<details><summary>Further detail · From eigenvectors to 3D surfaces</summary>
+<p>The model places seven equivalent carbon atoms at the vertices of a regular heptagon in the xy plane. One C–C bond length sets the unit of distance. For the image, the app divides each Hückel coefficient by √(Σ cⱼ²) to obtain ĉⱼ. The matrix panel keeps the original coefficients for easier arithmetic.</p>
+<div class="math">ψ(x,y,z) = z Σⱼ ĉⱼ exp(−3.6 rⱼ) &nbsp; &nbsp; where rⱼ = √[(x − xⱼ)² + (y − yⱼ)² + z²]</div>
+<p>By default the app evaluates this sum on a 3D grid and draws the surfaces at ψ = ±0.022. A and B are one possible choice of real orbitals in a degenerate pair. Choosing a different orthonormal basis within the pair changes the individual shapes while preserving the energy. If both orbitals are doubly occupied, their combined contribution to the electron density also stays the same.</p>
+</details>
+</div>
+<footer>IMC Krems &nbsp;·&nbsp; UE 04, G2 &nbsp;·&nbsp; L23, slides 45 and 47, exercise 13, PDF pp. 129 and 134 &nbsp;·&nbsp; T02, Q8, PDF pp. 42 and 12<br>Atkins and Friedman, <i>Molecular Quantum Mechanics</i>, 4th ed., chapter 8, figure 8.31 and problem 8.19.</footer>
+</main>
+<dialog id="big" aria-labelledby="bigTitle"><form method="dialog"><strong id="bigTitle">C₇H₇⁺ · 3D view</strong><button autofocus>Close ×</button></form><div id="bigSelect"></div></dialog>
+
+<script>
+
+const $=id=>document.getElementById(id);
+const ix=Array.from({length:7},(_,i)=>i),group=['0','1 and 6','2 and 5','3 and 4'];
+const M=ix.map(j=>ix.map(k=>[1,6].includes(Math.abs(j-k))?-1:0));
+let m=1,j=0,mode='cos';
+const ink='#172e46',teal='#00675c',indigo='#4344a2',rust='#9c3811';
+const sub=i=>'₀₁₂₃₄₅₆'[i];
+const fmt=(x,d=4,sign=false)=>((Math.abs(x)<0.5*10**(-d)?0:x).toFixed(d)).replace('-','−').replace(/^(?=[0-9])/,sign&&x>0?'＋':'');
+const par=x=>x<0?'('+fmt(x)+')':fmt(x);
+function option(id,title,handle){let b=document.createElement('button');b.textContent=title;b.onclick=handle;$(id).append(b)}
+const text=(x,y,t,c=ink,s=16)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+const line=(x,y,u,v,c=ink,w=1.6,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const svg=(w,h,desc,body)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+desc+'">'+body+'</svg>';
+// Orthographic 3D in a 2D canvas. Mesh triangles use a per-pixel depth test.
+// Coordinates use the idealised C–C bond length as one unit. z = 0 is the ring.
+function makeScene(canvas,onAtom){
+ const ctx=canvas.getContext('2d',{alpha:true}), PI=Math.PI,TAU=PI*2, R=.5/Math.sin(PI/7);
+ const sites=ix.map(i=>[R*Math.sin(i*TAU/7),-R*Math.cos(i*TAU/7),0]);
+ const colors=[[29,117,210],[236,99,61],[54,72,93],[233,239,247],[135,154,172],[95,74,191],[219,141,54]];
+ const unit=v=>{let d=Math.hypot(...v)||1;return v.map(q=>q/d)};
+ const mesh=()=>({pts:[],norm:[],faces:[],colors:[]});
+ function vertex(g,x,y,z,n,c){g.pts.push(x,y,z);g.norm.push(...n);return g.colors.push(c)-1}
+ function quad(g,a,b,c,d){g.faces.push(a,b,c,a,c,d)}
+ // Surfaces of revolution: spheres, schematic individual p contributions, bonds.
+ function round(g,x,y,z,rx,rz,col,lobe=0){
+  let a=g.colors.length,nu=lobe?30:19,nv=lobe?24:13;
+  for(let i=0;i<=nv;i++){
+   let t=PI*i/nv,sn=Math.sin(t),cs=Math.cos(t);
+   let rad=rx*sn*(1+lobe*.36*cs),dr=rx*(cs+lobe*.36*Math.cos(2*t));
+   for(let h=0;h<nu;h++){
+    let ca=Math.cos(TAU*h/nu),sa=Math.sin(TAU*h/nu);
+    let b=vertex(g,x+rad*ca,y+rad*sa,z+rz*cs,unit([rz*sn*ca,rz*sn*sa,dr]),col);
+    if(i){let c=a+i*nu+(h+1)%nu;quad(g,b-nu,c-nu,c,b)}
+   }
+  }
+ }
+ function bond(g,[x,y],[u,v],r){
+  const n=10,a=g.colors.length,d=Math.hypot(u-x,v-y);
+  for(let k=0;k<2;k++)for(let i=0;i<n;i++){
+   let q=Math.cos(TAU*i/n),p=Math.sin(TAU*i/n),l=-(v-y)/d*q,o=(u-x)/d*q;
+   vertex(g,(k?u:x)+r*l,(k?v:y)+r*o,r*p,[l,o,p],4);
+   if(k){let t=(i+1)%n;quad(g,a+i,a+t,a+t+n,a+i+n)}
+  }
+ }
+ const skeletons=ix.map(sel=>{
+  const g=mesh();
+  sites.forEach((s,i)=>{
+   let h=[s[0]*1.65,s[1]*1.65,0],active=i===sel,adj=[1,6].includes(Math.abs(i-sel));
+   bond(g,s,sites[(i+1)%7],.047);bond(g,s,h,.032);
+   round(g,...s,active?.168:.132,active?.168:.132,active?5:adj?6:2);
+   round(g,...h,.084,.084,3)
+  });
+  return g
+ });
+ function contributions(coeff){
+  const g=mesh();
+  sites.forEach(([x,y],i)=>{
+    let v=coeff[i];if(Math.abs(v)<1e-10)return;
+    const a=Math.sqrt(Math.abs(v));
+    for(let d of [1,-1])round(g,x,y,d*(.045+.463*a),.284*a,.463*a,v*d>0?0:1,d);
+  });return g
+ }
+ // Implicit isosurfaces of a signed LCAO field. Only calculate the upper half,
+ // then use odd reflection through the molecular plane for the lower lobes.
+ const N=81,Q=29,D=.054, L=N*N,total=L*Q,cent=(N-1)/2;
+ const grid=(i)=>(i-cent)*D;
+ let basis=null;
+ function prepare(){
+  if(basis)return;
+  basis=sites.map(([x0,y0])=>{
+   const a=new Float32Array(total);
+   for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    let r2=(grid(x)-x0)**2+(grid(y)-y0)**2;
+    for(let k=1;k<Q;k++){let z=k*D;a[k*L+y*N+x]=z*Math.exp(-3.6*Math.sqrt(r2+z*z))}
+   }return a
+  })
+ }
+ const offsets=[0,1,N,N+1,L,L+1,L+N,L+N+1],edges=[];
+ for(let a=0;a<8;a++)for(let d=1;d<8;d*=2)if(!(a&d))edges.push([a,a+d]);
+ function surface(coeff,iso){
+  prepare();
+  const g=mesh(),c=unit(coeff),field=new Float32Array(total);
+  for(let k=0;k<7;k++)for(let i=0;i<total;i++)field[i]+=c[k]*basis[k][i];
+  const idx=new Int32Array(total),vals=new Float64Array(8);
+  for(const sgn of [1,-1]){
+   idx.fill(-1);
+   for(let k=0;k<Q-1;k++)for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){
+    let i=k*L+y*N+x,mask=0;
+    for(let v=0;v<8;v++){vals[v]=sgn*field[i+offsets[v]]-iso;if(vals[v]>0)mask|=1<<v}
+    if(!mask||mask===255)continue;
+    let ax=0,ay=0,az=0,count=0;
+    for(let [a,b] of edges){
+     if((vals[a]>0)===(vals[b]>0))continue;
+     let t=vals[a]/(vals[a]-vals[b]);
+     ax+=(a&1)+((b&1)-(a&1))*t;ay+=((a>>1)&1)+(((b>>1)&1)-((a>>1)&1))*t;az+=(a>>2)+((b>>2)-(a>>2))*t;count++
+    }
+    const X=grid(x+ax/count),Y=grid(y+ay/count),Z=(k+az/count)*D;
+    let gx=0,gy=0,gz=0;
+    for(let a=0;a<7;a++){
+     const dx=X-sites[a][0],dy=Y-sites[a][1],r=Math.hypot(dx,dy,Z);
+     const w=sgn*c[a]*Math.exp(-3.6*r),b=w*3.6*Z/r;
+     gx+=b*dx;gy+=b*dy;gz+=b*Z-w
+    }
+    let nn=unit([gx,gy,gz]),id=idx[i]=vertex(g,X,Y,Z,nn,sgn>0?0:1);
+    vertex(g,X,Y,-Z,[nn[0],nn[1],-nn[2]],sgn>0?1:0);
+    // Dual quads connect the four incident cells around each crossing edge.
+    for(let a=0;a<3;a++){
+      if((vals[0]>0)===(vals[1<<a]>0))continue;
+      let u=a===0?N:1,v=a===2?N:L;
+      let b=idx[i-u],d=idx[i-v],e=idx[i-u-v];
+      if(b>=0&&d>=0&&e>=0){quad(g,id,b,e,d);quad(g,id+1,b+1,e+1,d+1)}
+    }
+   }
+  }
+  return g
+ }
+ let state={sel:0,kind:'mo',key:'',coeff:[],iso:.022,labels:true,opacity:.71};
+ let yaw=-1.27,el=.42,zoom=1,cache=new Map(),W,H,scale,body,orb,buf,points=[],keyAt='',pending=false;
+ const rgba=(r,g,b,a=255)=>((a<<24)|(Math.min(255,b|0)<<16)|(Math.min(255,g|0)<<8)|Math.min(255,r|0))>>>0;
+ let x1,y1,x2,y2,cy,sy,ce,se;
+ function project(x,y,z){
+  const t=sy*x+cy*y;
+  return [W/2+(cy*x-sy*y)*scale,H/2-(se*t+ce*z)*scale,-ce*t+se*z]
+ }
+ let tmp=new Float32Array(0);
+ function raster(g,layer){
+  const n=g.pts.length,p=g.pts,nm=g.norm,faces=g.faces;
+  if(tmp.length<n*2)tmp=new Float32Array(n*2);
+  const t=tmp,dst=layer.data,zbuf=layer.z;zbuf.fill(-1e8);
+  for(let i=0;i<n;i+=3){
+    const x=p[i],y=p[i+1],z=p[i+2],h=sy*x+cy*y,o=i*2;
+    t[o]=W/2+(cy*x-sy*y)*scale;t[o+1]=H/2-(se*h+ce*z)*scale;t[o+2]=-ce*h+se*z;
+    let a=nm[i],b=nm[i+1],c=nm[i+2],v=sy*a+cy*b;
+    const nx=cy*a-sy*b,ny=se*v+ce*c,nz=-ce*v+se*c;
+    let light=Math.max(0,-.39*nx+.61*ny+.69*nz),rimg=Math.max(0,1-Math.max(nz,0));
+    const spec=Math.pow(Math.max(0,-.214*nx+.333*ny+.918*nz),28);
+    let gain=.64+.43*light+.038*ny;
+    let white=36*Math.pow(rimg,3)+83*spec+8*light;
+    let col=colors[g.colors[i/3]];
+    t[o+3]=col[0]*gain+white;t[o+4]=col[1]*gain+white;t[o+5]=col[2]*gain+white
+  }
+  for(let k=0;k<faces.length;k+=3){
+    let a=faces[k]*6,b=faces[k+1]*6,c=faces[k+2]*6;
+    let x=t[a],y=t[a+1],u=t[b]-x,v=t[b+1]-y,q=t[c]-x,r=t[c+1]-y;
+    let det=u*r-q*v;if(Math.abs(det)<.00001)continue;
+    let x0=Math.max(0,Math.ceil(x+Math.min(0,u,q))),xmax=Math.min(W-1,Math.floor(x+Math.max(0,u,q)));
+    let y0=Math.max(0,Math.ceil(y+Math.min(0,v,r))),ymax=Math.min(H-1,Math.floor(y+Math.max(0,v,r)));
+    const da=r/det,db=-v/det,dc=-q/det,dd=u/det;
+    for(let Y=y0;Y<=ymax;Y++){
+     let al=da*(x0-x)+dc*(Y-y),be=db*(x0-x)+dd*(Y-y);
+     for(let X=x0;X<=xmax;X++,al+=da,be+=db){
+      let ga=1-al-be;if(al<-.00001||be<-.00001||ga<-.00001)continue;
+      let pos=Y*W+X,dep=t[a+2]*ga+t[b+2]*al+t[c+2]*be;
+      if(zbuf[pos]>=dep)continue;zbuf[pos]=dep;
+      dst[pos]=rgba(t[a+3]*ga+t[b+3]*al+t[c+3]*be,t[a+4]*ga+t[b+4]*al+t[c+4]*be,t[a+5]*ga+t[b+5]*al+t[c+5]*be);
+     }
+    }
+  }
+ }
+ const layer=()=>({data:new Uint32Array(W*H),z:new Float32Array(W*H)});
+ function paint(){
+  pending=false;
+  let cw=canvas.clientWidth,ch=canvas.clientHeight;if(!cw||!ch)return;
+  const ratio=Math.min(Math.max(1.7,window.devicePixelRatio||1),2,Math.sqrt(1500000/(cw*ch)));
+  const w=Math.round(cw*ratio),h=Math.round(ch*ratio);
+  if(W!==w||H!==h){W=canvas.width=w;H=canvas.height=h;body=layer();orb=layer();buf=ctx.createImageData(W,H)}
+  let show=state.kind!=='skeleton',id=[state.kind,state.key,state.iso].join(':');
+  if(show&&!cache.has(id)){
+    if(cache.size>=12)cache.delete(cache.keys().next().value);
+    cache.set(id,state.kind==='mo'?surface(state.coeff,state.iso):contributions(state.coeff))
+  }
+  cy=Math.cos(yaw);sy=Math.sin(yaw);ce=Math.cos(el);se=Math.sin(el);
+  const pad=state.labels?27:13;
+  scale=zoom*Math.min((W-2*pad*ratio)/4.12,(H-2*pad*ratio)/Math.max(2.85,4.14*Math.abs(se),3.28*Math.abs(se)+1.85*ce));
+  raster(skeletons[state.sel],body);
+  if(show)raster(cache.get(id),orb);
+  const px=new Uint32Array(buf.data.buffer),a=state.opacity;
+  for(let i=0;i<px.length;i++){
+    let skin=body.z[i]>-1e7?body.data[i]:0;
+    if(!show||orb.z[i]<=body.z[i]){px[i]=skin;continue}
+    const s=orb.data[i];
+    if(!skin){px[i]=s;continue}
+    px[i]=rgba((skin&255)*(1-a)+(s&255)*a,((skin>>8)&255)*(1-a)+((s>>8)&255)*a,((skin>>16)&255)*(1-a)+((s>>16)&255)*a)
+  }
+  ctx.putImageData(buf,0,0);
+  points=sites.map((site,i)=>{const [x,y,z]=project(...site),q=project(site[0]*1.81,site[1]*1.81,0);return {i,x,y,z,q}});
+  // Labels sit outside the H atoms. Resolve projection collisions in edge-on views.
+  let labels=[];
+  if(state.labels) for(let pt of [...points].sort((a,b)=>a.z-b.z)){
+    let [x,y]=pt.q;
+    if(Math.abs(se)<.31)y+=ratio*(pt.z<0?-28:28);
+    const bound=(x,x0,x1)=>Math.max(x0,Math.min(x1,x));
+    x=bound(x,19*ratio,W-19*ratio);y=bound(y,15*ratio,H-15*ratio);
+    for(let k=0;k<10&&labels.some(a=>Math.abs(a.x-x)<34*ratio&&Math.abs(a.y-y)<25*ratio);k++)y=bound(y+(y>H/2?-26:26)*ratio,14*ratio,H-14*ratio);
+    labels.push({i:pt.i,x,y});pt.label=[x,y];
+    const sel=pt.i===state.sel,adj=[1,6].includes(Math.abs(pt.i-state.sel));
+    const outline=sel?'#5144b3':adj?'#aa520d':'#7793ab';
+    ctx.beginPath();ctx.moveTo(pt.x,pt.y);ctx.lineTo(x,y);ctx.lineWidth=ratio*(sel?1.55:1);ctx.strokeStyle=outline;ctx.globalAlpha=.6;ctx.stroke();ctx.globalAlpha=1;
+  }
+  for(const {i,x,y} of labels){
+    const sel=i===state.sel,adj=[1,6].includes(Math.abs(i-state.sel));
+    ctx.beginPath();ctx.roundRect(x-15*ratio,y-11*ratio,30*ratio,22*ratio,9*ratio);
+    ctx.fillStyle=sel?'#4c42a7':adj?'#fff5dc':'#ffffff';ctx.fill();
+    ctx.strokeStyle=sel?'#4c42a7':adj?'#c16f17':'#b0c1d0';ctx.lineWidth=ratio;ctx.stroke();
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+(13*ratio)+'px system-ui,sans-serif';ctx.fillStyle=sel?'#fff':adj?'#8a4100':'#253c52';ctx.fillText('C'+sub(i),x,y)
+  }
+  canvas.dataset.current=state.key+':'+state.kind+':'+state.sel;
+  canvas.dataset.triangles=show?cache.get(id).faces.length/3:0
+ }
+ const refresh=()=>{if(!pending){pending=true;requestAnimationFrame(paint)}};
+ const setView=type=>{if(type==='top'){yaw=0;el=PI/2}else if(type==='side'){yaw=.09;el=0}else{yaw=-1.27;el=.42}zoom=1;refresh()};
+ function rotate(dx,dy){yaw+=dx;el=Math.max(-PI/2,Math.min(PI/2,el+dy));refresh()}
+ function magnify(x){zoom=Math.max(.65,Math.min(2.25,zoom*x));refresh()}
+ const pointers=new Map();let moved=false,dist=0;
+ const span=()=>{let [a,b]=Array.from(pointers.values());return Math.hypot(a.x-b.x,a.y-b.y)};
+ canvas.addEventListener('pointerdown',e=>{
+   if(e.button!==0)return;
+   canvas.setPointerCapture(e.pointerId);
+   if(!pointers.size)moved=false;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,a:e.clientX,b:e.clientY});
+   if(pointers.size===2){moved=true;dist=span()}
+ });
+ canvas.addEventListener('pointermove',e=>{
+  let p=pointers.get(e.pointerId);if(!p)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  p.x=e.clientX;p.y=e.clientY;
+  if(pointers.size===2){let v=span();if(dist>1)magnify(v/dist);dist=v}
+  else if(Math.hypot(p.x-p.a,p.y-p.b)>4||moved){moved=true;rotate(dx*.012,-dy*.012)}
+ });
+ canvas.addEventListener('pointerup',e=>{
+  if(!moved&&pointers.size===1&&pointers.has(e.pointerId)){
+   const box=canvas.getBoundingClientRect(),q=W/box.width,x=(e.clientX-box.left)*q,y=(e.clientY-box.top)*q;
+   const hit=points.find(p=>p.label&&Math.abs(p.label[0]-x)<=18*q&&Math.abs(p.label[1]-y)<=14*q)||
+    [...points].sort((a,b)=>b.z-a.z).find(p=>Math.hypot(x-p.x,y-p.y)<Math.max(18*q,scale*.19));
+   if(hit)onAtom(hit.i)
+  }pointers.delete(e.pointerId)
+ });
+ for(let event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>pointers.delete(e.pointerId));
+ canvas.addEventListener('keydown',e=>{
+  const act={ArrowLeft:()=>rotate(-.15,0),ArrowRight:()=>rotate(.15,0),ArrowUp:()=>rotate(0,.15),ArrowDown:()=>rotate(0,-.15),'+':()=>magnify(1.13),'-':()=>magnify(1/1.13),Home:()=>setView('reset')}[e.key];if(act){e.preventDefault();act()}
+ });
+ new ResizeObserver(refresh).observe(canvas);
+ return {update:patch=>{Object.assign(state,patch);refresh()},setView,magnify,refresh}
+}
+let kind='mo',advanced=false,trial=0;
+const scene=makeScene($('model'),selectAtom);
+function selectAtom(i){j=i;render()}
+function selectMode(i,v){m=i;mode=i===0?'cos':v||mode;render()}
+function advancedView(enable){
+ advanced=enable;
+ $('calc').hidden=$('more').hidden=!advanced;
+ $('work').classList.toggle('advanced',advanced);
+ $('simple').setAttribute('aria-pressed',String(!advanced));$('deep').setAttribute('aria-pressed',String(advanced));
+ $('cos').textContent=advanced?'A · cosine':'Orbital A';$('sin').textContent=advanced?'B · sine':'Orbital B';
+ render()
+}
+$('simple').onclick=()=>advancedView(false);$('deep').onclick=()=>advancedView(true);
+group.forEach((v,i)=>option('modes','m = '+v,()=>selectMode(i)));
+ix.forEach(v=>option('rows',v,()=>selectAtom(v)));
+$('cos').onclick=()=>selectMode(m,'cos');$('sin').onclick=()=>selectMode(m,'sin');
+for(const id of ['matrix','vector'])$(id).onclick=e=>{
+ const cell=e.target.closest(id==='matrix'?'.cell':'div.coeff > div');if(!cell)return;
+ const index=Array.from($(id).children).indexOf(cell);if(index>=0)selectAtom(Math.floor(index/(id==='matrix'?7:1)))
+};
+function setKind(x){kind=x;render()}
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>scene.setView(b.dataset.view));
+$('plus').onclick=()=>scene.magnify(1.16);$('minus').onclick=()=>scene.magnify(1/1.16);
+$('labels').onchange=()=>scene.update({labels:$('labels').checked});
+$('iso').oninput=()=>$('isonum').textContent=fmt(Number($('iso').value)/1000,3);
+$('iso').onchange=()=>{kind='mo';render()};
+$('isoReset').onclick=()=>{$('iso').value=22;$('iso').oninput();$('iso').onchange()};
+$('expand').onclick=()=>{
+ $('bigSelect').append(...$('toolbar').querySelectorAll('.group'));
+ $('big').append($('modelBox'));$('big').showModal();scene.refresh()
+};
+$('big').onclose=()=>{
+ $('toolbar').prepend(...$('bigSelect').querySelectorAll('.group'));
+ $('view').insertBefore($('modelBox'),$('atomline'));scene.refresh();$('expand').focus({preventScroll:true})
+};
+function syncModel(c,h){
+ const code=mode==='cos'?'A':'B';
+ const name='m = '+group[m]+' · '+(m?'Orbital '+code:'single orbital');
+ $('bigTitle').textContent='C₇H₇⁺ · '+name;
+ $('model').setAttribute('aria-label','Rotatable 3D model. '+name+'. Selected atom C'+sub(j)+'. '+(kind==='p'?'Individual p contributions.':kind==='mo'?'Positive and negative regions of the wave function.':'Carbon and hydrogen skeleton.'));
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(kind===b.dataset.kind)));
+ $('phaseLegend').hidden=kind==='skeleton';
+ $('observation').innerHTML=kind==='skeleton'?'<b>The skeleton stays the same.</b> Choose a carbon atom, then switch to “p contributions” to see its role in the selected orbital.':m===0?'<b>Lowest level.</b> All seven p orbitals have the same sign on a given side of the ring. This level has just one orbital.':'<b>Two orbitals share one energy.</b> Switch between A and B. The shape changes while the height in the Frost circle stays the same.';
+ $('atomline').innerHTML='<b>C'+sub(j)+'</b> · '+(c[j]===0?'No p contribution to this orbital.':(c[j]>0?'Positive':'Negative')+(advanced?' coefficient ('+fmt(c[j])+').':' p contribution above the ring.'))+' Its neighbours are C'+sub((j+6)%7)+' and C'+sub((j+1)%7)+'.';
+ const value=fmt(h,3,true).replace('＋','+');
+ $('energy').innerHTML=advanced?name+' · <span>(E − α) / B = '+value+'</span>':'Level '+(m+1)+' · '+(m?'Orbital '+code:'single orbital')+' · <span>Height '+value+'</span>';
+ $('scaleNote').textContent=advanced?'As in the lecture and Try-Test, we measure height from α in units of B = |β|. The symbol B for this energy unit is independent of the label “Orbital B”.':'Each line represents one orbital and each arrow one electron. The six π electrons fill the three lowest orbitals. The dashed centre line marks zero height.';
+ $('expl').innerHTML=m===0?'<b>2 electrons</b> fill the lowest orbital. Its energy lies one radius below the centre line.':m===1?'<b>4 electrons</b> fill this level. A and B each hold two electrons with opposite spins.':'<b>0 electrons</b> occupy this level in the ground state. Both orbitals are empty, but you can still explore their shapes.';
+ $('pairnote').textContent=m?'The two highlighted vertices have the same height. A and B are one possible pair of orbitals with that energy.':'This planar, fully conjugated ring has six π electrons. It satisfies Hückel’s rule, so the tropylium ion is aromatic.';
+ scene.update({kind,sel:j,key:m+'-'+mode,coeff:c,iso:Number($('iso').value)/1000,labels:$('labels').checked});
+}
+function frost(){
+ const x=127,y=163,r=100;
+ const p=ix.map(i=>{let t=2*Math.PI*i/7;return {x:x+r*Math.sin(t),y:y+r*Math.cos(t),h:-2*Math.cos(t),k:Math.min(i,7-i)}});
+ let s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="white" stroke="#92a8b8" stroke-width="1.6"/><polygon points="'+p.map(a=>a.x+','+a.y).join(' ')+'" fill="#ebf6f2" stroke="'+teal+'" stroke-width="2.1"/>';
+ s+=line(8,y,480,y,'#819bab',1.25,'4 4')+text(493,y+6,advanced?'α':'0')+text(127,23,'m')+text(315,23,'π orbitals')+text(431,23,advanced?'(E − α) / B':'Height');
+ function clickable(k,v,title,body){return '<g tabindex="0" role="button" aria-label="'+title+'" data-level="'+k+'" data-part="'+v+'"><title>'+title+'</title>'+body+'</g>'}
+ for(let i=0;i<4;i++){
+  const a=p[i],hot=i===m,c=hot?rust:ink,b=a.y;
+  s+=line(a.x,b,372,b,hot?rust:'#839aab',hot?2.45:1.2,'4 4');
+  for(const z of i===0?[315]:[285,345]){
+   const variant=z===345?'sin':'cos',letter=z===345?'B':'A',selected=hot&&variant===mode;
+   let d='<rect class="target" x="'+(z-27)+'" y="'+(b-23)+'" width="54" height="36" rx="6"/>';
+   if(selected)d+='<rect pointer-events="none" x="'+(z-27)+'" y="'+(b-24)+'" width="54" height="34" rx="6" fill="#ffead5" stroke="#bc661f" stroke-width="1.6"/>';
+   d+=line(z-20,b,z+20,b,c,hot?3.4:2.6);
+   if(i<2)for(let k of [-1,1]){
+    let u=z+k*5,t=k<0?b-18:b-4;
+    d+=line(u,b-4,u,b-18,teal,2.1)+line(u,t,u+3.4,t-4.3*k,teal,1.9)+line(u,t,u-3.4,t-4.3*k,teal,1.9)
+   }
+   if(i>0&&i!==1)d+=text(z,b-7,letter,c,14);
+   if(i===1)d+=text(z-17,b-6,letter,c,13);
+   s+=clickable(i,variant,'m = '+group[i]+', Orbital '+letter,d)
+  }
+  s+=clickable(i,'','Height '+fmt(a.h,3),'<rect class="target" x="383" y="'+(b-14)+'" width="94" height="28" rx="5"/>'+text(430,b+5,fmt(a.h,3,true).replace('＋','+'),c,18))
+ }
+ p.forEach((a,i)=>{const c=a.k===m?rust:teal,xx=x+(a.x-x)*1.17,yy=y+(a.y-y)*1.17;
+ let d='<circle class="target" cx="'+(xx+a.x)/2+'" cy="'+(yy+a.y)/2+'" r="20"/>'+dot(a.x,a.y,a.k===m?6.6:4.3,c)+dot(xx,yy,9,'white')+text(xx,yy+5,i,c,16);
+ s+=clickable(a.k,'','Vertex '+i+' · level m = '+group[a.k],d)});
+ $('frost').innerHTML='<svg viewBox="0 0 510 298" aria-label="Frost circle. Selected level m = '+group[m]+'">'+s+'</svg>'
+}
+function frostPick(e){
+ const b=e.target.closest('g[data-level]');if(!b)return;
+ const all=Array.from($('frost').querySelectorAll('g[data-level]')),i=all.indexOf(b);
+ selectMode(Number(b.dataset.level),b.dataset.part);
+ if(e.type==='keydown')$('frost').querySelectorAll('g[data-level]')[i].focus({preventScroll:true})
+}
+$('frost').onclick=frostPick;$('frost').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();frostPick(e)}};
+const prompts=[
+ ['What changes when you switch from A to B?','Choose m = 1 and 6, then select “p contributions”. Switch between A and B. Watch C₀ and the height of both orbital lines.','In B the coefficient at C₀ is zero, so its p contribution disappears. A and B are different orbitals with the same energy. We call this degeneracy.',1,'p','reset'],
+ ['Why is there a gap in the plane of the ring?','View the lowest orbital from the side. Compare the colours above and below the ring.','All the p orbitals change sign across the plane of the ring. Their sum is zero in this plane. It is a nodal plane of every π orbital shown here.',0,'mo','side'],
+ ['Why are there six arrows?','Compare the seven orbital lines in the Frost circle with the seven carbon atoms. Count the arrows from the bottom up.','The seven p orbitals form seven π molecular orbitals. The positive charge leaves six π electrons. Two fill the lowest orbital and four fill the next pair.',1,'mo','top'],
+ ['What does an empty orbital look like?','In the top view, compare the lowest orbital with the highest pair (m = 3 and 4). Count the sign changes as you go around one face of the ring.','The lowest orbital has the same sign everywhere on one face. Each orbital of the highest pair changes sign six times around the ring. An empty orbital describes a possible state.',3,'p','top']
+];
+function setTrial(apply){
+ const [title,body,ans,v,style,view]=prompts[trial];
+ $('quizTitle').textContent=title;$('quizBody').textContent=body;$('answer').textContent=ans;$('answer').hidden=true;$('show').textContent='Show explanation';$('show').setAttribute('aria-expanded','false');
+ if(apply){j=0;kind=style;selectMode(v,'cos');scene.setView(view);if(window.innerWidth<900)$('toolbar').scrollIntoView({block:'start'})}
+}
+$('show').onclick=()=>{let open=$('answer').hidden;$('answer').hidden=!open;$('show').textContent=open?'Hide explanation':'Show explanation';$('show').setAttribute('aria-expanded',String(open))};
+$('again').onclick=()=>{trial=(trial+1)%prompts.length;setTrial(true)};
+setTrial(false);
+function render(){
+ const theta=2*Math.PI*m/7,h=-2*Math.cos(theta),r=(j+1)%7,l=(j+6)%7;
+ const c=ix.map(i=>{const v=Math[mode](i*theta);return Math.abs(v)<1e-14?0:v});
+ const product=M.map(row=>row.reduce((s,v,i)=>s+v*c[i],0));
+ const height=2*Math.sin(theta-Math.PI/2);
+ const err=Math.max(...product.map((v,i)=>Math.abs(v-height*c[i])));
+ for(let [id,v] of [['modes',m],['rows',j]])$(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===v)));
+ for(let id of ['cos','sin'])$(id).setAttribute('aria-pressed',String(mode===id));
+ $('sin').disabled=m===0;
+ $('where').innerHTML='<b>θ = '+m+' · 360°/7 = '+fmt(360*m/7,3)+'°</b> &nbsp; · &nbsp; c<sub>j</sub> = '+mode+'(jθ). '+(m?'Cosine and sine give two independent orbitals with the same energy.':'All coefficients are equal. The sine would give the zero vector.')+' We use unnormalised vectors to simplify the arithmetic.';
+ $('matrix').innerHTML=M.map((row,k)=>row.map((a,b)=>'<div class="cell '+(k===b?'diag':a?'couple':'')+(k===j?' active':'')+'">'+(a?'−1':'0')+'</div>').join('')).join('');
+ $('matrix').setAttribute('aria-label','7 by 7 matrix. Only entries for neighbouring atoms equal minus one. In row '+j+' these are columns '+l+' and '+r+'.');
+ $('vector').innerHTML=c.map((v,k)=>'<div class="'+(k===j?'focusCell':k===r||k===l?'hit':'')+'"><span>c'+sub(k)+'</span><span>'+fmt(v)+'</span></div>').join('');
+ $('eq').innerHTML='(Mc)'+sub(j)+' = −(c'+sub(l)+' + c'+sub(r)+')<br> ≈ −('+fmt(c[l])+' + '+par(c[r])+') ≈ '+fmt(product[j]);
+ $('test').textContent='h · c'+sub(j)+' ≈ '+fmt(h)+' × '+par(c[j])+' ≈ '+fmt(h*c[j]);
+ $('special').textContent=c[j]===0?'Both sides are zero here. Avoid dividing by zero. Try row 1 instead.':'Both sides give the same value. Compare other rows. The display rounds to four decimal places.';
+ $('result').textContent='h = −2 cos('+fmt(360*m/7,3)+'°) ≈ '+fmt(h,6);
+ syncModel(c,h);
+ frost();
+ let s='',z=109,f=44;
+ for(let v=-2;v<=2;v++){let b=z-f*v;s+=line(39,b,953,b,v?'#cad8e0':ink,v?1:1.4)+text(22,b+5,fmt(v,0),ink,15)}
+ ix.forEach(i=>{let x=108+i*128,a=c[i],b=product[i];for(let [pos,w,col] of [[x-16,a,indigo],[x+16,b,teal]])s+='<rect x="'+(pos-13)+'" y="'+(z-f*Math.max(0,w))+'" width="26" height="'+Math.abs(f*w)+'" rx="2" fill="'+col+'"/>';s+=dot(x+16,z-height*a*f,6,'white')+dot(x+16,z-height*a*f,4.2,rust)+text(x,223,'C'+sub(i),j===i?rust:ink,18)});
+ $('chart').innerHTML=svg(980,236,'The matrix product equals the original vector multiplied by the height from the Frost circle.',s);
+ $('check').textContent=(err<1e-12?'All seven equations agree to within 10⁻¹². ':'Check the calculation. ')+(h<0?'A negative height reverses the sign of each nonzero coefficient.':'A positive height preserves the sign of each coefficient.');
+}
+render()
+
+</script>
+</html>

@@ -24,7 +24,7 @@
 </header>
 <main>
   <nav class="sections" aria-label="Theory topics">
-    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Energy scales</a>
+    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Frost formula</a><a href="#frost-app">Optional 3D app</a>
   </nav>
 
   <article class="lesson theory" id="mo">
@@ -95,71 +95,90 @@
   <article class="lesson theory" id="frost">
     <header>
       <div class="eyebrow">G2 <span>Cyclic π systems</span></div>
-      <h2>From the polygon to the energy levels</h2>
+      <h2>How to read a Frost circle</h2>
       <a class="jump" href="unit04_bonding_symmetry.html#g2">← Back to G2</a>
     </header>
     <div class="reading">
+      <p>In G1, two π* orbitals shared the same energy. In a ring you can spot orbitals of equal energy by looking for vertices at the same height. A Frost circle gives you the energy diagram for an ideal ring of equivalent, interacting p orbitals.</p>
       <div class="paired">
         <section>
-          <h3>What does a vertex represent?</h3>
-          <p>In the simple Hückel model, a ring of n equivalent, interacting p orbitals gives n π molecular orbitals. A regular polygon with <strong>one vertex pointing down</strong> displays their relative energies.</p>
-          <p>A vertex marks an orbital energy. The drawing does not locate an electron on one carbon. Vertices at the same height represent different orbitals of equal energy.</p>
+          <h3>How many lines? How many arrows?</h3>
+          <ol>
+            <li><strong>Count p orbitals.</strong> In a conjugated carbon ring, each participating C atom supplies one perpendicular p orbital. A set of n p orbitals gives n π molecular orbitals.</li>
+            <li><strong>Draw n vertices.</strong> Inscribe a regular polygon with one vertex pointing straight down. Label it m = 0. Number the others anticlockwise up to n − 1.</li>
+            <li><strong>Draw one line per vertex.</strong> Project each vertex horizontally. A pair of vertices at the same height gives two distinct orbitals of equal energy. We call them degenerate.</li>
+            <li><strong>Count electrons separately.</strong> Start with one π electron per carbon for these neutral carbon rings. Subtract one per positive charge or add one per negative charge. Each electron gets one arrow.</li>
+          </ol>
         </section>
         <figure class="inset">
-          <svg viewBox="0 0 400 248" role="img" aria-label="A three-membered ring has a single low energy at minus two B and two equal energies at plus B. The vertical radius from alpha to the bottom is two B.">
-            <circle cx="127" cy="128" r="95" stroke="#9bafbe" fill="white" stroke-width="1.7"/>
-            <path d="M127 223L209.27 80.5H44.73Z" fill="#eef2ff" stroke="#4338ca" stroke-width="2.4"/>
-            <path d="M16 128H366M210 80.5H360M127 223H337" stroke="#668294" stroke-width="1.3" stroke-dasharray="5 5"/>
-            <path d="M127 128V223M122 134L127 128 132 134M122 217L127 223 132 217" fill="none" stroke="#087868" stroke-width="1.9"/>
-            <g fill="#087868"><circle cx="127" cy="223" r="5"/><circle cx="209.27" cy="80.5" r="5"/><circle cx="44.73" cy="80.5" r="5"/></g>
-            <g stroke="#162740" stroke-width="2.7"><path d="M251 80.5H296M315 80.5H360M283 223H328"/></g>
-            <g fill="#162740" font-weight="600" font-size="16" text-anchor="middle">
-              <text x="127" y="19">n = 3</text><text x="305" y="65">α + B</text><text x="305" y="207">α − 2B</text>
-              <text x="145" y="160" fill="#087868">2B</text><text x="378" y="133">α</text>
+          <svg viewBox="0 0 422 282" role="img" aria-label="The lowest vertex of a triangle gives one orbital at height minus two. Vertices 1 and 2 give two orbitals at height plus one. The radius is two B.">
+            <g stroke="#91a4b8" fill="white" stroke-width="1.55">
+              <circle cx="128" cy="147" r="95"/>
+              <path d="M128 242L210.27 99.5H45.73Z" fill="#ecf7f3" stroke="#086c61" stroke-width="2.4"/>
+              <path d="M15 147H397M128 242H250" fill="none" stroke="#688196" stroke-dasharray="4 4"/>
+              <path d="M210.27 99.5H250" stroke="#b65c20" stroke-dasharray="4 4"/>
+              <path d="M128 147V242M123 153L128 147 133 153M123 236L128 242 133 236" fill="none" stroke="#087868" stroke-width="1.9"/>
+            </g>
+            <g fill="#b54a1c"><circle cx="210.27" cy="99.5" r="5"/><circle cx="45.73" cy="99.5" r="5"/></g>
+            <circle cx="128" cy="242" r="5" fill="#086c61"/>
+            <g stroke="#b54a1c" stroke-width="3"><path d="M259 99.5H297M314 99.5H352"/><path d="M286 242H324" stroke="#162740"/></g>
+            <g fill="#162740" font-weight="650" font-size="16" text-anchor="middle">
+              <text x="128" y="27">n = 3</text><text x="306" y="27">π orbitals</text><text x="389" y="27">h</text>
+              <text x="128" y="267">0</text><text x="145" y="193" fill="#086c61">2B</text>
+              <text x="237" y="152" stroke="#fbfcfe" stroke-width="6" paint-order="stroke">α</text>
+              <text x="389" y="152" stroke="#fbfcfe" stroke-width="6" paint-order="stroke">0</text>
+              <text fill="#b54a1c" x="226" y="89">1</text><text fill="#b54a1c" x="30" y="89">2</text>
+              <text x="389" y="105" fill="#b54a1c">+1</text><text x="389" y="247">−2</text>
             </g>
           </svg>
-          <figcaption>Example · A triangle gives three orbitals at two energies. The centre line is the reference energy α.</figcaption>
+          <figcaption>Three orbitals at two energies. The orange lines each hold up to two electrons. The labels m identify positions in the energy diagram. They do not assign electrons to individual atoms.</figcaption>
         </figure>
       </div>
-      <h3 id="units">One radius, two ways to report the height</h3>
-      <p>In the usual Hückel convention β is negative. Write <b>B = |β|</b> for its positive magnitude. With α at the centre, the radius represents 2B. Use m = 0, …, n − 1.</p>
+      <h3 id="units">Why does the formula start at −90°?</h3>
+      <p>The centre line marks α, the reference energy of a carbon p orbital. Set its height to zero. Use <strong>B = |β|</strong>, the magnitude of the interaction between neighbouring p orbitals. The radius labelled 2β in the lecture spans <strong>two units</strong> on this scale. A vertex below the centre has a negative height.</p>
+      <p>Start at the bottom, at −90° from the horizontal. Each step around the circle adds 360°/n. The sine gives the vertical fraction of the radius. Multiply by 2 to get the signed height in units of B.</p>
       <div class="formula">
-        <b>E<sub>m</sub> = α + 2β cos(2πm/n)</b>
-        <span>Hückel energy · use radians for 2πm/n.</span>
+        <b>h<sub>m</sub> = (E<sub>m</sub> − α) / B = 2 sin(m × 360° / n − 90°)</b>
+        <span>Use DEG. Check that sin(−90°) = −1.</span>
       </div>
-      <div class="formula">
-        <b>(E<sub>m</sub> − α) / B = 2 sin(360° m/n − 90°)</b>
-        <span>Signed height in the lecture diagram · use degrees.</span>
-      </div>
-      <p>The formulas agree because sin(θ − 90°) = −cos θ and β = −B. At m = 0 the lowest orbital must be below α. To report heights in units of the radius, divide the values in B by two.</p>
-      <table class="scale-table">
-        <caption>Triangle · the same levels on two scales</caption>
-        <thead><tr><th scope="col">m</th><th scope="col">E − α</th><th scope="col">In B</th><th scope="col">In 2B</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">0</th><td>−2B</td><td>−2</td><td>−1</td></tr>
-          <tr><th scope="row">1, 2</th><td>+B</td><td>+1</td><td>+0.5</td></tr>
-        </tbody>
-      </table>
-      <p><strong>On paper</strong> label the zero and the unit. If the task gives a radius of “2β”, show the physical offset as well, for example E₀ − α = −2B = −1 × (2B). Keep unrounded values until the final line.</p>
+      <p>For the triangle, each step is 120°. At m = 0 the height is 2 sin(−90°) = −2. At m = 1 it is 2 sin(30°) = +1. At m = 2 it is 2 sin(150°) = +1. Both upper vertices are half a radius above the centre.</p>
       <details>
-        <summary>Why are the levels paired?</summary>
-        <div>Reflecting a vertex across the vertical diameter maps m to n − m at the same height. The lowest orbital is unique. An even ring also has a single vertex at the top. Count each member of a pair when checking the total number of orbitals.</div>
-      </details>
-      <details>
-        <summary>When does the electron count predict aromaticity?</summary>
+        <summary>Which heights can I get by symmetry?</summary>
         <div>
-          <p>First check that the ring is monocyclic, planar or nearly planar, and conjugated all the way around. For these Hückel systems, filling 4k + 2 π electrons (k = 0, 1, 2, …) gives a closed aromatic shell. The planar, continuously conjugated 4k case is antiaromatic.</p>
-          <p>A real ring can evade this geometry. Cyclooctatetraene adopts a tub shape and is non-aromatic. A regular octagon is an idealised model for that molecule.</p>
+          <p>Reflect the polygon across the vertical diameter. For a vertex off this axis, the partner of m is n − m at the same height. Copy the height and draw a separate line for the partner.</p>
+          <p>The bottom vertex stands alone. With an even number of vertices, the top vertex also stands alone. Check that you have drawn exactly n lines.</p>
         </div>
       </details>
+      <h3>Fill the lines and decide whether the ring is aromatic</h3>
+      <p>Fill the lowest orbitals first. Put at most two electrons with opposite spins on each line. For two lines at the same energy, put one electron on each with parallel spins before pairing. A closed shell has only completely filled and completely empty orbitals, with a gap between them.</p>
+      <div class="rule-check">
+        <p><strong>Check the ring first.</strong> Is it cyclic, planar or nearly planar, with continuous p-orbital overlap around the ring? A break in this overlap makes the ring non-aromatic.</p>
+        <p><strong>Then count.</strong> For a single ring meeting these conditions in its ground state, 4k + 2 π electrons (2, 6, 10, …) give an aromatic system. A count of 4k (4, 8, 12, …) gives an antiaromatic system. Here k is an integer used for counting electrons. The polygon size n counts orbitals.</p>
+      </div>
+      <details>
+        <summary>Try it · Where do the electrons go in C₃H₃⁺?</summary>
+        <div>The planar, fully conjugated cyclopropenyl cation has three p orbitals and 3 − 1 = 2 π electrons. Put both arrows on the bottom line with opposite spins. Both upper lines remain empty. With k = 0, the ion satisfies 4k + 2 = 2 and is aromatic.</div>
+      </details>
+      <details>
+        <summary>Why can a regular octagon be misleading?</summary>
+        <div>Planar, continuously conjugated cyclobutadiene has four π electrons and is antiaromatic. An ideal planar, conjugated eight-membered ring with eight π electrons would also have a 4k count. Real cyclooctatetraene adopts a tub shape and is non-aromatic. A polygon cannot tell you the actual shape of a molecule.</div>
+      </details>
+      <aside class="after-g2" id="frost-app">
+        <div>
+          <div class="eyebrow">Optional · After G2</div>
+          <h3>Same energy, different shapes</h3>
+          <p>In <strong>Explore</strong>, select the pair 1 &amp; 6 and switch between A and B. Compare the signs above and below the ring. The colours show the sign of the wave function. The app displays one extra decimal place.</p>
+          <p><strong>With matrix</strong> adds the calculation behind each shape. This part is entirely optional.</p>
+        </div>
+        <a class="launch-app" href="UE04_Hueckel_Matrix.html">Explore π orbitals in 3D →</a>
+      </aside>
       <aside class="explore" id="compare">
-        <h3>Explore after drawing · Same electron count, different ring</h3>
-        <p>Start with n = 7, six π electrons and β = −1. Compare your energies with the <strong>Level (E ↑)</strong> column. The μ column gives an eigenvalue multiplied by β when computing the energy. Check the sign before comparing.</p>
-        <p>Keep six electrons and change n to 6. Which level loses its degeneracy? The simulator holds the polygon regular, so its drawing alone cannot establish molecular planarity.</p>
+        <h3>Optional comparison · Change the ring size</h3>
+        <p>In PhysSandbox, set n = 7, six π electrons and β = −1. Compare the <strong>Level (E ↑)</strong> column with your diagram. Keep six electrons and set n = 6. What happens to the highest pair of lines?</p>
         <a href="https://physandbox.com/chemistry/frost-circle-aromaticity" target="_blank" rel="noopener">PhysSandbox · Frost circle ↗</a>
       </aside>
     </div>
-    <footer>L23 · Slides 43–48 · <a href="https://goldbook.iupac.org/terms/view/H02867" target="_blank" rel="noopener">IUPAC · Hückel rule ↗</a> <a href="unit04_bonding_symmetry.html#g2">← Back to G2</a></footer>
+    <footer><span>L23 · Slides 45–48 · Exercise 13 · Try-Test Q8 · <a href="https://goldbook.iupac.org/terms/view/H02867" target="_blank" rel="noopener">IUPAC · Hückel rule ↗</a></span> <a href="unit04_bonding_symmetry.html#g2">← Back to G2</a></footer>
   </article>
 </main>
 <footer class="credit">IMC Krems · Physical Chemistry II · Lecture by Manfred Kerschbaumer · Coaching by Erich Kerzendorfer</footer>
