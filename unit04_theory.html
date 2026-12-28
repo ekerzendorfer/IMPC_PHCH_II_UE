@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="unit02_style.css">
   <link rel="stylesheet" href="unit04.css">
   <link rel="stylesheet" href="unit04-symmetry.css">
+  <link rel="stylesheet" href="unit04-ligand.css">
   <script defer src="calculator-dock.js"></script>
 </head>
 <body>
@@ -25,7 +26,7 @@
 </header>
 <main>
   <nav class="sections" aria-label="Theory topics">
-    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Frost formula</a><a href="#frost-app">Optional 3D app</a><a href="#symmetry">C1 · Point groups</a><a href="#symmetry-dipole">Dipole test</a>
+    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Frost formula</a><a href="#frost-app">Optional 3D app</a><a href="#symmetry">C1 · Point groups</a><a href="#symmetry-dipole">Dipole test</a><a href="#ligand-field">R1 · Ligand field</a>
   </nav>
 
   <article class="lesson theory" id="mo">
@@ -233,6 +234,71 @@
   <p><strong>Water again.</strong> The bisector survives both mirror tests and the half-turn. Symmetry permits a dipole along that line. Its magnitude and which way it points depend on the charge distribution. If every possible direction fails a test, the permanent dipole must be zero.</p>
     </div>
     <footer>L24 · Slides 6, 8, 15–16, 19, 21 and 26–27 · Try-Test Q14–16 <a href="unit04_bonding_symmetry.html#c1">← Back to C1</a></footer>
+  </article>
+  <article class="lesson theory" id="ligand-field" aria-labelledby="ligand-field-title">
+    <header>
+      <div class="eyebrow">R1 <span>Theory · Octahedral field</span></div>
+      <h2 id="ligand-field-title">Why do five d orbitals split into two sets?</h2>
+      <a class="jump" href="unit04_bonding_symmetry.html#r1">← Back to R1</a>
+    </header>
+    <div class="r1-body">
+      <p class="r1-lead">Start with an imaginary spherical shell of ligand charge. Each of the five d orbitals has the same energy. Set that energy to zero. Now redistribute the charge equally over the six ligand positions.</p>
+      <h3>Where is the electron density?</h3>
+      <p>In the electrostatic crystal-field model, electron density pointing towards donor atoms experiences stronger repulsion. Look along the metal–ligand axes in the <a href="unit04_bonding_symmetry.html#r1-model">model</a>. A change of viewing angle leaves the orbital energies unchanged.</p>
+      <div class="r1-halves"><section><strong>Higher pair &nbsp; · &nbsp; e<sub>g</sub></strong><p>The lobes of d<sub>x²−y²</sub> point along x and y. The two large lobes of d<sub>z²</sub> point along z. Its ring in the xy plane belongs to the same orbital.</p></section>
+        <section><strong>Lower set of three &nbsp; · &nbsp; t<sub>2g</sub></strong><p>The lobes of d<sub>xy</sub>, d<sub>xz</sub> and d<sub>yz</sub> point between the axes. All three have zero amplitude along each metal–ligand axis in this model.</p></section></div>
+      <h3>Why −0.4 and +0.6?</h3>
+      <p>The gap is Δ<sub>o</sub>. Keep the mean of the <strong>five orbitals</strong> at zero. Divide the gap into five steps. Move three orbitals down two steps each and two orbitals up three steps each. The shifts balance.</p>
+      <div class="r1-formula">3 × (−0.4 Δ<sub>o</sub>) + 2 × (+0.6 Δ<sub>o</sub>) = 0</div>
+      <p>For the ligand field stabilisation energy (LFSE), count <b>electrons</b> in each set. Here LFSE is the signed orbital contribution relative to the spherical field. The energy shift from the free ion to the spherical field is excluded.</p><div class="r1-formula">LFSE / Δ<sub>o</sub> = −0.4 × n(t<sub>2g</sub>) + 0.6 × n(e<sub>g</sub>)</div>
+      <h3>Worked example &nbsp; · &nbsp; Chromium(III), d³</h3>
+      <figure class="r1-scheme"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 252" role="img" aria-label="Chromium(III). Three singly occupied orbitals in each field, all in t2g on the right.">
+          <text x="157" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Spherical field</text>
+          <text x="458" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Octahedral field</text>
+          <path d="M19 225L19 49" fill="none" stroke="#1b3550" stroke-width="1.8" />
+          <path d="M14 56L19 46L24 56" fill="none" stroke="#1b3550" stroke-width="2"/>
+          <text x="19" y="36" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">E</text>
+          <path d="M268 145L414 70" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+          <path d="M268 145L391 195" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+          <path d="M268 145L660 145" fill="none" stroke="#5b7088" stroke-width="1.5" stroke-dasharray="6,5"/>
+          <text x="306" y="137" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">0</text>
+          <rect x="45.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <path d="M65.0 157L65.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+          <path d="M60.0 140.68 L65.0 133 L70.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+          <rect x="91.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <path d="M111.0 157L111.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+          <path d="M106.0 140.68 L111.0 133 L116.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+          <rect x="137.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <path d="M157.0 157L157.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+          <path d="M152.0 140.68 L157.0 133 L162.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+          <rect x="183.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="229.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="415.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="461.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="392.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <path d="M412.0 207L412.0 183" fill="none" stroke="#1b3550" stroke-width="2.4" />
+          <path d="M407.0 190.68 L412.0 183 L417.0 190.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+          <rect x="438.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <path d="M458.0 207L458.0 183" fill="none" stroke="#1b3550" stroke-width="2.4" />
+          <path d="M453.0 190.68 L458.0 183 L463.0 190.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+          <rect x="484.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <path d="M504.0 207L504.0 183" fill="none" stroke="#1b3550" stroke-width="2.4" />
+          <path d="M499.0 190.68 L504.0 183 L509.0 190.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+          <text x="528" y="75" text-anchor="middle" fill="#086c61" font-size="20" font-weight="750">e<tspan dy="4" font-size="12">g</tspan></text>
+          <text x="552" y="201" text-anchor="middle" fill="#086c61" font-size="20" font-weight="750">t<tspan dy="4" font-size="12">2g</tspan></text>
+          <text x="611" y="75" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">+0.6 Δ<tspan dy="4" font-size="12">o</tspan></text>
+          <text x="615" y="201" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">−0.4 Δ<tspan dy="4" font-size="12">o</tspan></text>
+          <path d="M658 70L658 195" fill="none" stroke="#086c61" stroke-width="2" />
+          <path d="M652 70L664 70" fill="none" stroke="#086c61" stroke-width="2" />
+          <path d="M652 195L664 195" fill="none" stroke="#086c61" stroke-width="2" />
+          <rect x="640" y="117" width="36" height="27" fill="#f6f9fc" rx="4"/>
+          <text x="658" y="136" text-anchor="middle" fill="#086c61" font-size="17" font-weight="720">Δ<tspan dy="4" font-size="12">o</tspan></text>
+        </svg><figcaption>Cr³⁺ has three d electrons. In the lower set, place one electron in each orbital with parallel spins.</figcaption></figure>
+      <p>Three unpaired electrons make the complex paramagnetic. The energy change is <b>3 × (−0.4 Δ<sub>o</sub>) = −1.2 Δ<sub>o</sub></b>.</p>
+      <div class="r1-note"><strong>What changes from the fourth electron onwards?</strong><p>Compare the cost of occupying a higher orbital with the cost P of pairing. For high-spin d⁶, Δ<sub>o</sub> &lt; P in this model. Fill as many orbitals singly as possible before pairing. The two spins in a pair must be opposite.</p></div>
+      <p class="r1-small"><strong>For R1</strong> &nbsp; Use the given spin state to draw the arrows. Omit P only when calculating the orbital contribution. Any unpaired electrons make the complex paramagnetic.</p>
+    </div>
+    <footer>L23 · Slides 52–55 and 63 <a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds" target="_blank" rel="noopener">OpenStax · Chemistry: Atoms First 2e, §19.3</a><a href="unit04_bonding_symmetry.html#r1-model">3D model →</a></footer>
   </article>
 </main>
 <footer class="credit">IMC Krems · Physical Chemistry II · Lecture by Manfred Kerschbaumer · Coaching by Erich Kerzendorfer</footer>

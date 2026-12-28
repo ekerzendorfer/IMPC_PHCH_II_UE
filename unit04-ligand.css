@@ -1,0 +1,1102 @@
+/* R1 · styling shared by the practice sheet, the 3D model and its companion. */
+:is(#r1, #r1-model, #ligand-field) {
+  --edge: var(--stroke);
+  --teal: #086c61;
+  --rust: #994518;
+  --warm: #fff4e5;
+  --green: #e9f5f1;
+  --tone: var(--teal);
+  --light: #e9f5f1;
+}
+.r1-body {
+  padding: 1.28rem 1.42rem;
+  line-height: 1.49;
+}
+#r1 .r1-body,
+#ligand-field .r1-body {
+  margin: auto;
+  max-width: 65rem;
+}
+.r1-body figcaption {
+  padding: 0;
+  line-height: 1.35;
+  border: 0;
+}
+.r1-body .r1-scheme figcaption {
+  border-top: 1px solid var(--edge);
+}
+.r1-body .r1-gallery figcaption {
+  padding: 0;
+}
+.r1-body .r1-gallery figure {
+  margin: 0;
+}
+#r1 .jump + .jump {
+  margin-left: 0;
+}
+#r1 .lock-note {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--edge);
+}
+#r1 .lock-note a {
+  font-weight: 650;
+  white-space: nowrap;
+}
+#solution-r1.solution {
+  background: white;
+}
+#solution-r1 summary {
+  background: var(--light);
+  color: var(--teal);
+}
+#solution-r1 > div {
+  padding: 0.95rem 1rem;
+}
+.r1-steps {
+  padding: 0;
+}
+.r1-printonly {
+  display: none !important;
+}
+.r1-bar,
+.r1-range > div,
+.r1-controls,
+.r1-controls > div,
+.r1-actions,
+.r1-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  flex-wrap: wrap;
+}
+.r1-body h3,
+.r1-body p,
+.r1-body figure {
+  margin: 0;
+}
+.r1-body {
+  padding: 1.25rem 1.42rem;
+}
+.r1-body h3 {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  margin: 1.16rem 0 0.45rem;
+}
+.r1-body h3 small {
+  font-weight: 550;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-left: 0.5rem;
+}
+.r1-body p {
+  margin-bottom: 0.67rem;
+}
+.r1-body p:last-child {
+  margin-bottom: 0;
+}
+.r1-lead {
+  font-size: 1.13rem;
+  line-height: 1.5;
+  margin-bottom: 1.06rem;
+}
+.r1-small,
+.r1-caption,
+.r1-actions,
+.r1-bar span,
+.r1-body figcaption,
+.r1-guide,
+.r1-coach,
+.r1-controls {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.r1-note,
+.r1-prompt,
+.r1-halves > section {
+  padding: 0.92rem 1.06rem;
+  border-left: 3px solid var(--teal);
+  background: var(--green);
+  border-radius: 0 0.55rem 0.55rem 0;
+  margin: 0.95rem 0;
+}
+.r1-note p,
+.r1-prompt p,
+.r1-halves p,
+.r1-steps p {
+  margin-top: 0.21rem;
+}
+.r1-note strong {
+  color: var(--teal);
+}
+.r1-prompt {
+  background: var(--warm);
+  border-color: #b45620;
+}
+.r1-prompt strong {
+  color: var(--rust);
+}
+.r1-steps {
+  border-block: 1px solid var(--edge);
+}
+.r1-steps > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding: 0.69rem 0;
+}
+.r1-steps > div + div {
+  border-top: 1px solid var(--edge);
+}
+.r1-steps b {
+  color: var(--rust);
+}
+.r1-halves,
+.r1-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.r1-halves > section {
+  margin: 0.16rem 0;
+}
+.r1-halves > section:first-child {
+  background: #f0f3ff;
+  border-color: #5168b2;
+}
+.r1-formula {
+  text-align: center;
+  color: #142942;
+  font-size: 1.12rem;
+  font-weight: 600;
+  background: #eff4f9;
+  border-radius: 0.45rem;
+  padding: 0.85rem 0.45rem;
+  margin: 0.75rem 0;
+}
+.r1-scheme {
+  background: #f6f9fc;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.7rem;
+  max-width: 49rem;
+  margin: 1.03rem auto;
+  break-inside: avoid;
+}
+.r1-scheme svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+}
+.r1-scheme figcaption {
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--edge);
+  padding-top: 0.45rem;
+}
+.r1-body button,
+.r1-body input {
+  font: inherit;
+  color: inherit;
+}
+.r1-body button {
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  background: white;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  font-weight: 660;
+  cursor: pointer;
+  padding: 0.56rem 0.75rem;
+  touch-action: manipulation;
+}
+.r1-body button:hover {
+  border-color: var(--teal);
+  background: #f2fbf9;
+}
+.r1-body button[aria-pressed='true'],
+.r1-body form button {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+.r1-body form button:hover {
+  background: #06594f;
+}
+.r1-body input {
+  accent-color: var(--teal);
+}
+.r1-body sub {
+  font-size: 0.8em;
+  line-height: 0;
+}
+.r1-grid {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.r1-pane {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--edge);
+  border-radius: 0.82rem;
+  min-width: 0;
+  overflow: hidden;
+}
+.r1-bar {
+  min-height: 3.74rem;
+  border-bottom: 1px solid var(--edge);
+  padding: 0.58rem 1rem;
+  gap: 0.4rem;
+}
+.r1-bar strong {
+  font-size: 1.09rem;
+  line-height: 1.3;
+}
+#r1-current {
+  font-size: 1.38rem;
+  padding: 0 0.3rem;
+}
+.r1-tools {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.r1-tools button {
+  padding: 0.5rem 0.62rem;
+  font-size: 0.88rem;
+}
+.r1-stage {
+  position: relative;
+  flex: 1;
+  background: radial-gradient(closest-side, #fff 28%, #f6f9fc);
+  min-height: clamp(330px, 31vw, 425px);
+}
+#r1-scene {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#r1-hint,
+#r1-reset {
+  position: absolute;
+  bottom: 0.65rem;
+}
+#r1-hint {
+  pointer-events: none;
+  left: 0.88rem;
+  font-size: 0.79rem;
+  color: #546a7e;
+}
+#r1-reset {
+  right: 0.68rem;
+  font-size: 0.82rem;
+  padding: 0.32rem 0.55rem;
+  color: var(--muted);
+}
+#r1-scene:focus-visible {
+  outline-offset: -3px;
+}
+.r1-controls {
+  padding: 0.56rem 1rem;
+  border-top: 1px solid var(--edge);
+  color: var(--ink);
+}
+.r1-controls label,
+.r1-phases {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.r1-controls input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.43rem 0 0;
+}
+.r1-phases {
+  cursor: auto;
+  font-size: 0.85rem;
+}
+.r1-sw {
+  display: inline-block;
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 50%;
+  margin-right: 0.32rem;
+  vertical-align: baseline;
+}
+.r1-gold {
+  background: #e69a29;
+}
+.r1-purple {
+  background: #655ad1;
+}
+.r1-green {
+  background: #129f97;
+}
+.r1-caption {
+  background: #f6f9fc;
+  margin: 0;
+  border-top: 1px solid var(--edge);
+  padding: 0.62rem 1rem;
+  font-size: 0.86rem;
+}
+.r1-choose {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.32rem;
+  padding: 0.84rem 0.94rem 0;
+}
+.r1-choose button {
+  padding: 0.64rem 0.2rem 0.72rem;
+  font-size: 1.05rem;
+}
+.r1-ratio {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0 0.62rem;
+}
+#r1-levels {
+  display: block;
+  width: 100%;
+  max-height: 252px;
+}
+.r1-range {
+  padding: 0 1.13rem 0.7rem;
+}
+.r1-range label {
+  font-size: 0.89rem;
+  font-weight: 680;
+}
+#r1-amount {
+  width: 100%;
+  display: block;
+  margin: 0.04rem 0;
+  cursor: pointer;
+  height: 1.65rem;
+}
+.r1-range button {
+  padding: 0.1rem 0;
+  background: none;
+  color: var(--teal);
+  border: 0;
+  font-size: 0.85rem;
+}
+.r1-range button:hover {
+  text-decoration: underline;
+}
+#r1-fraction {
+  font-weight: 690;
+  font-size: 0.92rem;
+}
+.r1-explain {
+  padding: 0.73rem 1.05rem;
+  background: #edf8f5;
+  min-height: 6.2rem;
+  border-top: 1px solid #d5e8e4;
+}
+.r1-explain > strong {
+  color: var(--teal);
+}
+.r1-explain p {
+  font-size: 0.91rem;
+  margin: 0.25rem 0 0;
+}
+.r1-guide {
+  margin-top: 0.9rem;
+  justify-content: flex-start;
+  color: var(--ink);
+}
+.r1-guide > div {
+  display: flex;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+.r1-guide button {
+  font-size: 0.88rem;
+}
+.r1-coach {
+  margin: 0.64rem 0 0;
+}
+.r1-checks {
+  border: 1px solid var(--edge);
+  border-radius: 0.66rem;
+}
+.r1-checks form {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.25rem 1.1rem;
+  align-items: center;
+  padding: 0.88rem 1rem;
+}
+.r1-checks form + form {
+  border-top: 1px solid var(--edge);
+}
+.r1-checks form span {
+  display: block;
+  font-size: 0.91rem;
+  color: var(--muted);
+}
+.r1-checks output {
+  grid-column: 1/-1;
+  font-size: 0.93rem;
+  color: #9e3f12;
+  font-weight: 600;
+}
+.r1-checks output:empty {
+  display: none;
+}
+.r1-entries {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.r1-entries label {
+  font-weight: 640;
+}
+.r1-body form input {
+  background: #fff;
+  border-radius: 0.38rem;
+  border: 1px solid #8da7bd;
+  padding: 0.45rem;
+  width: 5.5rem;
+  margin-left: 0.23rem;
+  font-weight: 500;
+}
+#r1-en {
+  width: 8rem;
+}
+.r1-body form[data-good='yes'] output {
+  color: var(--teal);
+}
+.r1-body form[data-good='yes'] input {
+  border-color: var(--teal);
+  background: #edfaf5;
+}
+.r1-body form[data-good='no'] input {
+  border-color: #ba6529;
+  background: #fff8ef;
+}
+.r1-actions {
+  margin: 0.83rem 0;
+}
+@media (max-width: 930px) {
+  .r1-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+  .r1-tools button {
+    padding: 0.48rem 0.36rem;
+    font-size: 0.8rem;
+  }
+  .r1-stage {
+    min-height: 332px;
+  }
+  .r1-controls {
+    gap: 0.42rem 0.8rem;
+  }
+  .r1-controls > div {
+    gap: 0.6rem;
+  }
+  .r1-controls label {
+    font-size: 0.84rem;
+  }
+  .r1-bar {
+    padding: 0.52rem 0.7rem;
+  }
+  .r1-choose {
+    padding: 0.7rem 0.62rem 0;
+  }
+  .r1-choose button {
+    font-size: 0.94rem;
+  }
+  .r1-checks form {
+    gap: 0.35rem 0.65rem;
+  }
+}
+@media (max-width: 800px) {
+  .r1-grid {
+    grid-template-columns: 1fr;
+  }
+  .r1-body {
+    padding: 1rem;
+  }
+  .r1-stage {
+    min-height: clamp(292px, 75vw, 404px);
+  }
+  .r1-checks form {
+    grid-template-columns: 1fr auto;
+  }
+  .r1-checks form > div:first-child {
+    grid-column: 1/-1;
+  }
+  .r1-entries {
+    gap: 0.6rem;
+  }
+  .r1-explain {
+    min-height: 0;
+  }
+}
+@media (max-width: 585px) {
+  .r1-halves {
+    grid-template-columns: 1fr;
+  }
+  .r1-steps > div {
+    grid-template-columns: 4.2rem 1fr;
+    gap: 0.5rem;
+  }
+  .r1-bar {
+    min-height: 0;
+  }
+  .r1-bar span {
+    font-size: 0.8rem;
+  }
+  #r1-current {
+    padding: 0;
+  }
+  .r1-tools {
+    gap: 0.16rem;
+  }
+  .r1-tools button {
+    padding: 0.49rem 0.42rem;
+  }
+  #r1-hint {
+    bottom: 0.45rem;
+    left: 0.5rem;
+    font-size: 0.7rem;
+  }
+  #r1-reset {
+    right: 0.4rem;
+    bottom: 0.32rem;
+  }
+  .r1-scheme {
+    padding: 0.5rem 0.25rem;
+  }
+  .r1-scheme figcaption {
+    font-size: 0.84rem;
+    padding: 0.4rem;
+  }
+  .r1-controls {
+    padding: 0.6rem 0.7rem;
+  }
+  .r1-controls label {
+    font-size: 0.9rem;
+  }
+  .r1-checks form {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.85rem;
+  }
+  .r1-checks form > div:first-child {
+    width: 100%;
+  }
+  .r1-entries label {
+    white-space: nowrap;
+  }
+  .r1-body form input {
+    font-size: 16px;
+    width: 4rem;
+  }
+  .r1-body {
+    padding: 0.87rem;
+  }
+  .r1-grid .r1-bar,
+  .r1-grid .r1-choose {
+    padding-inline: 0.5rem;
+  }
+  .r1-stage {
+    min-height: 0;
+    aspect-ratio: 1/1;
+    flex: none;
+  }
+  .r1-lead {
+    font-size: 1.05rem;
+  }
+  .r1-guide > div {
+    gap: 0.35rem;
+  }
+  .r1-guide button {
+    font-size: 0.82rem;
+    padding: 0.5rem;
+  }
+  .r1-tools button,
+  .r1-choose button {
+    min-height: 39px;
+  }
+}
+@media print {
+  .r1-screen,
+  .r1-checks button,
+  .r1-checks output {
+    display: none !important;
+  }
+  .r1-printonly {
+    display: block !important;
+  }
+  .r1-body {
+    max-width: none;
+    padding: 3mm 0;
+  }
+  .r1-lead {
+    font-size: 11.2pt;
+    line-height: 1.38;
+    margin: 0 0 3mm;
+  }
+  .r1-body h3 {
+    margin: 3.3mm 0 1.65mm;
+    font-size: 12.15pt;
+  }
+  .r1-body h3 small {
+    font-size: 9.5pt;
+  }
+  .r1-body p {
+    margin-bottom: 2.1mm;
+  }
+  .r1-note,
+  .r1-prompt,
+  .r1-halves > section {
+    padding: 2.5mm 3mm;
+    margin: 3mm 0;
+  }
+  .r1-note p,
+  .r1-prompt p,
+  .r1-halves p,
+  .r1-steps p {
+    margin-top: 0.7mm;
+  }
+  .r1-halves {
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+  .r1-halves > section {
+    margin: 0;
+  }
+  .r1-steps > div {
+    grid-template-columns: 20mm 1fr;
+    gap: 3mm;
+    padding: 2.3mm 0;
+  }
+  .r1-small {
+    font-size: 9.5pt;
+  }
+  .r1-formula {
+    font-size: 11pt;
+    padding: 1.9mm 1.8mm;
+    margin: 2.2mm 0;
+  }
+  .r1-scheme {
+    padding: 1.6mm 2mm;
+    margin: 2.5mm auto;
+  }
+  .r1-scheme svg {
+    width: 100%;
+    height: 50mm;
+  }
+  .r1-scheme figcaption {
+    font-size: 9pt;
+    margin-top: 0.7mm;
+    padding-top: 1.4mm;
+  }
+  #r1 .r1-scheme svg {
+    height: 52mm;
+  }
+  #r1 a,
+  #ligand-field a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .r1-checks form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1mm;
+    padding: 1.5mm 2mm;
+  }
+  .r1-checks form span {
+    display: none;
+  }
+  .r1-entries {
+    gap: 4mm;
+  }
+  .r1-entries input {
+    visibility: hidden;
+    width: 19mm;
+    padding: 0;
+    height: 5mm;
+  }
+  #r1-en {
+    width: 25mm;
+  }
+  .r1-entries label {
+    border-bottom: 1px solid #9aadc1;
+    padding-bottom: 1.2mm;
+    display: inline-block;
+  }
+  .r1-write {
+    height: 16mm;
+    background: repeating-linear-gradient(white 0mm, white 7.55mm, #a1b5c8 7.55mm, #a1b5c8 7.8mm);
+  }
+  .r1-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.25mm;
+  }
+  .r1-gallery figure {
+    background: #f6f9fc;
+    padding: 1mm 1mm 1.6mm;
+    border: 1px solid var(--edge);
+    border-radius: 1.8mm;
+  }
+  .r1-gallery canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .r1-gallery figcaption {
+    text-align: center;
+    font-size: 9.3pt;
+  }
+  .r1-gallery strong {
+    display: block;
+    color: var(--ink);
+    font-size: 12pt;
+  }
+  .r1-legend {
+    text-align: center;
+    color: #435f76;
+    font-size: 9pt;
+    margin: 1.6mm 0 2mm;
+  }
+  #r1-model .r1-steps > div {
+    grid-template-columns: 6mm 1fr;
+    gap: 1mm;
+    padding: 1.5mm 0;
+  }
+  #r1-model .r1-scheme svg {
+    height: 44mm;
+  }
+  #r1-model .r1-note p {
+    font-size: 9.6pt;
+    line-height: 1.3;
+  }
+  #r1 h3 {
+    margin-top: 2.6mm;
+  }
+  #r1 .r1-body {
+    padding-block: 2.4mm 0;
+  }
+  #r1 .r1-lead {
+    margin-bottom: 2.2mm;
+  }
+  #r1 .r1-scheme {
+    margin: 2mm auto;
+  }
+  #r1 .r1-write {
+    height: 14mm;
+    background: repeating-linear-gradient(white 0mm, white 6.55mm, #a1b5c8 6.55mm, #a1b5c8 6.8mm);
+  }
+  #solution-r1 .r1-scheme svg {
+    height: 54mm;
+  }
+  #ligand-field .r1-scheme svg {
+    height: 43mm;
+  }
+  #ligand-field .r1-body,
+  #r1-model .r1-body {
+    font-size: 10.1pt;
+    line-height: 1.32;
+    padding: 2mm 0;
+  }
+  #ligand-field .r1-formula {
+    padding: 1.45mm 1.8mm;
+    margin-block: 1.8mm;
+  }
+  #ligand-field .r1-lead,
+  #r1-model .r1-lead {
+    font-size: 10.6pt;
+    line-height: 1.34;
+    margin-bottom: 2mm;
+  }
+  #ligand-field p,
+  #r1-model p {
+    margin-bottom: 1.65mm;
+  }
+  #ligand-field .r1-body p:last-child,
+  #r1-model .r1-body p:last-child {
+    margin-bottom: 0;
+  }
+  #ligand-field h3,
+  #r1-model h3 {
+    margin: 2.3mm 0 1.35mm;
+  }
+  #ligand-field .r1-halves > section,
+  #ligand-field .r1-note,
+  #r1-model .r1-note {
+    padding: 2mm 2.5mm;
+  }
+  #ligand-field .r1-scheme,
+  #r1-model .r1-scheme {
+    margin: 1.8mm auto;
+  }
+  #r1-model .r1-gallery canvas {
+    max-width: 49mm;
+    margin: auto;
+  }
+  #r1-model .r1-legend {
+    margin-bottom: 0;
+  }
+  #r1-model .r1-scheme svg {
+    height: 43mm;
+  }
+  #r1-model .r1-note {
+    margin: 2mm 0 1mm;
+  }
+  #r1-model .r1-note p {
+    font-size: 9.2pt;
+  }
+  #r1-model .r1-steps > div {
+    padding-block: 1.4mm;
+  }
+  #r1-model .r1-steps p {
+    margin-top: 0.25mm;
+  }
+}
+#r1-levels [data-line] text {
+  pointer-events: none;
+}
+#r1-levels [data-line]:hover rect {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+@media print {
+  #r1 .r1-write {
+    height: 14mm;
+    background: white;
+    border-bottom: 1px solid #9aadc1;
+  }
+  #r1 .r1-write:before {
+    display: block;
+    content: '';
+    height: 6.8mm;
+    border-bottom: 1px solid #9aadc1;
+  }
+  #r1 .r1-scheme svg {
+    height: 50mm;
+  }
+  #r1 .r1-prompt {
+    margin: 2.1mm 0;
+  }
+  #r1-model .r1-gallery canvas {
+    max-width: 48mm;
+  }
+}
+.r1-controls .r1-phases {
+  gap: 0;
+}
+#r1-model .r1-tools button:focus-visible,
+#r1-model .r1-choose button:focus-visible {
+  outline-offset: 1px;
+}
+#r1-model #r1-levels [data-line] text {
+  pointer-events: none;
+}
+.r1-body .r1-scheme {
+  margin: 1rem auto;
+}
+.r1-body .r1-choose button {
+  font-size: 1.02rem;
+  padding: 0.62rem 0.15rem 0.7rem;
+}
+.r1-body .r1-tools button {
+  padding: 0.5rem 0.62rem;
+  font-size: 0.88rem;
+}
+.r1-body .r1-range button {
+  padding: 0.1rem 0;
+  background: none;
+  color: var(--teal);
+  border: 0;
+  font-size: 0.85rem;
+}
+.r1-body .r1-guide button {
+  font-size: 0.88rem;
+}
+#r1-model .r1-choose button[aria-pressed='true'],
+#r1-model .r1-tools button[aria-pressed='true'],
+#r1 .r1-checks button {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+#r1-model .r1-controls label {
+  font-weight: 500;
+}
+#r1-ligands,
+#r1-cage {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.45rem 0 0;
+}
+#r1 .r1-entries input {
+  border: 1px solid #8da7bd;
+  padding: 0.45rem;
+  margin-left: 0.23rem;
+  border-radius: 0.38rem;
+  width: 5.5rem;
+  background: white;
+}
+#r1 .r1-entries #r1-en {
+  width: 8rem;
+}
+#r1 form[data-good='yes'] .r1-entries input {
+  border-color: var(--teal);
+  background: #edfaf5;
+}
+#r1 form[data-good='no'] .r1-entries input {
+  border-color: #ba6529;
+  background: #fff8ef;
+}
+@media (max-width: 930px) {
+  .r1-body .r1-tools button {
+    padding: 0.48rem 0.36rem;
+    font-size: 0.8rem;
+  }
+  .r1-body .r1-choose button {
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 800px) {
+  .r1-body {
+    padding: 1rem;
+  }
+}
+@media (max-width: 585px) {
+  .r1-body {
+    padding: 0.86rem;
+  }
+  #r1 .r1-entries input {
+    width: 4rem;
+    font-size: 16px;
+  }
+  #solution-r1 > div {
+    padding: 0.62rem 0.5rem;
+  }
+  .r1-body .r1-scheme {
+    padding: 0.48rem 0.2rem;
+  }
+  .r1-body .r1-tools button {
+    padding: 0.45rem 0.38rem;
+  }
+}
+@media print {
+  :is(#r1, #r1-model, #ligand-field) {
+    font:
+      10.1pt/1.32 system-ui,
+      sans-serif;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    margin-bottom: 0;
+  }
+  :is(#r1, #r1-model, #ligand-field) > header {
+    padding: 1.1mm 2mm;
+    gap: 1.2mm;
+  }
+  :is(#r1, #r1-model, #ligand-field) > header h2 {
+    font-size: 16pt;
+  }
+  :is(#r1, #r1-model, #ligand-field) > footer {
+    font:
+      8.45pt/1.24 system-ui,
+      sans-serif;
+    padding: 2mm;
+    gap: 1mm;
+  }
+  .r1-body,
+  #r1 .r1-body,
+  #ligand-field .r1-body,
+  #r1-model .r1-body {
+    padding: 2.5mm 2mm;
+    line-height: 1.33;
+  }
+  #r1 .r1-body p,
+  #r1-model .r1-body p,
+  #ligand-field .r1-body p {
+    margin-bottom: 1.7mm;
+  }
+  .r1-body .r1-scheme {
+    padding: 1.6mm 2mm;
+    margin: 1.8mm auto;
+  }
+  #r1 .r1-entries input {
+    padding: 0;
+    height: 5mm;
+  }
+  #r1 .lock-note,
+  #r1 [data-release][hidden],
+  #r1 [data-release]:not([open]) {
+    display: none !important;
+  }
+  #solution-r1[open] {
+    break-before: page;
+    break-inside: auto;
+    margin: 0;
+    border: none;
+  }
+  #solution-r1 > div {
+    padding: 2mm 0 0;
+  }
+  #solution-r1 summary {
+    font-size: 12pt;
+    padding: 2mm;
+  }
+  #solution-r1 summary::after {
+    display: none;
+  }
+  #solution-r1 .r1-scheme svg {
+    height: 53mm;
+  }
+  #r1 .r1-write {
+    background: white;
+    height: 13mm;
+    border-bottom: 1px solid #9aadc1;
+  }
+  #r1 .r1-write::before {
+    display: block;
+    content: '';
+    height: 6.5mm;
+    border-bottom: 1px solid #9aadc1;
+  }
+  #r1-model .r1-steps > div {
+    padding-block: 1.1mm;
+  }
+  #r1-model .r1-body .r1-legend {
+    margin-top: 1.7mm;
+  }
+  #r1-model .r1-gallery canvas {
+    max-width: 45mm;
+  }
+  #r1-model .r1-note {
+    margin-top: 1.85mm;
+  }
+  #r1-model .r1-scheme svg {
+    height: 42mm;
+  }
+  #solution-r1 > div {
+    font:
+      10.15pt/1.35 system-ui,
+      sans-serif;
+  }
+  #r1-model .r1-gallery figcaption {
+    font-size: 9.35pt;
+  }
+  #r1-model .r1-steps p,
+  #r1 .r1-prompt p,
+  #ligand-field .r1-halves p,
+  #ligand-field .r1-note p {
+    margin-bottom: 0;
+  }
+}

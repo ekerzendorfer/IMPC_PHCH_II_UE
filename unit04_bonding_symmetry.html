@@ -7,9 +7,11 @@
   <link rel="stylesheet" href="unit02_style.css">
   <link rel="stylesheet" href="unit04.css">
   <link rel="stylesheet" href="unit04-symmetry.css">
+  <link rel="stylesheet" href="unit04-ligand.css">
   <script defer src="codes.js?v=ue04-1"></script>
   <script defer src="unit04-release.js"></script>
   <script defer src="unit04-symmetry.js"></script>
+  <script defer src="unit04-ligand.js"></script>
   <script defer src="unit04-oxygen.js"></script>
   <script defer src="unit04.js"></script>
   <script defer src="calculator-dock.js"></script>
@@ -37,9 +39,9 @@
 </header>
 <main>
   <nav class="sections" aria-label="In-class activities">
-    <a href="#g1">G1 · Oxygen</a><a href="#g2">G2 · Tropylium</a><a href="#c1">C1 · Symmetry</a><a href="#sources">Sources</a>
+    <a href="#g1">G1 · Oxygen</a><a href="#g2">G2 · Tropylium</a><a href="#c1">C1 · Symmetry</a><a href="#r1">R1 · Iron(II)</a><a href="#r1-model">3D · d orbitals</a><a href="#sources">Sources</a>
   </nav>
-  <p class="intro"><strong>Work on paper first.</strong> For G1 and G2, sketch the diagram before opening each guided step. Work in pairs for C1. Your lecturer will announce the in-class code after practice.</p>
+  <p class="intro"><strong>Work on paper first.</strong> For G1 and G2, sketch the diagram before opening each guided step. Work in pairs for C1. In R1, sketch both fields before checking the electron counts. Your lecturer will announce the in-class code after practice.</p>
 
   <section class="lesson" id="g1" aria-labelledby="g1-title">
     <header>
@@ -293,10 +295,233 @@
     </div>
     <footer>L24 · Slides 6, 8, 16, 19, 21 and 26 <span>Try-Test Q14–16 · PDF pp. 48–50</span></footer>
   </section>
+  <section class="lesson" id="r1" aria-labelledby="r1-title">
+    <header>
+      <div class="eyebrow">R1 <span>Practice · 25 min</span></div>
+      <h2 id="r1-title">Where does the sixth electron go?</h2>
+      <a class="jump" href="#r1-model">3D model · d orbitals ↓</a>
+      <a class="jump" href="unit04_theory.html#ligand-field">Theory · Octahedral splitting →</a>
+    </header>
+    <div class="r1-body">
+      <p class="r1-lead">Consider an octahedral <strong>high-spin Fe(II) complex</strong>. The metal ion has six d electrons. The six donor atoms lie on the x, y and z axes, one in each direction along each axis.</p>
+      <h3>1 &ensp; Sketch the energy levels <small>12 min on your own</small></h3>
+      <p>Start on paper. Look down the z axis and sketch the four donor positions in the xy plane. Draw d<sub>xy</sub> and d<sub>x²−y²</sub> on separate copies. Which orbital experiences more repulsion? Test your prediction in the <a href="#r1-model">3D model</a>.</p>
+      <p>Copy the diagram. Name the two sets and identify the orbitals in each. Add all six electrons as arrows on <strong>both</strong> sides. Mark the size of the gap and the energy of each set relative to the dashed line.</p>
+      <figure class="r1-scheme"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 252" role="img" aria-label="Empty spherical and octahedral levels. Add labels and electron arrows.">
+          <text x="157" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Spherical field</text>
+          <text x="458" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Octahedral field</text>
+          <path d="M19 225L19 49" fill="none" stroke="#1b3550" stroke-width="1.8" />
+          <path d="M14 56L19 46L24 56" fill="none" stroke="#1b3550" stroke-width="2"/>
+          <text x="19" y="36" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">E</text>
+          <path d="M268 145L414 70" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+          <path d="M268 145L391 195" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+          <path d="M268 145L660 145" fill="none" stroke="#5b7088" stroke-width="1.5" stroke-dasharray="6,5"/>
+          <text x="306" y="137" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">0</text>
+          <rect x="45.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="91.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="137.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="183.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="229.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="415.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="461.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="392.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="438.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <rect x="484.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+          <text x="523" y="75" text-anchor="middle" fill="#ab4d17" font-size="21" font-weight="550">?</text>
+          <text x="546" y="200" text-anchor="middle" fill="#ab4d17" font-size="21" font-weight="550">?</text>
+          <path d="M547 78L609 78" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+          <path d="M563 203L625 203" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+        </svg><figcaption>Each box represents one orbital. The dashed line marks the mean energy of the five d orbitals.</figcaption></figure>
+      <h3 id="r1-checks">2 &ensp; Check your results</h3>
+      <p>Count the electrons in each set and all unpaired electrons. Predict the magnetic behaviour. Calculate the <b>signed</b> orbital energy change in units of Δ<sub>o</sub>, omitting the pairing-energy term.</p>
+      <section class="r1-checks" aria-label="Three checks">
+        <form id="r1-occ"><div><strong>R1a &nbsp; Electrons in each set</strong><span>Count electrons, including pairs.</span></div>
+          <div class="r1-entries"><label>t<sub>2g</sub> <input id="r1-nt" maxlength="16" inputmode="numeric" autocomplete="off"></label> <label>e<sub>g</sub> <input id="r1-ne" maxlength="16" inputmode="numeric" autocomplete="off"></label></div><button>CHECK</button><output role="status"></output></form>
+        <form id="r1-spin"><div><strong>R1b &nbsp; Unpaired electrons</strong><span>Predict the magnetic behaviour on paper.</span></div>
+          <div class="r1-entries"><label>Total <input id="r1-un" maxlength="16" inputmode="numeric" autocomplete="off"></label></div><button>CHECK</button><output role="status"></output></form>
+        <form id="r1-lfse"><div><strong>R1c &nbsp; Orbital energy change</strong><span>Enter the signed number only.</span></div>
+          <div class="r1-entries"><label>LFSE / Δ<sub>o</sub> <input id="r1-en" maxlength="22" inputmode="text" spellcheck="false" autocomplete="off"></label></div><button>CHECK</button><output role="status"></output></form>
+      </section>
+      <div class="r1-actions r1-screen"><button class="r1-soft" id="r1-clear" type="button">Clear R1 entries</button><span id="r1-save" role="status">A decimal point or comma is accepted.</span><a href="unit04_theory.html#ligand-field">Theory · Worked example →</a></div>
+      <h3>3 &ensp; Compare your drawings <small>8 min in pairs</small></h3>
+      <p>Show your partner how the orientation of a d orbital affects its energy. Swap roles. If your paired electrons appear in different boxes, decide whether both diagrams can be correct.</p>
+      <div class="r1-prompt"><strong>Final discussion &nbsp; · &nbsp; 5 min</strong><p>Why do electrons four and five enter the higher set? Why does electron six enter the lower set? Give a reason for each choice.</p></div>
+      <div class="r1-write r1-printonly"></div>
+      <div class="release-area">
+        <p class="lock-note" data-lock-note="inclass">Compare your diagrams with a partner before opening the full solution. <a href="#release-form">Enter the in-class code ↑</a></p>
+        <details class="solution" id="solution-r1" data-release="inclass" hidden>
+          <summary>Show complete solution · R1</summary>
+          <div>
+            <p class="r1-lead">Fe²⁺ has six d electrons. Once each orbital holds one electron, where should the sixth go?</p>
+            <figure class="r1-scheme"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 252" role="img" aria-label="Iron(II). Five orbitals with one pair in both fields. The pair is in t2g in the octahedral field.">
+                <text x="157" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Spherical field</text>
+                <text x="458" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Octahedral field</text>
+                <path d="M19 225L19 49" fill="none" stroke="#1b3550" stroke-width="1.8" />
+                <path d="M14 56L19 46L24 56" fill="none" stroke="#1b3550" stroke-width="2"/>
+                <text x="19" y="36" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">E</text>
+                <path d="M268 145L414 70" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+                <path d="M268 145L391 195" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+                <path d="M268 145L660 145" fill="none" stroke="#5b7088" stroke-width="1.5" stroke-dasharray="6,5"/>
+                <text x="306" y="137" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">0</text>
+                <rect x="45.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M60.0 157L60.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M55.0 140.68 L60.0 133 L65.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <path d="M71.0 133L71.0 157" fill="none" stroke="#ab4d17" stroke-width="2.4" />
+                <path d="M66.0 149.32 L71.0 157 L76.0 149.32" fill="none" stroke="#ab4d17" stroke-width="2.4"/>
+                <rect x="91.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M111.0 157L111.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M106.0 140.68 L111.0 133 L116.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <rect x="137.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M157.0 157L157.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M152.0 140.68 L157.0 133 L162.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <rect x="183.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M203.0 157L203.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M198.0 140.68 L203.0 133 L208.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <rect x="229.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M249.0 157L249.0 133" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M244.0 140.68 L249.0 133 L254.0 140.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <rect x="415.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M435.0 82L435.0 58" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M430.0 65.68 L435.0 58 L440.0 65.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <text x="435.0" y="43" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">x²−y²</tspan></text>
+                <rect x="461.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M481.0 82L481.0 58" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M476.0 65.68 L481.0 58 L486.0 65.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <text x="481.0" y="43" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">z²</tspan></text>
+                <rect x="392.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M407.0 207L407.0 183" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M402.0 190.68 L407.0 183 L412.0 190.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <path d="M418.0 183L418.0 207" fill="none" stroke="#ab4d17" stroke-width="2.4" />
+                <path d="M413.0 199.32 L418.0 207 L423.0 199.32" fill="none" stroke="#ab4d17" stroke-width="2.4"/>
+                <text x="412.0" y="235" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">xy</tspan></text>
+                <rect x="438.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M458.0 207L458.0 183" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M453.0 190.68 L458.0 183 L463.0 190.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <text x="458.0" y="235" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">xz</tspan></text>
+                <rect x="484.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+                <path d="M504.0 207L504.0 183" fill="none" stroke="#1b3550" stroke-width="2.4" />
+                <path d="M499.0 190.68 L504.0 183 L509.0 190.68" fill="none" stroke="#1b3550" stroke-width="2.4"/>
+                <text x="504.0" y="235" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">yz</tspan></text>
+                <text x="528" y="75" text-anchor="middle" fill="#086c61" font-size="20" font-weight="750">e<tspan dy="4" font-size="12">g</tspan></text>
+                <text x="552" y="201" text-anchor="middle" fill="#086c61" font-size="20" font-weight="750">t<tspan dy="4" font-size="12">2g</tspan></text>
+                <text x="611" y="75" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">+0.6 Δ<tspan dy="4" font-size="12">o</tspan></text>
+                <text x="615" y="201" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">−0.4 Δ<tspan dy="4" font-size="12">o</tspan></text>
+                <path d="M658 70L658 195" fill="none" stroke="#086c61" stroke-width="2" />
+                <path d="M652 70L664 70" fill="none" stroke="#086c61" stroke-width="2" />
+                <path d="M652 195L664 195" fill="none" stroke="#086c61" stroke-width="2" />
+                <rect x="640" y="117" width="36" height="27" fill="#f6f9fc" rx="4"/>
+                <text x="658" y="136" text-anchor="middle" fill="#086c61" font-size="17" font-weight="720">Δ<tspan dy="4" font-size="12">o</tspan></text>
+              </svg><figcaption>Orange marks electron six. Any one of the three lower orbitals can hold the pair.</figcaption></figure>
+            <h3>R1a &nbsp; Build both configurations</h3>
+            <p><b>Spherical field.</b> All five orbitals have the same energy. Place five parallel arrows in five different boxes. Add one opposite arrow to any one box. The diagram now shows one pair and four single electrons.</p>
+            <p><b>Octahedral field.</b> The d<sub>xy</sub>, d<sub>xz</sub> and d<sub>yz</sub> orbitals form t<sub>2g</sub>. The d<sub>x²−y²</sub> and d<sub>z²</sub> orbitals form e<sub>g</sub>. Place three parallel arrows in the lower set. High spin means the next two electrons occupy the two upper orbitals separately before pairing begins.</p>
+            <div class="r1-prompt"><strong>Why does the sixth electron go back down?</strong><p>All five orbitals are now singly occupied. A pair is unavoidable in either set. With the same pairing cost in both, the lower set costs less by Δ<sub>o</sub>. The result is <b>t<sub>2g</sub>⁴ e<sub>g</sub>²</b>.</p></div>
+            <h3>R1b &nbsp; Count singly occupied boxes</h3>
+            <p>Two electrons in t<sub>2g</sub> and two in e<sub>g</sub> are unpaired. The total is <b>four</b>. The high-spin complex is <b>paramagnetic</b>.</p>
+            <h3>R1c &nbsp; Measure from the spherical reference</h3>
+            <div class="r1-formula">LFSE / Δ<sub>o</sub> = 4 × (−0.4) + 2 × (+0.6) = −1.6 + 1.2 = <b>−0.4</b></div>
+            <p>The orbital energy decreases by 0.4 Δ<sub>o</sub>. Its signed change is <b>−0.4 Δ<sub>o</sub></b>. The magnitude of the stabilisation is positive. Both diagrams have one pair, so the pair count has not changed.</p>
+            <div class="r1-note"><strong>Back to G1 &nbsp; · &nbsp; Why are both species paramagnetic?</strong><p>In <a href="#g1">G1</a>, O₂ has two unpaired electrons in antibonding π* molecular orbitals. Here, four unpaired electrons occupy metal d orbitals in the crystal-field model. In both cases, count the singly occupied orbitals.</p></div>
+            <p class="r1-small">Optional check for the complex &nbsp; · &nbsp; The spin-only estimate is μ = √[4(4 + 2)] μ<sub>B</sub> ≈ 4.90 μ<sub>B</sub>.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <footer>L23 · Slides 52–55 and 63 <span>Exam · Task 3D h), p. 5 · Related practice · Try-Test Q10, p. 44 (Ni²⁺)</span></footer>
+  </section>
+  <section class="lesson" id="r1-model" aria-labelledby="r1-model-title">
+    <header>
+      <div class="eyebrow">R1 <span>Octahedral field · 3D model</span></div>
+      <h2 id="r1-model-title">Which lobes point towards the ligands?</h2>
+      <a class="jump" href="#r1">Back to R1 ↑</a>
+    </header>
+    <div class="r1-body">
+      <div class="r1-screen">
+        <div class="r1-grid">
+          <section class="r1-pane r1-object">
+            <div class="r1-bar"><strong id="r1-current">d<sub>xy</sub></strong><div class="r1-tools" aria-label="View direction" role="group">
+                <button data-view="tilt">3D</button><button data-view="z">Along z</button><button data-view="x">Along x</button><button data-view="y">Along y</button></div></div>
+            <div class="r1-stage"><canvas id="r1-scene" tabindex="0" role="img" aria-label="Rotatable orbital and six ligand positions" aria-describedby="r1-hint r1-desc"></canvas>
+              <div id="r1-hint">Drag to rotate · Arrow keys</div><button id="r1-reset" title="Reset the 3D view" aria-label="Reset model">↺ Reset</button></div>
+            <div class="r1-controls"><div><label><input id="r1-ligands" type="checkbox" checked> <i class="r1-sw r1-gold"></i> Ligands</label><label><input id="r1-cage" type="checkbox" checked> Octahedron</label></div><div class="r1-phases"><i class="r1-sw r1-green"></i> + &nbsp; <i class="r1-sw r1-purple"></i> − &nbsp; Phase</div></div>
+            <p class="r1-caption" id="r1-viewnote">Six equivalent ligand sites surround the metal centre.</p>
+          </section>
+          <section class="r1-pane r1-chart">
+            <div class="r1-bar"><strong>Orbital energies</strong><span>Relative to the mean</span></div>
+            <div class="r1-choose" role="group" aria-label="Choose one d orbital"><button data-orb="0" type="button" aria-label="d xy">d<sub>xy</sub></button><button data-orb="1" type="button" aria-label="d xz">d<sub>xz</sub></button><button data-orb="2" type="button" aria-label="d yz">d<sub>yz</sub></button><button data-orb="3" type="button" aria-label="d x squared minus y squared">d<sub>x²−y²</sub></button><button data-orb="4" type="button" aria-label="d z squared">d<sub>z²</sub></button></div>
+            <div class="r1-ratio"><svg id="r1-levels" viewBox="0 0 436 222" role="img" aria-label="Energy of the five d orbitals"></svg></div>
+            <div class="r1-range">
+              <div><label for="r1-amount">Splitting shown</label><output id="r1-fraction" for="r1-amount">100%</output></div>
+              <input id="r1-amount" type="range" min="0" max="100" step="5" value="100" aria-label="Fraction of the final splitting shown">
+              <div><button id="r1-equal">Equal energies</button><button id="r1-full">Full splitting</button></div>
+            </div>
+            <div class="r1-explain" aria-live="polite"><strong id="r1-selected"></strong><p id="r1-desc"></p></div>
+          </section>
+        </div>
+        <div class="r1-guide"><b>Try these views</b><div><button data-scene="0">1 &nbsp; Between axes</button><button data-scene="1">2 &nbsp; Along axes</button><button data-scene="2">3 &nbsp; Find the ring</button></div></div>
+        <p class="r1-coach" id="r1-coach">Choose view 1, then view 2. Compare the lobes while the ligand positions stay fixed. Return the slider to zero and open the gap again.</p>
+      </div>
+      <div class="r1-printonly">
+        <p class="r1-lead">Look along z for the first two views. The two axial ligands are hidden. Compare the lobes with the four fixed ligand positions in the xy plane.</p>
+        <div class="r1-gallery">
+          <figure><canvas id="r1-shot0"></canvas><figcaption><strong>d<sub>xy</sub></strong>Between x and y</figcaption></figure>
+          <figure><canvas id="r1-shot1"></canvas><figcaption><strong>d<sub>x²−y²</sub></strong>Along x and y</figcaption></figure>
+          <figure><canvas id="r1-shot2"></canvas><figcaption><strong>d<sub>z²</sub></strong>Tilted view</figcaption></figure>
+        </div>
+        <p class="r1-legend"><i class="r1-sw r1-gold"></i> Ligand site &emsp; <i class="r1-sw r1-green"></i> Positive phase &emsp; <i class="r1-sw r1-purple"></i> Negative phase</p>
+        <h3>Trace the orbitals into the split levels</h3>
+        <figure class="r1-scheme"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 252" role="img" aria-label="The spherical level splits into a higher pair at plus 0.6 and a lower triplet at minus 0.4 in units of the gap.">
+            <text x="157" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Spherical field</text>
+            <text x="458" y="24" text-anchor="middle" fill="#1b3550" font-size="18" font-weight="700">Octahedral field</text>
+            <path d="M19 225L19 49" fill="none" stroke="#1b3550" stroke-width="1.8" />
+            <path d="M14 56L19 46L24 56" fill="none" stroke="#1b3550" stroke-width="2"/>
+            <text x="19" y="36" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">E</text>
+            <path d="M268 145L414 70" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+            <path d="M268 145L391 195" fill="none" stroke="#88a0b7" stroke-width="1.6" />
+            <path d="M268 145L660 145" fill="none" stroke="#5b7088" stroke-width="1.5" stroke-dasharray="6,5"/>
+            <text x="306" y="137" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">0</text>
+            <rect x="45.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <rect x="91.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <rect x="137.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <rect x="183.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <rect x="229.0" y="126" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <rect x="415.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <text x="435.0" y="43" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">x²−y²</tspan></text>
+            <rect x="461.0" y="51" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <text x="481.0" y="43" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">z²</tspan></text>
+            <rect x="392.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <text x="412.0" y="235" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">xy</tspan></text>
+            <rect x="438.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <text x="458.0" y="235" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">xz</tspan></text>
+            <rect x="484.0" y="176" width="40" height="38" rx="3" stroke="#455d77" stroke-width="1.8" fill="#ffffff"/>
+            <text x="504.0" y="235" text-anchor="middle" fill="#5b7088" font-size="15" font-weight="550">d<tspan dy="4" font-size="12">yz</tspan></text>
+            <text x="528" y="75" text-anchor="middle" fill="#086c61" font-size="20" font-weight="750">e<tspan dy="4" font-size="12">g</tspan></text>
+            <text x="552" y="201" text-anchor="middle" fill="#086c61" font-size="20" font-weight="750">t<tspan dy="4" font-size="12">2g</tspan></text>
+            <text x="611" y="75" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">+0.6 Δ<tspan dy="4" font-size="12">o</tspan></text>
+            <text x="615" y="201" text-anchor="middle" fill="#1b3550" font-size="17" font-weight="550">−0.4 Δ<tspan dy="4" font-size="12">o</tspan></text>
+            <path d="M658 70L658 195" fill="none" stroke="#086c61" stroke-width="2" />
+            <path d="M652 70L664 70" fill="none" stroke="#086c61" stroke-width="2" />
+            <path d="M652 195L664 195" fill="none" stroke="#086c61" stroke-width="2" />
+            <rect x="640" y="117" width="36" height="27" fill="#f6f9fc" rx="4"/>
+            <text x="658" y="136" text-anchor="middle" fill="#086c61" font-size="17" font-weight="720">Δ<tspan dy="4" font-size="12">o</tspan></text>
+          </svg><figcaption>The vertical positions indicate energy. The separation between the two rows is Δ<sub>o</sub>.</figcaption></figure>
+        <div class="r1-steps">
+          <div><b>1</b><section><strong>Compare the first two views</strong><p>Which orbital has zero density along x and y? Which one presents a lobe to each of the four visible ligands?</p></section></div>
+          <div><b>2</b><section><strong>Locate the ring</strong><p>Rotate the model with d<sub>z²</sub> selected. Identify its two large lobes and the ring. How many orbital boxes do you need for this shape?</p></section></div>
+          <div><b>3</b><section><strong>Open the energy gap</strong><p>Start at equal energies and move the slider halfway. How far has each set moved in units of the final gap? Does the average energy change?</p></section></div>
+        </div>
+      </div>
+      <div class="r1-note"><strong>Reading the model</strong><p>Teal and violet show opposite phases of the wavefunction. Both regions contain electron density. Gold marks ligand positions. The slider displays a fraction of the final gap Δ<sub>o</sub> on a fixed scale. It does not vary bond lengths or predict a real splitting energy.</p>
+        <p class="r1-small">The surfaces use the same |ψ| for all five real hydrogen-like 3d orbitals. This crystal-field model omits covalent mixing with ligands.</p></div>
+      <p class="r1-small r1-screen"><a href="unit04_theory.html#ligand-field">Why the levels move by different amounts →</a> &nbsp; · &nbsp; <a href="#r1-checks">Back to the R1 checks ↑</a></p>
+    </div>
+    <footer>L23 · Slides 52–53 <a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Quantum_Mechanics/09._The_Hydrogen_Atom/Atomic_Orbitals/d_Atomic_Orbitals" target="_blank" rel="noopener">Chemistry LibreTexts · d Atomic Orbitals</a></footer>
+  </section>
   <section id="sources" class="references">
     <h2>Sources &amp; further exploration</h2>
     <p>Manfred Kerschbaumer · <i>L23, Covalent Particles</i>, <i>L24, Symmetry</i> and <i>Try-Test for the Final Exam, 26 June 2026</i>. Page numbers refer to the course PDFs. Orbital numbering follows the valence-only convention in L23.</p>
     <p><a href="unit04_theory.html#oxygen-view">View the O₂ orbitals in 3D</a> · <a href="unit04_theory.html#compare">Compare rings in PhysSandbox</a> · <a href="unit04_theory.html#symmetry">Point groups and dipoles</a> · <a href="#g1">Back to G1 ↑</a></p>
+    <p><a href="unit04_theory.html#ligand-field">R1 · Crystal-field splitting and Cr³⁺</a> · <a href="#r1-model">Explore the five d orbitals in 3D</a></p>
   </section>
   <dialog class="magnifier" aria-labelledby="zoom-title">
     <div class="board-title"><span id="zoom-title"></span><button type="button" autofocus>Close ×</button></div>

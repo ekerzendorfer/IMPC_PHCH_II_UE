@@ -64,11 +64,13 @@
     }
     showState();
     message.textContent = labels[group] + ' solutions unlocked' + (saved ? '. ' : ' for this page only. ');
-    const jump = document.createElement('a');
-    const first = document.querySelector('[data-release="' + group + '"]');
-    jump.href = '#' + first.id;
-    jump.textContent = 'Go to ' + first.id.replace('solution-', '').toUpperCase() + ' solution ↓';
-    message.append(jump);
+    const solutions = document.querySelectorAll('[data-release="' + group + '"]');
+    solutions.forEach((solution, index) => {
+      const jump = document.createElement('a');
+      jump.href = '#' + solution.id;
+      jump.textContent = solution.id.replace('solution-', '').toUpperCase() + ' solution ↓';
+      message.append(index ? ' · ' : 'Go to ', jump);
+    });
   });
   document.querySelectorAll('a[href="#release-form"]').forEach((link) => {
     link.addEventListener('click', () => requestAnimationFrame(() => input.focus({ preventScroll: true })));
