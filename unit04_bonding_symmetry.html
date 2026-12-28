@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE 04 · Bonding &amp; Symmetry | Physical Chemistry II</title>
+  <link rel="stylesheet" href="unit02_style.css">
+  <link rel="stylesheet" href="unit04.css">
+  <script defer src="unit04-oxygen.js"></script>
+  <script defer src="unit04.js"></script>
+  <script defer src="calculator-dock.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topline">
+      <a href="index.html#ue04">← Course Hub</a>
+      <span>Physical Chemistry II <b> / </b> UE 04</span>
+      <a data-calculator-launch href="calculator.html">Scientific calculator ↗</a>
+    </div>
+    <div class="headline">
+      <h1>Bonding &amp; Symmetry</h1>
+      <a class="companion" href="unit04_theory.html">Theory companion →</a>
+    </div>
+  </div>
+</header>
+<main>
+  <nav class="sections" aria-label="Guided examples">
+    <a href="#g1">G1 · Oxygen</a><a href="#g2">G2 · Tropylium</a><a href="#sources">Sources</a>
+  </nav>
+  <p class="intro"><strong>Work on paper first.</strong> Sketch each diagram, then open a guided step to compare it with your own. Close the step to hide the answer.</p>
+
+  <section class="lesson" id="g1" aria-labelledby="g1-title">
+    <header>
+      <div class="eyebrow">G1 <span>Guided · 8 min</span></div>
+      <h2 id="g1-title">Why is oxygen paramagnetic?</h2>
+      <a class="jump" href="unit04_theory.html#mo">Theory · Molecular orbitals →</a>
+    </header>
+    <div class="exercise">
+      <div class="task">
+        <p>Draw the Lewis structure of O₂. Can it explain why a magnet attracts liquid oxygen?</p>
+        <p>Complete the <strong>valence</strong> MO diagram on paper. Write the ground-state configuration, calculate the bond order and explain the magnetic behaviour.</p>
+      </div>
+      <figure class="board">
+        <div class="board-title">O₂ · Valence orbitals <button class="zoom" type="button" aria-haspopup="dialog">Enlarge ↗</button></div>
+        <div class="stage">
+          <div data-oxygen="empty"></div>
+          <div data-oxygen="atomic" hidden></div>
+          <div data-oxygen="ten" hidden></div>
+          <div data-oxygen="full" hidden></div>
+        </div>
+        <figcaption aria-live="polite">
+          <span>Start with the atomic orbitals on the sides. Use the same electrons to fill the centre.</span>
+          <span hidden>Each 2p set contains one electron pair and two single electrons. The paired orbital is interchangeable.</span>
+          <span hidden>Ten electrons placed. Decide how to put the last two into the π* pair before opening step 3.</span>
+          <span hidden>The two orange arrows occupy separate, equally energetic π* orbitals with parallel spins.</span>
+        </figcaption>
+      </figure>
+      <div class="steps">
+        <details name="oxygen">
+          <summary>Count the valence electrons</summary>
+          <div>Each O atom contributes 2s² 2p⁴. Draw the three 2p orbitals side by side. Give each one an electron before pairing. The two atoms supply <strong>12 valence electrons</strong> in total. Leave out both 1s cores.</div>
+        </details>
+        <details name="oxygen">
+          <summary>Fill the first ten positions</summary>
+          <div>
+            <p>Work upwards through σ(2s), σ*(2s), σ(2p) and the two π(2p) orbitals. They hold 2 + 2 + 2 + 4 electrons.</p>
+            <p><strong>Pause here.</strong> The remaining two electrons have two degenerate π* orbitals available. How does Hund’s rule distribute them?</p>
+          </div>
+        </details>
+        <details name="oxygen">
+          <summary>Predict the spin arrangement and bond order</summary>
+          <div>
+            <p>The two electrons occupy separate π* orbitals with parallel spins. This gives <strong>two unpaired electrons</strong>. O₂ is paramagnetic. The usual Lewis structure O=O gives the correct bond order but shows only electron pairs.</p>
+            <p class="math">(1σ<sub>g</sub>)² (1σ<sub>u</sub>*)² (2σ<sub>g</sub>)² (1π<sub>u</sub>)⁴ (1π<sub>g</sub>*)²</p>
+            <p>Each π exponent counts both orbitals together. Eight electrons are bonding and four are antibonding.</p>
+            <p class="math"><b>b = (8 − 4)/2 = 2</b></p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <footer>L23 · Slides 26–37, especially 34 · Exercise 6 <span>Try-Test Q9 · PDF p. 43</span></footer>
+  </section>
+
+  <section class="lesson" id="g2" aria-labelledby="g2-title">
+    <header>
+      <div class="eyebrow">G2 <span>Guided · 12 min</span></div>
+      <h2 id="g2-title">A Frost circle for tropylium</h2>
+      <a class="jump" href="unit04_theory.html#frost">Theory · Energy scales →</a>
+    </header>
+    <div class="exercise">
+      <div class="task">
+        <p>Draw a Frost circle for the planar, fully conjugated ion <strong>C₇H₇⁺</strong>. How many π orbitals and π electrons does it have?</p>
+        <p>Calculate the distinct energy levels, fill them and explain whether the ion is aromatic. Use <strong>DEG</strong> for the lecture formula.</p>
+      </div>
+      <figure class="board" id="frost-board">
+        <div class="board-title">C₇H₇⁺ · Frost–Musulin circle
+          <button class="zoom" type="button" aria-haspopup="dialog">Enlarge ↗</button></div>
+        <div class="switch" role="group" aria-label="Energy unit" hidden>
+            <button type="button" aria-pressed="true" data-unit="1">|β|</button>
+            <button type="button" aria-pressed="false" data-unit="2">2|β|</button>
+        </div>
+        <div class="ring"></div>
+        <div class="level-picker" role="group" aria-label="Highlight a set of orbitals" hidden>
+          <button type="button" aria-pressed="true" data-m="all">All</button>
+          <button type="button" aria-pressed="false" data-m="0">m = 0</button>
+          <button type="button" aria-pressed="false" data-m="1">1, 6</button>
+          <button type="button" aria-pressed="false" data-m="2">2, 5</button>
+          <button type="button" aria-pressed="false" data-m="3">3, 4</button>
+        </div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="steps">
+        <details name="tropylium">
+          <summary>Count orbitals and electrons</summary>
+          <div>
+            <p>Each of the seven carbon atoms supplies one perpendicular p orbital. Their combinations give <strong>seven π MOs</strong>. The positive charge removes one electron from the neutral count, leaving <strong>six π electrons</strong>.</p>
+            <p>Inscribe a regular heptagon with one vertex down. Start at m = 0 there and number the vertices around the ring. Which vertices share a height?</p>
+          </div>
+        </details>
+        <details name="tropylium">
+          <summary>Calculate the relative energies</summary>
+          <div>
+            <p>Set the centre at α. In units of <b>B = |β|</b>, calculate the signed height</p>
+            <p class="math">h<sub>m</sub> = 2 sin(360° m / 7 − 90°).</p>
+            <p>At m = 0, h₀ = −2. For m = 1, use <code>2*sin(360/7-90)</code> in DEG mode. The result is −1.247. Now try m = 2 and 3 on paper. Select each pair to check its value.</p>
+            <p>For m = 1, 2 and 3, the partner 7 − m has the same energy. Changing the unit to 2|β| halves every number.</p>
+          </div>
+        </details>
+        <details name="tropylium">
+          <summary>Fill the levels and decide</summary>
+          <div>
+            <p>Put two electrons in the lowest orbital and four in the next two orbitals. <strong>Three filled orbitals occupy two distinct energy levels.</strong> All four higher orbitals are empty.</p>
+            <p>The ring is planar and fully conjugated. Its closed π shell has 6 = 4k + 2 electrons with k = 1. The tropylium ion is <strong>aromatic</strong>.</p>
+            <a href="unit04_theory.html#compare">Compare your drawing with PhysSandbox →</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <footer>L23 · Slides 43–48 · Exercise 13, PDF p. 129 <span>Try-Test Q8 · PDF p. 42</span></footer>
+  </section>
+  <section id="sources" class="references">
+    <h2>Sources &amp; further exploration</h2>
+    <p>Manfred Kerschbaumer · <i>L23, Covalent Particles</i> and <i>Try-Test for the Final Exam, 26 June 2026</i>. Page numbers refer to the course PDFs. Orbital numbering follows the valence-only convention in L23.</p>
+    <p><a href="unit04_theory.html#oxygen-view">View the O₂ orbitals in 3D</a> · <a href="unit04_theory.html#compare">Explore the Frost circle</a> · <a href="#g1">Back to G1 ↑</a></p>
+  </section>
+  <dialog class="magnifier" aria-labelledby="zoom-title">
+    <div class="board-title"><span id="zoom-title"></span><button type="button" autofocus>Close ×</button></div>
+    <div class="zoom-content" tabindex="0"></div>
+  </dialog>
+</main>
+<footer class="credit">IMC Krems · Physical Chemistry II · Lecture by Manfred Kerschbaumer · Coaching by Erich Kerzendorfer</footer>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE 04 · Theory companion | Physical Chemistry II</title>
+  <link rel="stylesheet" href="unit02_style.css">
+  <link rel="stylesheet" href="unit04.css">
+  <script defer src="calculator-dock.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topline">
+      <a href="index.html#ue04">← Course Hub</a>
+      <span>Physical Chemistry II <b> / </b> UE 04</span>
+      <a data-calculator-launch href="calculator.html">Scientific calculator ↗</a>
+    </div>
+    <div class="headline">
+      <h1>Theory companion</h1>
+      <a class="companion" href="unit04_bonding_symmetry.html">← Guided examples</a>
+    </div>
+  </div>
+</header>
+<main>
+  <nav class="sections" aria-label="Theory topics">
+    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Energy scales</a>
+  </nav>
+
+  <article class="lesson theory" id="mo">
+    <header>
+      <div class="eyebrow">G1 <span>Bonding and spin</span></div>
+      <h2>One energy can belong to several orbitals</h2>
+      <a class="jump" href="unit04_bonding_symmetry.html#g1">← Back to G1</a>
+    </header>
+    <div class="reading">
+      <p>In the square box in UE03, (1, 2) and (2, 1) had the same energy but different spatial patterns. In a diatomic molecule, two mutually perpendicular π orbitals can also have the same energy. Keep a separate line for <strong>each orbital</strong>.</p>
+      <div class="paired">
+        <section>
+          <h3>From atomic to molecular orbitals</h3>
+          <p>Two compatible atomic orbitals combine to give two molecular orbitals. Constructive overlap increases electron density between the nuclei. The antibonding combination has an extra node between them.</p>
+          <p>End-on overlap gives σ symmetry. Side-on overlap of p orbitals gives π symmetry. An asterisk marks an antibonding orbital. For a molecule with an inversion centre, <i>g</i> means that inversion leaves the wave function unchanged. For <i>u</i> its sign reverses.</p>
+        </section>
+        <figure class="inset">
+          <svg viewBox="0 0 400 196" role="img" aria-label="Two degenerate pi orbitals with one, two, three and four electrons. Two electrons occupy separate orbitals with parallel spins.">
+            <defs>
+              <path id="up" d="M0 0V-21M-4 -15L0 -21 4 -15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <g id="pair"><use href="#up" x="-6"/><use href="#up" transform="translate(6 -21) rotate(180)"/></g>
+              <g id="lines" stroke="#162740" stroke-width="2.2"><path d="M-59 3h47M12 3h47"/></g>
+            </defs>
+            <g font-size="15" font-weight="600" fill="#43586e" text-anchor="middle">
+              <text x="64" y="21">Electrons</text><text x="195" y="21">Two π orbitals</text><text x="337" y="21">Unpaired</text>
+              <rect x="7" y="72" width="386" height="37" rx="6" fill="#dbf2ed"/>
+              <text x="64" y="56">1</text><text x="64" y="96">2</text><text x="64" y="136">3</text><text x="64" y="176">4</text>
+              <text x="337" y="56">1</text><text x="337" y="96">2</text><text x="337" y="136">1</text><text x="337" y="176">0</text>
+            </g>
+            <g color="#087868">
+              <g transform="translate(195 61)"><use href="#lines"/><use href="#up" x="-35"/></g>
+              <g transform="translate(195 101)"><use href="#lines"/><use href="#up" x="-35"/><use href="#up" x="35"/></g>
+              <g transform="translate(195 141)"><use href="#lines"/><use href="#pair" x="-35"/><use href="#up" x="35"/></g>
+              <g transform="translate(195 181)"><use href="#lines"/><use href="#pair" x="-35"/><use href="#pair" x="35"/></g>
+            </g>
+          </svg>
+          <figcaption>Hund’s rule for two degenerate orbitals. In the ground state, occupy both with parallel spins before pairing.</figcaption>
+        </figure>
+      </div>
+      <h3>Read the diagram on paper</h3>
+      <ol>
+        <li>Count valence electrons. The two sides show the separated atoms. The middle shows the same electrons after combination.</li>
+        <li>Fill the lower orbitals first. Each orbital holds up to two electrons of opposite spin. Treat a degenerate pair as a set when applying Hund’s rule.</li>
+        <li>Count bonding and antibonding electrons for bond order. Count <em>unpaired</em> electrons for magnetism. Unpaired electrons make the molecule paramagnetic. A closed shell gives a diamagnetic molecule.</li>
+      </ol>
+      <div class="formula"><b>b = ½ (N<sub>bonding</sub> − N<sub>antibonding</sub>)</b>
+        <span>One antibonding electron lowers the bond order by ½.</span></div>
+      <details>
+        <summary>Worked comparison · H₂ and H₂⁺</summary>
+        <div><p>Two electrons in σ(1s) give H₂ a bond order of 1 and no unpaired electron. Removing one bonding electron gives H₂⁺ a bond order of ½ and one unpaired electron. Predict what changes if the electron is removed from an <em>antibonding</em> orbital instead.</p></div>
+      </details>
+      <details>
+        <summary>Which orbital order and numbering should I use?</summary>
+        <div>
+          <p>L23 counts only valence orbitals. For O₂, the bonding σ(2p) lies below the bonding π(2p) pair. For N₂, stronger 2s–2p mixing raises the σ(2p) level above that pair. Check the molecule before copying a diagram.</p>
+          <p>The σ(2s) orbital here is 1σ<sub>g</sub> in the valence-only scheme. Including core orbitals changes that index. The orbital character and electron count identify the same level.</p>
+        </div>
+      </details>
+      <aside class="explore" id="oxygen-view">
+        <h3>Explore after drawing · O₂ in 3D</h3>
+        <p>Compare a bonding π orbital with π*. Find the extra nodal plane between the nuclei. The colours encode the phase of a wave function. Electron density is proportional to its squared magnitude.</p>
+        <a href="https://www.chemtube3d.com/molecular-orbitals-in-oxygen/" target="_blank" rel="noopener">ChemTube3D · Oxygen ↗</a>
+      </aside>
+    </div>
+    <footer>L23 · Slides 26–37 · <a href="https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory" target="_blank" rel="noopener">OpenStax · Molecular orbital theory ↗</a> <a href="unit04_bonding_symmetry.html#g1">← Back to G1</a></footer>
+  </article>
+
+  <article class="lesson theory" id="frost">
+    <header>
+      <div class="eyebrow">G2 <span>Cyclic π systems</span></div>
+      <h2>From the polygon to the energy levels</h2>
+      <a class="jump" href="unit04_bonding_symmetry.html#g2">← Back to G2</a>
+    </header>
+    <div class="reading">
+      <div class="paired">
+        <section>
+          <h3>What does a vertex represent?</h3>
+          <p>In the simple Hückel model, a ring of n equivalent, interacting p orbitals gives n π molecular orbitals. A regular polygon with <strong>one vertex pointing down</strong> displays their relative energies.</p>
+          <p>A vertex marks an orbital energy. The drawing does not locate an electron on one carbon. Vertices at the same height represent different orbitals of equal energy.</p>
+        </section>
+        <figure class="inset">
+          <svg viewBox="0 0 400 248" role="img" aria-label="A three-membered ring has a single low energy at minus two B and two equal energies at plus B. The vertical radius from alpha to the bottom is two B.">
+            <circle cx="127" cy="128" r="95" stroke="#9bafbe" fill="white" stroke-width="1.7"/>
+            <path d="M127 223L209.27 80.5H44.73Z" fill="#eef2ff" stroke="#4338ca" stroke-width="2.4"/>
+            <path d="M16 128H366M210 80.5H360M127 223H337" stroke="#668294" stroke-width="1.3" stroke-dasharray="5 5"/>
+            <path d="M127 128V223M122 134L127 128 132 134M122 217L127 223 132 217" fill="none" stroke="#087868" stroke-width="1.9"/>
+            <g fill="#087868"><circle cx="127" cy="223" r="5"/><circle cx="209.27" cy="80.5" r="5"/><circle cx="44.73" cy="80.5" r="5"/></g>
+            <g stroke="#162740" stroke-width="2.7"><path d="M251 80.5H296M315 80.5H360M283 223H328"/></g>
+            <g fill="#162740" font-weight="600" font-size="16" text-anchor="middle">
+              <text x="127" y="19">n = 3</text><text x="305" y="65">α + B</text><text x="305" y="207">α − 2B</text>
+              <text x="145" y="160" fill="#087868">2B</text><text x="378" y="133">α</text>
+            </g>
+          </svg>
+          <figcaption>Example · A triangle gives three orbitals at two energies. The centre line is the reference energy α.</figcaption>
+        </figure>
+      </div>
+      <h3 id="units">One radius, two ways to report the height</h3>
+      <p>In the usual Hückel convention β is negative. Write <b>B = |β|</b> for its positive magnitude. With α at the centre, the radius represents 2B. Use m = 0, …, n − 1.</p>
+      <div class="formula">
+        <b>E<sub>m</sub> = α + 2β cos(2πm/n)</b>
+        <span>Hückel energy · use radians for 2πm/n.</span>
+      </div>
+      <div class="formula">
+        <b>(E<sub>m</sub> − α) / B = 2 sin(360° m/n − 90°)</b>
+        <span>Signed height in the lecture diagram · use degrees.</span>
+      </div>
+      <p>The formulas agree because sin(θ − 90°) = −cos θ and β = −B. At m = 0 the lowest orbital must be below α. To report heights in units of the radius, divide the values in B by two.</p>
+      <table class="scale-table">
+        <caption>Triangle · the same levels on two scales</caption>
+        <thead><tr><th scope="col">m</th><th scope="col">E − α</th><th scope="col">In B</th><th scope="col">In 2B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>−2B</td><td>−2</td><td>−1</td></tr>
+          <tr><th scope="row">1, 2</th><td>+B</td><td>+1</td><td>+0.5</td></tr>
+        </tbody>
+      </table>
+      <p><strong>On paper</strong> label the zero and the unit. If the task gives a radius of “2β”, show the physical offset as well, for example E₀ − α = −2B = −1 × (2B). Keep unrounded values until the final line.</p>
+      <details>
+        <summary>Why are the levels paired?</summary>
+        <div>Reflecting a vertex across the vertical diameter maps m to n − m at the same height. The lowest orbital is unique. An even ring also has a single vertex at the top. Count each member of a pair when checking the total number of orbitals.</div>
+      </details>
+      <details>
+        <summary>When does the electron count predict aromaticity?</summary>
+        <div>
+          <p>First check that the ring is monocyclic, planar or nearly planar, and conjugated all the way around. For these Hückel systems, filling 4k + 2 π electrons (k = 0, 1, 2, …) gives a closed aromatic shell. The planar, continuously conjugated 4k case is antiaromatic.</p>
+          <p>A real ring can evade this geometry. Cyclooctatetraene adopts a tub shape and is non-aromatic. A regular octagon is an idealised model for that molecule.</p>
+        </div>
+      </details>
+      <aside class="explore" id="compare">
+        <h3>Explore after drawing · Same electron count, different ring</h3>
+        <p>Start with n = 7, six π electrons and β = −1. Compare your energies with the <strong>Level (E ↑)</strong> column. The μ column gives an eigenvalue multiplied by β when computing the energy. Check the sign before comparing.</p>
+        <p>Keep six electrons and change n to 6. Which level loses its degeneracy? The simulator holds the polygon regular, so its drawing alone cannot establish molecular planarity.</p>
+        <a href="https://physandbox.com/chemistry/frost-circle-aromaticity" target="_blank" rel="noopener">PhysSandbox · Frost circle ↗</a>
+      </aside>
+    </div>
+    <footer>L23 · Slides 43–48 · <a href="https://goldbook.iupac.org/terms/view/H02867" target="_blank" rel="noopener">IUPAC · Hückel rule ↗</a> <a href="unit04_bonding_symmetry.html#g2">← Back to G2</a></footer>
+  </article>
+</main>
+<footer class="credit">IMC Krems · Physical Chemistry II · Lecture by Manfred Kerschbaumer · Coaching by Erich Kerzendorfer</footer>
+</body>
+</html>
