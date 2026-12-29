@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="unit04.css">
   <link rel="stylesheet" href="unit04-symmetry.css">
   <link rel="stylesheet" href="unit04-ligand.css">
+  <link rel="stylesheet" href="unit04-practice.css">
+  <script defer src="unit04-practice.js"></script>
   <script defer src="calculator-dock.js"></script>
 </head>
 <body>
@@ -25,8 +27,10 @@
   </div>
 </header>
 <main>
-  <nav class="sections" aria-label="Theory topics">
-    <a href="#mo">Molecular orbitals</a><a href="#frost">Frost circle</a><a href="#units">Frost formula</a><a href="#frost-app">Optional 3D app</a><a href="#symmetry">C1 · Point groups</a><a href="#symmetry-dipole">Dipole test</a><a href="#ligand-field">R1 · Ligand field</a>
+  <nav class="sections paths" aria-label="Theory topics">
+    <div><b>Bonding</b><a href="#mo">G1 / C2 · Molecular orbitals</a><a href="#frost">G2 / H1 · Frost circle</a><a href="#units">Frost formula</a><a href="#frost-app">Optional 3D app</a></div>
+    <div><b>Geometry</b><a href="#symmetry">C1 · Point groups</a><a href="#symmetry-dipole">Dipole test</a><a href="#ligand-field">R1 · Ligand field</a></div>
+    <div><b>Transfer</b><a href="#dipole-model">R2 · Dipole moment</a><a href="#hf-sf6">H2 · HF or SF₆</a></div>
   </nav>
 
   <article class="lesson theory" id="mo">
@@ -91,7 +95,7 @@
         <a href="https://www.chemtube3d.com/molecular-orbitals-in-oxygen/" target="_blank" rel="noopener">ChemTube3D · Oxygen ↗</a>
       </aside>
     </div>
-    <footer>L23 · Slides 26–37 · <a href="https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory" target="_blank" rel="noopener">OpenStax · Molecular orbital theory ↗</a> <a href="unit04_bonding_symmetry.html#g1">← Back to G1</a></footer>
+    <footer>L23 · Slides 26–37 · <a href="https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory" target="_blank" rel="noopener">OpenStax · Molecular orbital theory ↗</a> <a href="unit04_bonding_symmetry.html#g1">← Back to G1</a><a href="unit04_bonding_symmetry.html#c2">C2 · O₂⁺ →</a></footer>
   </article>
 
   <article class="lesson theory" id="frost">
@@ -180,7 +184,7 @@
         <a href="https://physandbox.com/chemistry/frost-circle-aromaticity" target="_blank" rel="noopener">PhysSandbox · Frost circle ↗</a>
       </aside>
     </div>
-    <footer><span>L23 · Slides 45–48 · Exercise 13 · Try-Test Q8 · <a href="https://goldbook.iupac.org/terms/view/H02867" target="_blank" rel="noopener">IUPAC · Hückel rule ↗</a></span> <a href="unit04_bonding_symmetry.html#g2">← Back to G2</a></footer>
+    <footer><span>L23 · Slides 45–48 · Exercise 13 · Try-Test Q8 · <a href="https://goldbook.iupac.org/terms/view/H02867" target="_blank" rel="noopener">IUPAC · Hückel rule ↗</a></span> <a href="unit04_bonding_symmetry.html#g2">← Back to G2</a><a href="unit04_bonding_symmetry.html#h1">H1 · Benzene →</a></footer>
   </article>
   <article class="lesson theory" id="symmetry" aria-labelledby="symmetry-title">
  <header>
@@ -299,6 +303,121 @@
       <p class="r1-small"><strong>For R1</strong> &nbsp; Use the given spin state to draw the arrows. Omit P only when calculating the orbital contribution. Any unpaired electrons make the complex paramagnetic.</p>
     </div>
     <footer>L23 · Slides 52–55 and 63 <a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds" target="_blank" rel="noopener">OpenStax · Chemistry: Atoms First 2e, §19.3</a><a href="unit04_bonding_symmetry.html#r1-model">3D model →</a></footer>
+  </article>
+  <article class="lesson extra theory" id="dipole-model" aria-labelledby="r2-theory-title">
+    <header>
+      <div class="eyebrow">R2 <span>Theory · Dipole moment</span></div>
+      <h2 id="r2-theory-title">Can two different charge pairs have the same dipole?</h2>
+      <a class="jump" href="unit04_bonding_symmetry.html#r2">← Back to R2</a>
+    </header>
+    <div class="extra-body">
+      <p class="r2-lead">Two opposite charges of equal magnitude q, a distance r apart, have a dipole moment of magnitude <strong>μ = qr</strong>. The total charge is zero even when the dipole moment is large.</p>
+      <h3>Change one quantity at a time</h3>
+      <p>Start with q = 0.20 e and r = 100 pm. Predict what happens to μ if you double r. Can you recover the initial dipole by changing only q?</p>
+      <div class="r2-demo">
+      <div class="r2-visual">
+      <svg id="r2-pair" viewBox="0 0 400 193" role="img" aria-label="Two model charges">
+      <g stroke="#72899f" stroke-width="1.5" fill="none"><path id="r2-length"/><path id="r2-bracket"/></g>
+      <g font-size="19" font-weight="650" text-anchor="middle" fill="#193853">
+      <g id="r2-plus"><circle cy="72" r="22" fill="#d2f3e9" stroke="#087569" stroke-width="2"/><text y="80" fill="#086c61" font-size="25">+</text><text id="r2-pval" y="28"/></g>
+      <g id="r2-minus"><circle cy="72" r="22" fill="#eaeefe" stroke="#4c55a0" stroke-width="2"/><text y="80" fill="#4c55a0" font-size="25">−</text><text id="r2-mval" y="28"/></g>
+      <text id="r2-rval" x="200" y="148"/><text x="200" y="181" font-size="14" font-weight="500" fill="#465e77">Distance scale in pm</text>
+      </g></svg>
+      <div class="r2-results" role="status"><strong id="r2-product"></strong><small id="r2-debye"></small></div>
+      </div>
+      <div class="r2-sliders">
+      <label for="r2-q">Charge magnitude <output for="r2-q" id="r2-qout"></output></label>
+      <input id="r2-q" type="range" min="5" max="50" step="5" value="20">
+      <label for="r2-r">Separation <output for="r2-r" id="r2-rout"></output></label>
+      <input id="r2-r" type="range" min="80" max="240" step="10" value="100">
+      <div class="r2-presets"><button type="button" data-pair="20,100">1 &nbsp; Start</button><button type="button" data-pair="20,200">2 &nbsp; Double r</button><button type="button" data-pair="10,200">3 &nbsp; Halve q</button></div>
+      </div>
+      </div>
+      <p class="r2-small">This is an imaginary pair of point charges. The symbols mark their positions. Their size is fixed.</p>
+      <h3>Compare the first and last pairs</h3>
+      <div class="r2-formula">0.20 e × 100 pm &nbsp; = &nbsp; 0.10 e × 200 pm &nbsp; = &nbsp; 20 e pm</div>
+      <p>Both products give μ ≈ 3.20 × 10⁻³⁰ C m. A dipole measurement alone cannot determine both q and r. With a known separation, we can estimate the charge required by this model.</p>
+      <h3>What does a percentage mean?</h3>
+      <p>Place charges +e and −e at the same separation. Their dipole magnitude is er. Compare the measured dipole to that reference.</p>
+      <div class="r2-formula">q = μ / r &emsp; · &emsp; q / e = μ / (er)</div>
+      <div class="r2-note"><strong>Check your units</strong><p>Use C m for μ, metres for r and coulombs for e. The units cancel in μ/(er). Multiply the ratio by 100 to express it as a percentage.</p></div>
+      <p class="r2-small">Real molecules have continuous charge distributions. The fitted q depends on the assumed charge positions.</p>
+    </div>
+    <footer>
+      <span>L23 · Slide 63 · <a href="https://goldbook.iupac.org/terms/view/D01533" target="_blank" rel="noopener">IUPAC Gold Book · Debye</a></span>
+      <a class="r2-hideprint" href="unit04_bonding_symmetry.html#r2">← Back to R2</a>
+    </footer>
+  </article>
+
+  <article class="lesson extra theory" id="hf-sf6" aria-labelledby="h2-theory-title">
+    <header>
+      <div class="eyebrow">H2 <span>Optional homework · Choose one</span></div>
+      <h2 id="h2-theory-title">Which contributions count?</h2>
+      <a class="jump" href="unit04_bonding_symmetry.html#h2">Back to H2 ↗</a>
+    </header>
+    <div class="extra-body">
+      <div class="h2-layout">
+        <div>
+          <h3>A · Look along the bond</h3>
+          <p>Two atomic orbitals mix strongly when their energies are close and their overlap is substantial. In HCl, the Cl 3p orbital pointing along the bond can overlap with H 1s. Turn a 3p orbital sideways. Its two lobes have opposite signs, so their overlaps with H 1s cancel.</p>
+          <figure class="inset">
+            <svg viewBox="0 0 342 265" role="img" aria-label="Hydrogen 1s can overlap with a chlorine 3p lobe along the bond. With 3p perpendicular to the bond, two equal overlaps of opposite sign cancel." font-family="system-ui,sans-serif" fill="#213854" font-size="13">
+              <text x="15" y="23" font-weight="700">Along the bond</text>
+              <text x="15" y="137" font-weight="700">Perpendicular to the bond</text>
+              <path d="M25 67H317M25 198H317" stroke="#7186a4" stroke-dasharray="4 4"/>
+              <g stroke-width="1.5">
+                <g fill="#e1dcff" fill-opacity=".72" stroke="#5b47ac">
+                  <path d="M177 67C104 12 104 122 177 67Z" transform="translate(177,67)scale(1,1)translate(-177,-67)"/>
+                  <path d="M177 198C122 125 232 125 177 198Z"/>
+                  <circle cx="136" cy="67" r="38"/><circle cx="136" cy="198" r="38"/>
+                </g>
+                <g fill="#c6ebe4" fill-opacity=".82" stroke="#12716b">
+                  <path d="M177 67C104 12 104 122 177 67Z" transform="translate(177,67)scale(-1,1)translate(-177,-67)"/>
+                  <path d="M177 198C122 271 232 271 177 198Z"/>
+                </g>
+              </g>
+              <g font-size="16" font-weight="700" text-anchor="middle">
+                <text x="110" y="72">+</text><text x="149" y="72">+</text><text x="211" y="72">−</text>
+                <text x="127" y="203">+</text><text x="177" y="169">+</text><text x="177" y="238">−</text>
+              </g>
+              <g fill="#213854"><circle cx="177" cy="67" r="2.8"/><circle cx="177" cy="198" r="2.8"/></g>
+              <g font-size="12"><text x="58" y="57">H 1s</text><text x="264" y="57">Cl 3p</text><text x="58" y="187">H 1s</text><text x="220" y="187">Cl 3p</text></g>
+            </svg>
+            <figcaption>HCl · The signs show orbital phase. Compare the overlap above and below the bond axis.</figcaption>
+          </figure>
+          <p>Count each horizontal line as one orbital. Two lines at the same height have equal energy. Fill from the bottom up. For bond order, subtract the number of antibonding electrons from the number of bonding electrons and divide by two. Leave non-bonding electrons out.</p>
+        </div>
+        <div>
+          <h3>B · Follow the arrows</h3>
+          <p>Start with a Lewis structure. Count each bond, even a multiple bond, as one region around the central atom. Each lone pair adds one region. Use the resulting arrangement to place the atoms in space.</p>
+          <figure class="inset">
+            <svg viewBox="0 0 342 265" role="img" aria-label="CO₂ has opposite bond dipoles. In water the two arrows point towards oxygen. Moving one arrow to the other tip gives a resultant along the bisector." font-family="system-ui,sans-serif" font-size="13" fill="#213854">
+              <defs>
+                <g id="h2-tip" stroke="#087469" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H44M5 -5V5M37 -5L44 0L37 5"/></g>
+                <g id="h2-bend" stroke="#087469" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H49M5 -5V5M42 -5L49 0L42 5"/></g>
+              </defs>
+              <text x="15" y="23" font-weight="700">CO₂ · Linear</text>
+              <text x="15" y="137" font-weight="700">H₂O · Bent</text>
+              <path d="M177 37V249" stroke="#c4d2e3" stroke-dasharray="4 4"/>
+              <g font-size="16" font-weight="700" text-anchor="middle">
+                <text x="21" y="78">O</text><text x="88" y="78">C</text><text x="155" y="78">O</text>
+                <text x="88" y="180">O</text><text x="31" y="224">H</text><text x="145" y="224">H</text>
+              </g>
+              <use href="#h2-tip" transform="translate(76 72)rotate(180)"/><use href="#h2-tip" transform="translate(100 72)"/>
+              <use href="#h2-tip" transform="translate(229 62)"/><use href="#h2-tip" transform="translate(273 82)rotate(180)"/>
+              <path d="M229 58V86M273 58V86" stroke="#91a5bd" stroke-dasharray="3 2" fill="none"/>
+              <use href="#h2-bend" transform="translate(40 212)rotate(-37.75)"/><use href="#h2-bend" transform="translate(136 212)rotate(217.75)"/>
+              <use href="#h2-bend" transform="translate(232 224)rotate(-37.75)"/><use href="#h2-bend" transform="translate(270.75 194)rotate(217.75)"/>
+              <path d="M232 224V164M227 171L232 164L237 171" stroke="#6244b6" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <g text-anchor="middle" font-weight="600" font-size="12"><text x="251" y="109">Back to the start</text><text x="251" y="249" fill="#6244b6">Net direction</text></g>
+            </svg>
+            <figcaption>Bond dipoles on the left, vector sums on the right. The two CO₂ arrows are offset slightly so you can see both.</figcaption>
+          </figure>
+          <p>Draw chemical dipole arrows with a crossed tail at the positive end. Slide the arrows tip to tail without rotating them. In linear CO₂, the second arrow returns to the start. In bent H₂O, the two arrows leave a gap. The line from the start to the final tip shows their resultant.</p>
+        </div>
+      </div>
+    </div>
+    <footer>L23 · Slides 24 and 38–41 <a href="unit04_bonding_symmetry.html#h2">Back to H2 ↑</a></footer>
   </article>
 </main>
 <footer class="credit">IMC Krems · Physical Chemistry II · Lecture by Manfred Kerschbaumer · Coaching by Erich Kerzendorfer</footer>

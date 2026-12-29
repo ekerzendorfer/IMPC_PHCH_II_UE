@@ -8,12 +8,14 @@
   <link rel="stylesheet" href="unit04.css">
   <link rel="stylesheet" href="unit04-symmetry.css">
   <link rel="stylesheet" href="unit04-ligand.css">
-  <script defer src="codes.js?v=ue04-1"></script>
-  <script defer src="unit04-release.js"></script>
+  <link rel="stylesheet" href="unit04-practice.css">
+  <script defer src="unit04-practice.js"></script>
+  <script defer src="codes.js?v=ue04-2"></script>
+  <script defer src="unit04-release.js?v=ue04-2"></script>
   <script defer src="unit04-symmetry.js"></script>
-  <script defer src="unit04-ligand.js"></script>
+  <script defer src="unit04-ligand.js?v=ue04-2"></script>
   <script defer src="unit04-oxygen.js"></script>
-  <script defer src="unit04.js"></script>
+  <script defer src="unit04.js?v=ue04-2"></script>
   <script defer src="calculator-dock.js"></script>
 </head>
 <body>
@@ -33,15 +35,18 @@
       <input id="release-code" type="text" placeholder="Enter the announced code" autocomplete="off" spellcheck="false">
       <button type="submit">Unlock solutions</button>
       <span id="status-inclass">In-class solutions locked</span>
+      <span id="status-homework">Homework solutions locked</span>
     </form>
     <p id="release-status" role="status"></p>
   </div>
 </header>
 <main>
-  <nav class="sections" aria-label="In-class activities">
-    <a href="#g1">G1 · Oxygen</a><a href="#g2">G2 · Tropylium</a><a href="#c1">C1 · Symmetry</a><a href="#r1">R1 · Iron(II)</a><a href="#r1-model">3D · d orbitals</a><a href="#sources">Sources</a>
+  <nav class="sections paths" aria-label="Activities">
+    <div><b>In class</b><a href="#g1">G1 · Oxygen</a><a href="#g2">G2 · Tropylium</a><a href="#c1">C1 · Symmetry</a><a href="#r1">R1 · Iron(II)</a><a href="#r1-model">3D · d orbitals</a><a href="#wrap-up">Wrap-up</a></div>
+    <div><b>Extra practice</b><a href="#c2">C2 · O₂⁺</a><a href="#r2">R2 · HCl</a></div>
+    <div><b>Homework</b><a href="#h1">H1 · Benzene</a><a href="#h2">H2 · HF or SF₆</a><a href="#sources">Sources</a></div>
   </nav>
-  <p class="intro"><strong>Work on paper first.</strong> For G1 and G2, sketch the diagram before opening each guided step. Work in pairs for C1. In R1, sketch both fields before checking the electron counts. Your lecturer will announce the in-class code after practice.</p>
+  <p class="intro"><strong>Work on paper first.</strong> Reveal the guided steps in G1 and G2 as you go. Work in pairs for C1 and compare your R1 diagrams. If you have time, try C2 or R2. Homework is optional and has a separate solution code.</p>
 
   <section class="lesson" id="g1" aria-labelledby="g1-title">
     <header>
@@ -95,6 +100,69 @@
     <footer>L23 · Slides 26–37, especially 34 · Exercise 6 <span>Try-Test Q9 · PDF p. 43</span></footer>
   </section>
 
+  <section class="lesson extra" id="c2" aria-labelledby="c2-title">
+    <header>
+      <div class="eyebrow">C2 <span>Optional reserve after G1 · 3 min</span></div>
+      <h2 id="c2-title">Can removing an electron strengthen a bond?</h2>
+      <a class="jump" href="unit04_theory.html#mo">Theory · Bond order →</a>
+      <a class="jump" href="#g2">Continue with G2 ↓</a>
+    </header>
+    <div class="extra-body">
+      <p class="extra-intro">Start from ground-state O₂ in <a href="#g1">G1</a>. Remove one electron to form O₂⁺. Cross out a single arrow on your paper diagram. Predict the change in bond length and strength.</p>
+      <div class="transfer-grid">
+        <figure class="c2-board">
+          <div class="transfer-head">O₂ <span>Neutral molecule · 2p levels</span></div>
+          <div id="c2-ladder" role="group" aria-label="Select the orbital from which the electron is removed">
+            <span class="c2-energy" aria-hidden="true">E ↑</span>
+                      <div class="c2-row"><span>σ*(2p)</span><div><button type="button" class="c2-mo" data-level="sigstar" aria-label="σ*(2p), single, 0 electrons" aria-pressed="false"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M8,29 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
+            <div class="c2-row"><span>π*(2p)</span><div><button type="button" class="c2-mo" data-level="pistar" aria-label="π*(2p), left, 1 electron" aria-pressed="false"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M8,29 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M32,26V6 M28,11L32,6L36,11" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button><button type="button" class="c2-mo" data-level="pistar" aria-label="π*(2p), right, 1 electron" aria-pressed="false"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M8,29 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M32,26V6 M28,11L32,6L36,11" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div>
+            <div class="c2-row"><span>π(2p)</span><div><button type="button" class="c2-mo" data-level="pi" aria-label="π(2p), left, 2 electrons" aria-pressed="false"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M8,29 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M26,26V6 M22,11L26,6L30,11" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M38,6V26 M34,21L38,26L42,21" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button><button type="button" class="c2-mo" data-level="pi" aria-label="π(2p), right, 2 electrons" aria-pressed="false"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M8,29 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M26,26V6 M22,11L26,6L30,11" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M38,6V26 M34,21L38,26L42,21" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div>
+            <div class="c2-row"><span>σ(2p)</span><div><button type="button" class="c2-mo" data-level="sig" aria-label="σ(2p), single, 2 electrons" aria-pressed="false"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M8,29 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M26,26V6 M22,11L26,6L30,11" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M38,6V26 M34,21L38,26L42,21" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div>
+          </div>
+          <figcaption>The two filled 2s levels are omitted. Include them both when counting electrons.</figcaption>
+        </figure>
+        <div>
+          <form class="extra-form" id="c2-a">
+            <h3>C2a &nbsp; Which orbital loses an electron?</h3>
+            <p>Choose an orbital in the diagram. For a pair at the same energy, either member can be chosen.</p>
+            <div class="extra-input"><span id="c2-selection">No orbital selected</span><button type="submit">CHECK</button></div>
+            <output role="status"></output>
+          </form>
+          <form class="extra-form" id="c2-b">
+            <h3>C2b &nbsp; What is the new bond order?</h3>
+            <div class="extra-input"><label for="c2-order">b (O₂⁺)</label><input id="c2-order" type="text" inputmode="decimal" maxlength="16" spellcheck="false" autocomplete="off"><button type="submit">CHECK</button></div>
+            <output role="status"></output>
+          </form>
+          <button class="extra-clear" id="c2-clear" type="button">Clear C2 entries</button>
+        </div>
+      </div>
+      <div class="transfer-note"><b>Explain your prediction.</b> Use the words <em>bonding</em> and <em>antibonding</em>. How many unpaired electrons remain? Would a magnet still attract the ion?</div>
+      <div class="transfer-lines"></div>
+      <p class="lock-note" data-lock-note="inclass">The worked comparison is available after practice. <a href="#release-form">Enter the in-class code ↑</a></p>
+      <details id="solution-c2" class="solution" data-release="inclass" hidden>
+        <summary>Show complete solution · C2</summary>
+        <div>
+          <h3>One fewer electron in an antibonding orbital</h3>
+          <p>Remove either of the two singly occupied <strong>π*(2p)</strong> electrons. They have the same energy. The higher σ*(2p) orbital is empty.</p>
+          <figure class="transfer-solution">
+            <svg viewBox="0 0 500 116" role="img" aria-label="Two unpaired π star electrons in O₂ become one unpaired electron in O₂ plus.">
+   <g fill="#203952" font-size="18" font-weight="680" text-anchor="middle">
+   <text x="100" y="24">O₂</text><text x="402" y="24">O₂⁺</text><text x="250" y="49" fill="#984414">− e⁻</text>
+   <text x="101" y="104" font-size="15">2 unpaired</text><text x="402" y="104" font-size="15">1 unpaired</text></g>
+   <path d="M201 62H299 M289 53L299 62L289 71" stroke="#984414" stroke-width="2.5" fill="none"/>
+   <path d="M43,75 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M67,72V52 M63,57L67,52L71,57" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M111,75 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M135,72V52 M131,57L135,52L139,57" stroke="#ac431a" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M344,75 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M368,72V52 M364,57L368,52L372,57" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M412,75 h48" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/>
+   </svg>
+            <figcaption>Only the π* pair is shown. The remaining electron could equally well be drawn in the other orbital.</figcaption>
+          </figure>
+          <p>O₂ has eight bonding and four antibonding valence electrons. O₂⁺ has eight bonding and three antibonding electrons, eleven in all.</p>
+          <p class="transfer-math">b(O₂) = ½(8 − 4) = 2 &emsp; → &emsp; b(O₂⁺) = ½(8 − 3) = 2.5</p>
+          <p>Removing an antibonding electron increases the bond order by ½. The model predicts a <b>shorter, stronger</b> O–O bond. One electron remains unpaired, so the ion is still paramagnetic.</p>
+        </div>
+      </details>
+    </div>
+    <footer>L23 · Slides 26–37, especially 34 <a href="#g1">← G1 · Neutral O₂</a></footer>
+  </section>
+
   <section class="lesson" id="g2" aria-labelledby="g2-title">
     <header>
       <div class="eyebrow">G2 <span>Guided · 12 min</span></div>
@@ -130,8 +198,8 @@
         <form class="height-test" hidden>
           <div class="practice-title">Check your two heights <span>Optional</span></div>
           <div class="height-fields">
-            <label>m = 2 <input id="h2" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="height-feedback"></label>
-            <label>m = 3 <input id="h3" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="height-feedback"></label>
+            <label>m = 2 <input id="frost-h2" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="height-feedback"></label>
+            <label>m = 3 <input id="frost-h3" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="height-feedback"></label>
             <button type="submit">Check</button>
           </div>
           <p class="feedback" id="height-feedback" role="status"></p>
@@ -347,6 +415,7 @@
       <p>Show your partner how the orientation of a d orbital affects its energy. Swap roles. If your paired electrons appear in different boxes, decide whether both diagrams can be correct.</p>
       <div class="r1-prompt"><strong>Final discussion &nbsp; · &nbsp; 5 min</strong><p>Why do electrons four and five enter the higher set? Why does electron six enter the lower set? Give a reason for each choice.</p></div>
       <div class="r1-write r1-printonly"></div>
+      <p id="wrap-up"><strong>Wrap-up · Compare G1 and R1</strong> Which orbitals contain the unpaired electrons in O₂ and in the high-spin Fe(II) complex? Mark them on your two diagrams and explain the magnetic behaviour of each species.</p>
       <div class="release-area">
         <p class="lock-note" data-lock-note="inclass">Compare your diagrams with a partner before opening the full solution. <a href="#release-form">Enter the in-class code ↑</a></p>
         <details class="solution" id="solution-r1" data-release="inclass" hidden>
@@ -517,11 +586,264 @@
     </div>
     <footer>L23 · Slides 52–53 <a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Quantum_Mechanics/09._The_Hydrogen_Atom/Atomic_Orbitals/d_Atomic_Orbitals" target="_blank" rel="noopener">Chemistry LibreTexts · d Atomic Orbitals</a></footer>
   </section>
+  <section class="lesson extra" id="r2" aria-labelledby="r2-title">
+    <header>
+      <div class="eyebrow">R2 <span>Independent reserve · 7 min</span></div>
+      <h2 id="r2-title">How much charge would give this dipole?</h2>
+      <a class="jump" href="unit04_theory.html#dipole-model">Theory · Explore the model →</a>
+    </header>
+    <div class="extra-body">
+      <p class="r2-lead">A gaseous HCl molecule has a dipole moment of <strong>1.093 D</strong>. Use a bond length of <strong>127.5 pm</strong>. Imagine replacing the charge distribution by two point charges, +q at H and −q at Cl.</p>
+      <figure class="r2-scheme">
+      <svg viewBox="0 0 530 132" role="img" aria-label="The model places positive q at H and negative q at Cl, separated by 127.5 picometres.">
+      <path d="M92 44H438" stroke="#69849c" stroke-width="2"/>
+      <path d="M92 74V113 M438 74V113 M92 104H198 M332 104H438" fill="none" stroke="#69849c" stroke-width="1.8"/>
+      <g fill="#e1f4ef" stroke="#087569" stroke-width="2"><circle cx="92" cy="44" r="26"/><circle fill="#eaeefe" stroke="#4c55a0" cx="438" cy="44" r="26"/></g>
+      <g text-anchor="middle" font-size="21" font-weight="680" fill="#192f49"><text x="92" y="51">H</text><text x="438" y="51">Cl</text><text x="34" y="50" fill="#086c61">+q</text><text x="495" y="50" fill="#464fa5">−q</text><text x="265" y="111" font-size="20">127.5 pm</text></g>
+      </svg>
+      <figcaption>The centres mark the two charge positions. Use the magnitude μ = qr with q ≥ 0.</figcaption>
+      </figure>
+      <div class="r2-data"><b>Useful conversions</b><span>1 D ≈ 3.33564 × 10⁻³⁰ C m</span><span>1 pm = 10⁻¹² m</span><span>e = 1.602176634 × 10⁻¹⁹ C</span></div>
+      <h3>Calculate on paper first</h3>
+      <p>Convert μ to SI units. Then find the charge magnitude q as a percentage of the elementary charge e. Keep the unrounded numbers until the end.</p>
+      <div class="r2-checks">
+      <form id="r2-a"><div><strong>R2a &nbsp; Dipole moment</strong><span>Give the full value in C m.</span></div><label>μ <input id="r2-mu" type="text" maxlength="32" aria-label="Dipole moment in coulomb metres" autocomplete="off" spellcheck="false"> C m</label><button type="submit">CHECK</button><output role="status"></output></form>
+      <form id="r2-b"><div><strong>R2b &nbsp; Charge magnitude</strong><span>What percentage of e is q?</span></div><label>100 q/e <input id="r2-pct" type="text" maxlength="32" aria-label="Charge magnitude as a percentage of e" autocomplete="off" spellcheck="false"> %</label><button type="submit">CHECK</button><output role="status"></output></form>
+      </div>
+      <div class="r2-actions r2-hideprint"><button id="r2-clear" type="button">Clear R2 entries</button><span id="r2-save" role="status">Numbers only. Use a point or comma and e notation, e.g. 2.5e-12. Tolerance ±1%.</span></div>
+      <div class="r2-prompt"><strong>Explain your percentage in one sentence</strong><p>A classmate says, “That percentage tells us how many HCl molecules have split into ions.” Do you agree? What two quantities did you compare?</p></div>
+      <div class="r2-lines"></div>
+      <p class="lock-note" data-lock-note="inclass">Write down your interpretation first. <a href="#release-form">Enter the in-class code ↑</a></p>
+      <details class="solution" id="solution-r2" data-release="inclass" hidden>
+        <summary>Show complete solution · R2</summary>
+        <div>
+          <p class="r2-lead">Use H and Cl as the two charge positions. Calculate the magnitude of the charge at each end.</p>
+          <h3>R2a &nbsp; Convert the dipole moment</h3>
+          <div class="r2-formula">μ = 1.093 × 3.33564 × 10⁻³⁰ C m ≈ 3.646 × 10⁻³⁰ C m</div>
+          <p>Convert the distance separately. One picometre is 10⁻¹² m, so 127.5 pm = 1.275 × 10⁻¹⁰ m.</p>
+          <h3>R2b &nbsp; Compare with the elementary charge</h3>
+          <p>The same q is used at both ends. The distance r already spans the whole dipole.</p>
+          <div class="r2-formula">q = μ / r ≈ 2.859 × 10⁻²⁰ C</div>
+          <div class="r2-formula">100 q / e ≈ 17.85 %</div>
+          <p>As a cross-check, charges ±e at this separation would give μ = er ≈ 6.124 D. The ratio 1.093 / 6.124 gives the same fraction.</p>
+          <div class="r2-note"><strong>One possible explanation</strong><p>The model reproduces the HCl dipole with about +0.1785 e on H and −0.1785 e on Cl. The percentage compares the fitted charge magnitude with e. It gives no information about the fraction of molecules that have dissociated.</p></div>
+          <p class="r2-small">The measured dipole is a molecular property. Assigning a charge to each atom requires a model. Here we fixed the charge positions at the nuclei.</p>
+          <p class="r2-hideprint"><a href="unit04_theory.html#dipole-model">Return to the model →</a></p>
+        </div>
+      </details>
+    </div>
+    <footer>
+      <span>L23 · Slide 63 · Independent application</span>
+      <span>NIST CCCBDB · HCl · <a href="https://cccbdb.nist.gov/exp2x.asp?casno=7647010" target="_blank" rel="noopener">Dipole moment</a> · <a href="https://cccbdb.nist.gov/expgeom2x.asp?casno=7647010" target="_blank" rel="noopener">Bond length</a></span>
+    </footer>
+  </section>
+
+  <section class="lesson extra homework" id="h1" aria-labelledby="h1-title">
+    <header>
+      <div class="eyebrow">H1 <span>Optional homework · Frost circle</span></div>
+      <h2 id="h1-title">Six π electrons again. What changes in benzene?</h2>
+      <a class="jump" href="unit04_theory.html#frost">Theory · Frost circle →</a>
+    </header>
+    <div class="extra-body">
+      <p class="extra-intro">In <a href="#g2">G2</a>, seven carbon atoms shared six π electrons. Benzene, C₆H₆, also has six π electrons. Draw its regular hexagon with one vertex down and compare the two rings.</p>
+      <div class="transfer-grid">
+        <figure class="h1-board">
+          <div class="transfer-head">Benzene <span>C₆H₆ · 6 π electrons</span></div>
+          <svg role="img" viewBox="0 0 310 302" aria-label="Benzene Frost circle. Vertex zero at the bottom, numbered anticlockwise.">
+   <circle cx="155" cy="151" r="110" fill="white" stroke="#8da3bc" stroke-width="1.7"/>
+   <path d="M14 151H296" stroke="#7292ad" stroke-width="1.4" stroke-dasharray="6 4"/>
+   <text x="8" y="145" fill="#465e77" font-size="17">α</text>
+   <polygon points="155.0,261.0 250.263,206.0 250.263,96.0 155.0,41.0 59.737,96.0 59.737,206.0" stroke="#0d7266" stroke-width="2.5" fill="#e5f6ef" fill-opacity="0.5"/><path data-h1-band="0" d="M24 261.0H286" stroke="#b65620" stroke-width="1.6" stroke-dasharray="4 4" opacity="0"/><path data-h1-band="1" d="M24 206.0H286" stroke="#b65620" stroke-width="1.6" stroke-dasharray="4 4" opacity="0"/><path data-h1-band="2" d="M24 96.0H286" stroke="#b65620" stroke-width="1.6" stroke-dasharray="4 4" opacity="0"/><path data-h1-band="3" d="M24 41.0H286" stroke="#b65620" stroke-width="1.6" stroke-dasharray="4 4" opacity="0"/><g data-h1-vertex="0"><circle cx="155.0" cy="261.0" r="5.6" fill="#0b7063"/><text x="155.0" y="287.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">0</text></g><g data-h1-vertex="1"><circle cx="250.263" cy="206.0" r="5.6" fill="#0b7063"/><text x="267.583" y="222.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">1</text></g><g data-h1-vertex="2"><circle cx="250.263" cy="96.0" r="5.6" fill="#0b7063"/><text x="267.583" y="92.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">2</text></g><g data-h1-vertex="3"><circle cx="155.0" cy="41.0" r="5.6" fill="#0b7063"/><text x="155.0" y="27.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">3</text></g><g data-h1-vertex="2"><circle cx="59.737" cy="96.0" r="5.6" fill="#0b7063"/><text x="42.417" y="92.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">4</text></g><g data-h1-vertex="1"><circle cx="59.737" cy="206.0" r="5.6" fill="#0b7063"/><text x="42.417" y="222.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">5</text></g></svg>
+          <figcaption>Number the vertices anticlockwise from the bottom. Each vertex stands for one orbital.</figcaption>
+        </figure>
+        <div>
+          <h3>1 &ensp; Calculate the heights</h3>
+          <p>Work in degrees. Use the same energy scale as in G2. B = |β|, the radius is 2B and the centre represents α.</p>
+          <p class="transfer-math">h<sub>m</sub> = (E<sub>m</sub> − α) / B = 2 sin(60° m − 90°)</p>
+          <h3>2 &ensp; Fill the orbitals</h3>
+          <p>Draw one short line per orbital. Put lines at the same height side by side. Add all six electrons as arrows.</p>
+          <p>Enter one row per distinct energy, starting at the bottom. Count <strong>all</strong> electrons at that height. Match each row to the corresponding vertices of the hexagon.<span class="transfer-screen"> Select a row to highlight them.</span></p>
+          <p class="transfer-screen"><a href="unit04_theory.html#compare">Optional ring comparison in PhysSandbox →</a></p>
+        </div>
+      </div>
+      <div class="h1-table" role="group" aria-label="Benzene levels from lowest to highest">
+        <div class="h1-labels"><b>Level</b><b>Height in B</b><b>Orbitals</b><b>Electrons</b><b class="transfer-screen">Verify</b></div>
+        <form id="h1-row-0" data-row="0"><button type="button" class="h1-trace" aria-pressed="false" aria-label="Trace level 1">1 · Lowest</button><span class="h1-level-label">1 · Lowest</span><input aria-label="Level 1, signed height" autocomplete="off" maxlength="14" inputmode="text" id="h1-0-0" spellcheck="false"><input aria-label="Level 1, number of orbitals" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-0-1" spellcheck="false"><input aria-label="Level 1, number of electrons" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-0-2" spellcheck="false"><button type="submit">CHECK</button><output role="status"></output></form>
+  <form id="h1-row-1" data-row="1"><button type="button" class="h1-trace" aria-pressed="false" aria-label="Trace level 2">2</button><span class="h1-level-label">2</span><input aria-label="Level 2, signed height" autocomplete="off" maxlength="14" inputmode="text" id="h1-1-0" spellcheck="false"><input aria-label="Level 2, number of orbitals" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-1-1" spellcheck="false"><input aria-label="Level 2, number of electrons" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-1-2" spellcheck="false"><button type="submit">CHECK</button><output role="status"></output></form>
+  <form id="h1-row-2" data-row="2"><button type="button" class="h1-trace" aria-pressed="false" aria-label="Trace level 3">3</button><span class="h1-level-label">3</span><input aria-label="Level 3, signed height" autocomplete="off" maxlength="14" inputmode="text" id="h1-2-0" spellcheck="false"><input aria-label="Level 3, number of orbitals" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-2-1" spellcheck="false"><input aria-label="Level 3, number of electrons" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-2-2" spellcheck="false"><button type="submit">CHECK</button><output role="status"></output></form>
+  <form id="h1-row-3" data-row="3"><button type="button" class="h1-trace" aria-pressed="false" aria-label="Trace level 4">4 · Highest</button><span class="h1-level-label">4 · Highest</span><input aria-label="Level 4, signed height" autocomplete="off" maxlength="14" inputmode="text" id="h1-3-0" spellcheck="false"><input aria-label="Level 4, number of orbitals" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-3-1" spellcheck="false"><input aria-label="Level 4, number of electrons" autocomplete="off" maxlength="14" inputmode="numeric" id="h1-3-2" spellcheck="false"><button type="submit">CHECK</button><output role="status"></output></form>
+      </div>
+      <button class="extra-clear" id="h1-clear" type="button">Clear H1 entries</button>
+      <div class="transfer-note"><b>3 &ensp; Compare with tropylium.</b> How many orbitals are at the highest energy in each ring? How many orbitals and distinct energies are occupied? Use your filling and the structure of benzene to decide whether it is aromatic.</div>
+      <div class="transfer-lines"></div>
+      <p class="lock-note" data-lock-note="homework">Keep your sketch for discussion. <a href="#release-form">Enter the homework code ↑</a></p>
+      <details id="solution-h1" class="solution" data-release="homework" hidden>
+        <summary>Show complete solution · H1</summary>
+        <div>
+          <h3>One vertex at the top, two pairs in between</h3>
+          <figure class="transfer-solution">
+            <svg role="img" viewBox="0 0 490 302" aria-label="Benzene Frost circle. Vertex zero at the bottom, numbered anticlockwise. Orbital levels and electron filling.">
+   <circle cx="155" cy="151" r="110" fill="white" stroke="#8da3bc" stroke-width="1.7"/>
+   <path d="M14 151H476" stroke="#7292ad" stroke-width="1.4" stroke-dasharray="6 4"/>
+   <text x="8" y="145" fill="#465e77" font-size="17">α</text>
+   <polygon points="155.0,261.0 250.263,206.0 250.263,96.0 155.0,41.0 59.737,96.0 59.737,206.0" stroke="#0d7266" stroke-width="2.5" fill="#e5f6ef" fill-opacity="0.5"/><path d="M155.0 261.0H433" stroke="#819db7" stroke-width="1.25" stroke-dasharray="4 4"/><path d="M344,261.0 h42" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M359,258.0V238.0 M355,243.0L359,238.0L363,243.0" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M371,238.0V258.0 M367,253.0L371,258.0L375,253.0" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><text x="474" y="267.0" fill="#193853" text-anchor="end" font-size="18" font-weight="650">−2</text><path d="M250.263 206.0H433" stroke="#819db7" stroke-width="1.25" stroke-dasharray="4 4"/><path d="M314,206.0 h42" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M329,203.0V183.0 M325,188.0L329,183.0L333,188.0" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M341,183.0V203.0 M337,198.0L341,203.0L345,198.0" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M374,206.0 h42" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M389,203.0V183.0 M385,188.0L389,183.0L393,188.0" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M401,183.0V203.0 M397,198.0L401,203.0L405,198.0" stroke="#3542a5" stroke-width="2.4" stroke-linecap="round" fill="none"/><text x="474" y="212.0" fill="#193853" text-anchor="end" font-size="18" font-weight="650">−1</text><path d="M250.263 96.0H433" stroke="#819db7" stroke-width="1.25" stroke-dasharray="4 4"/><path d="M314,96.0 h42" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><path d="M374,96.0 h42" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><text x="474" y="102.0" fill="#193853" text-anchor="end" font-size="18" font-weight="650">+1</text><path d="M155.0 41.0H433" stroke="#819db7" stroke-width="1.25" stroke-dasharray="4 4"/><path d="M344,41.0 h42" stroke="#284461" stroke-width="2.6" stroke-linecap="round"/><text x="474" y="47.0" fill="#193853" text-anchor="end" font-size="18" font-weight="650">+2</text><g><circle cx="155.0" cy="261.0" r="5.6" fill="#0b7063"/><text x="155.0" y="287.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">0</text></g><g><circle cx="250.263" cy="206.0" r="5.6" fill="#0b7063"/><text x="267.583" y="222.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">1</text></g><g><circle cx="250.263" cy="96.0" r="5.6" fill="#0b7063"/><text x="267.583" y="92.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">2</text></g><g><circle cx="155.0" cy="41.0" r="5.6" fill="#0b7063"/><text x="155.0" y="27.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">3</text></g><g><circle cx="59.737" cy="96.0" r="5.6" fill="#0b7063"/><text x="42.417" y="92.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">4</text></g><g><circle cx="59.737" cy="206.0" r="5.6" fill="#0b7063"/><text x="42.417" y="222.0" fill="#1e3d59" font-size="17" font-weight="650" text-anchor="middle">5</text></g></svg>
+            <figcaption>Heights are measured from α in units of B. The two orbitals at −1 each contain an electron pair.</figcaption>
+          </figure>
+          <p>For m = 1, the angle is −30°, giving 2 sin(−30°) = −1. Its partner is m = 5. For m = 2 and 4 the height is +1. The bottom and top vertices each give a single orbital.</p>
+          <table class="h1-results"><thead><tr><th>m</th><th>Height</th><th>Orbitals</th><th>Electrons</th></tr></thead>
+            <tbody><tr><th>0</th><td>−2</td><td>1</td><td>2</td></tr><tr><th>1, 5</th><td>−1</td><td>2</td><td>4</td></tr><tr><th>2, 4</th><td>+1</td><td>2</td><td>0</td></tr><tr><th>3</th><td>+2</td><td>1</td><td>0</td></tr></tbody>
+          </table>
+          <p>The highest level is <strong>single in benzene</strong> and <strong>twofold degenerate in tropylium</strong>. Both rings have three doubly occupied orbitals at two energies. In both, the highest occupied level is a filled pair of orbitals.</p>
+          <p>Benzene is planar, cyclic and continuously conjugated. Its six π electrons form a closed shell and satisfy 4n + 2 with n = 1. It is <strong>aromatic</strong>.</p>
+        </div>
+      </details>
+    </div>
+    <footer>L23 · Slides 43–48 · Exercise 13 <a href="#g2">← G2 · Tropylium</a><a href="#h2">H2 · Choose one ↓</a></footer>
+  </section>
+
+  <section class="lesson extra homework" id="h2" aria-labelledby="h2-title">
+    <header>
+      <div class="eyebrow">H2 <span>Optional homework · Choose one</span></div>
+      <h2 id="h2-title">HF orbitals or SF₆ bond dipoles?</h2>
+      <a class="jump" href="unit04_theory.html#hf-sf6">Theory · Orbitals and dipoles ↗</a>
+    </header>
+    <div class="extra-body">
+      <p>Choose <strong>one</strong> of the two questions. Try it on paper first.</p>
+      <div id="h2-choices" class="h2-controls" role="group" aria-label="Choose a question" hidden>
+        <button type="button" aria-controls="h2-a" aria-pressed="true">A · HF</button>
+        <button type="button" aria-controls="h2-b" aria-pressed="false">B · SF₆</button>
+      </div>
+      <div id="h2-a" class="h2-option">
+        <div class="h2-layout">
+          <div>
+            <h3>A · Which electrons hold HF together?</h3>
+            <ol>
+              <li>Count the valence electrons in HF. Omit the F 1s core.</li>
+              <li>Fill the five molecular orbitals in the diagram. Write the electron configuration.</li>
+              <li>Which orbitals are bonding, non-bonding and antibonding in this model? Calculate the bond order <i>b</i>.</li>
+            </ol>
+            <p class="h2-guide">Take the H–F bond as the <i>z</i> axis. Use the simplified diagram from the quiz. The numbering starts with the lowest <em>valence</em> level.</p>
+            <div class="h2-writing">Configuration<br>Bonding / non-bonding / antibonding<br>Bond order</div>
+          </div>
+          <figure class="inset">
+            <svg id="h2-orbitals" viewBox="0 0 408 310" role="group" aria-label="HF valence MO diagram. From low to high energy, 1 sigma, 2 sigma, two equal-energy 1 pi orbitals and 3 sigma.">
+              <g fill="#4a6078" font-size="16" text-anchor="middle" font-weight="600">
+                <text x="70" y="23">H</text><text x="204" y="23">HF</text><text x="349" y="23">F</text>
+              </g>
+              <path d="M17 276V51m-5 8 5-9 5 9" fill="none" stroke="#43556e" stroke-width="2"/>
+              <text x="12" y="41" font-style="italic">E</text>
+              <path d="M95 92L174 69M95 92L174 220M325 160L234 69M325 160L234 220M346 160H268M326 280H234" fill="none" stroke="#7b90a6" stroke-dasharray="4 4" stroke-width="1.7"/>
+              <path d="M46 92H95M325 160H345M349 160H369M373 160H393M326 280H382" stroke="#344a65" stroke-width="3"/>
+              <g text-anchor="middle" fill="#162740" font-size="18">
+                <text x="70" y="84">1s</text><text x="358" y="152">2p</text><text x="354" y="272">2s</text>
+                <text x="204" y="89">3σ</text><text x="204" y="180">1π</text>
+                <text x="204" y="240">2σ</text><text x="204" y="300">1σ</text>
+              </g>
+              <g class="h2-slot" transform="translate(174 244)" data-orbital="1 sigma">
+                <rect width="60" height="36" rx="4"/><path d="M0 36H60"/><text x="30" y="28"></text>
+              </g>
+              <g class="h2-slot" transform="translate(174 184)" data-orbital="2 sigma">
+                <rect width="60" height="36" rx="4"/><path d="M0 36H60"/><text x="30" y="28"></text>
+              </g>
+              <g class="h2-slot" transform="translate(140 124)" data-orbital="1 pi, left">
+                <rect width="60" height="36" rx="4"/><path d="M0 36H60"/><text x="30" y="28"></text>
+              </g>
+              <g class="h2-slot" transform="translate(208 124)" data-orbital="1 pi, right">
+                <rect width="60" height="36" rx="4"/><path d="M0 36H60"/><text x="30" y="28"></text>
+              </g>
+              <g class="h2-slot" transform="translate(174 33)" data-orbital="3 sigma">
+                <rect width="60" height="36" rx="4"/><path d="M0 36H60"/><text x="30" y="28"></text>
+              </g>
+            </svg>
+            <figcaption>Valence orbitals only · Energy gaps are schematic.
+              <div id="h2-input" hidden>
+                Select a box to cycle through empty, ↑ and ↑↓.
+                <div class="h2-controls">
+                  <output id="h2-total" aria-live="polite">0 electrons</output>
+                  <button type="button" id="h2-check">Check filling</button>
+                  <button type="button" id="h2-clear">Clear</button>
+                </div>
+                <span id="h2-feedback" role="status"></span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="lock-note" data-lock-note="homework"><a href="#release-form">Enter the homework code ↑</a></p>
+        <details class="solution" id="solution-h2a" data-release="homework" hidden>
+          <summary>Show complete solution · H2A</summary>
+          <div>
+            <p>H contributes one electron and F contributes seven (2s² 2p⁵). The <strong>eight valence electrons</strong> give <b>(1σ)² (2σ)² (1π)⁴</b>. The two 1π orbitals each hold a pair.</p>
+            <p>In this model, H 1s overlaps with F 2p<sub>z</sub> along the bond. The resulting <b>2σ</b> orbital is bonding (↑↓) and <b>3σ</b> is antibonding (empty). The F 2s orbital lies much lower in energy, so we treat <b>1σ</b> as non-bonding. The two perpendicular F 2p orbitals have zero net overlap with H 1s and form the non-bonding <b>1π</b> pair.</p>
+            <p>Only two electrons contribute to bonding and none to antibonding. The six non-bonding electrons drop out of the count. <strong><i>b</i> = (2 − 0) / 2 = 1.</strong></p>
+          </div>
+        </details>
+      </div>
+      <div id="h2-b" class="h2-option">
+        <div class="h2-layout">
+          <div>
+            <h3>B · Can six polar bonds give a nonpolar molecule?</h3>
+            <ol>
+              <li>Draw a Lewis structure for SF₆. Count the bonding regions and lone pairs at sulfur.</li>
+              <li>Use VSEPR to sketch the molecule in three dimensions. Name its shape and mark the bond angles.</li>
+              <li>Draw a chemical dipole arrow towards the more electronegative atom on each S–F bond. What is the net dipole? Explain using your sketch.</li>
+            </ol>
+            <p class="h2-guide">Cover one F atom in your sketch. Which arrow would then have no partner?</p>
+            <div class="h2-writing">Shape and angles<br>Net dipole and explanation</div>
+          </div>
+          <div>
+            <div class="h2-paperbox">SF₆ · Sketch and bond dipoles</div>
+            <details id="h2-probe">
+              <summary>Compare your sketch with the model</summary>
+              <div>
+                <div class="h2-controls" role="group" aria-label="Highlight opposite bonds">
+                  <button type="button" data-pair="x" aria-pressed="true">Left / right</button>
+                  <button type="button" data-pair="y" aria-pressed="false">Front / back</button>
+                  <button type="button" data-pair="z" aria-pressed="false">Top / bottom</button>
+                  <button type="button" data-pair="all" aria-pressed="false">All</button>
+                </div>
+                <svg id="h2-molecule" viewBox="-181 -132 362 264" role="img" aria-label="Sulfur surrounded by six fluorine atoms. A solid wedge points towards you and a dashed bond points away.">
+                  <defs>
+                    <g id="h2-fluorine"><circle r="19" fill="#e1f4ef" stroke="#367768" stroke-width="1.7"/><text y="7" text-anchor="middle" fill="#115846" font-weight="700" font-size="20">F</text></g>
+                    <path id="h2-arrow" d="M30 0H82M36 -6V6M73 -6L82 0L73 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </defs>
+                  <path d="M-108 0H108M0 -108V108" stroke="#94a7ba" stroke-width="4"/>
+                  <path d="M0 0L-76 76" stroke="#94a7ba" stroke-width="10" stroke-dasharray="3 5"/>
+                  <path d="M0 0L68 -84L84 -68Z" fill="#94a7ba"/>
+                  <g id="h2-x" color="#4338ca"><use href="#h2-arrow"/><use href="#h2-arrow" transform="rotate(180)"/></g>
+                  <g id="h2-y" color="#a34710" transform="rotate(-45)"><use href="#h2-arrow"/><use href="#h2-arrow" transform="rotate(180)"/></g>
+                  <g id="h2-z" color="#086c61" transform="rotate(90)"><use href="#h2-arrow"/><use href="#h2-arrow" transform="rotate(180)"/></g>
+                  <use href="#h2-fluorine" x="-108"/><use href="#h2-fluorine" x="108"/>
+                  <use href="#h2-fluorine" y="-108"/><use href="#h2-fluorine" y="108"/>
+                  <use href="#h2-fluorine" x="-76" y="76"/><use href="#h2-fluorine" x="76" y="-76"/>
+                  <circle r="22" fill="#ffedbc" stroke="#95671f" stroke-width="1.7"/>
+                  <text y="7" text-anchor="middle" fill="#613e10" font-weight="700" font-size="21">S</text>
+                </svg>
+                <p class="h2-guide">The wedge points towards you and the dashed bond points away. The apparent angles on the page differ from the angles in space.</p>
+                <p id="h2-balance" role="status"></p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <p class="lock-note" data-lock-note="homework"><a href="#release-form">Enter the homework code ↑</a></p>
+        <details class="solution" id="solution-h2b" data-release="homework" hidden>
+          <summary>Show complete solution · H2B</summary>
+          <div>
+            <p>There are 6 + 6 × 7 = 48 valence electrons. Six S–F single bonds use 12. The remaining 36 form three lone pairs on each F. Sulfur has six bonding regions and no lone pair, so AX₆ gives an <strong>octahedron</strong> (O<sub>h</sub>). Four F atoms form a square around S, with one F above and one below. Neighbouring bonds make 90° angles and opposite bonds make 180° angles.</p>
+            <p>Every S–F bond is polar. The six arrows point from S towards F. For each arrow there is an equally long arrow pointing in exactly the opposite direction. All three pairs cancel, so <strong>μ = 0</strong>.</p>
+            <p><b>What can the shape tell us?</b> The historical sp³d² model on slide 24 labels this geometry. The geometry alone gives no evidence for substantial sulfur 3d participation. Ground-state sulfur is [Ne] 3s² 3p⁴.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <footer>L23 · Slides 24 and 38–41 <span>Q02 · 2nd Repetition Q2 · Exam Task 3B</span></footer>
+  </section>
+
   <section id="sources" class="references">
     <h2>Sources &amp; further exploration</h2>
     <p>Manfred Kerschbaumer · <i>L23, Covalent Particles</i>, <i>L24, Symmetry</i> and <i>Try-Test for the Final Exam, 26 June 2026</i>. Page numbers refer to the course PDFs. Orbital numbering follows the valence-only convention in L23.</p>
     <p><a href="unit04_theory.html#oxygen-view">View the O₂ orbitals in 3D</a> · <a href="unit04_theory.html#compare">Compare rings in PhysSandbox</a> · <a href="unit04_theory.html#symmetry">Point groups and dipoles</a> · <a href="#g1">Back to G1 ↑</a></p>
     <p><a href="unit04_theory.html#ligand-field">R1 · Crystal-field splitting and Cr³⁺</a> · <a href="#r1-model">Explore the five d orbitals in 3D</a></p>
+    <p><a href="unit04_theory.html#dipole-model">R2 · Two point charges</a> · <a href="unit04_theory.html#hf-sf6">H2 · Orbital overlap and dipole cancellation</a></p>
   </section>
   <dialog class="magnifier" aria-labelledby="zoom-title">
     <div class="board-title"><span id="zoom-title"></span><button type="button" autofocus>Close ×</button></div>

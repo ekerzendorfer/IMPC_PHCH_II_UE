@@ -126,7 +126,7 @@
   const picker = board.querySelector('.level-picker');
   const test = board.querySelector('.height-test');
   const feedback = board.querySelector('#height-feedback');
-  const inputs = [2,3].map(i => board.querySelector('#h' + i));
+  const inputs = [2,3].map(i => board.querySelector('#frost-h' + i));
   const checked = new Set();
   let stage = 0;
   let chosen = null;

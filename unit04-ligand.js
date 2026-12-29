@@ -544,8 +544,16 @@
       [0, 0, 0, 90],
       [1, 3, 0, 90],
       [2, 4, 32, 17],
-    ])
-      orbitals3d.render($('shot' + i), o, a, e, true, true, false, 640);
+    ]) {
+      // Some print engines skip putImageData when replaying vector drawing commands.
+      // Composite the pixels, axes and cage first, then print the complete bitmap.
+      const surface = document.createElement('canvas');
+      const target = $('shot' + i);
+      orbitals3d.render(surface, o, a, e, true, true, false, 640);
+      target.width = surface.width;
+      target.height = surface.height;
+      target.getContext('2d').drawImage(surface, 0, 0);
+    }
   }
   window.addEventListener('beforeprint', () => {
     if (!$('model').closest('[hidden]')) paper();

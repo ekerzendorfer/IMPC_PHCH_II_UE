@@ -1,4 +1,4 @@
-// Match the course's local, per-unit display controls for in-class solutions.
+// Match the course's local, per-unit display controls for in-class and homework solutions.
 (() => {
   'use strict';
   const form = document.getElementById('release-form');
@@ -53,6 +53,13 @@
       message.textContent = 'This code does not match Unit 04. Check the announcement and try again.';
       input.select();
       return;
+    }
+    // Retain a second code that may have been entered in another tab.
+    try {
+      const current = JSON.parse(localStorage.getItem(storageKey));
+      for (const key of groups) if (current?.[key] === true) released[key] = true;
+    } catch {
+      /* Continue with the current page. */
     }
     released[group] = true;
     input.value = '';
