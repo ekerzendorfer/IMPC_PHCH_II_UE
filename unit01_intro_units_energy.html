@@ -63,7 +63,122 @@
     .card code{overflow-wrap:anywhere}
     #formula-reference{scroll-margin-top:.75rem}
     @media print{.card,.table-wrap,.katex-display{overflow:visible} .step{break-inside:avoid}}
-  </style>
+    /* Unit 01 · compare quantities with the same physical meaning */
+    .unit-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem;margin:.5rem 0}
+    .unit-pair>div,.route span,.meter-plot{background:white;border:1px solid #cbd5e1;border-radius:.5rem;padding:.6rem .8rem}
+    .unit-pair b,.route b{display:block;color:var(--accent)}
+    .unit-pair>div{border-inline-start:4px solid var(--accent);line-height:1.75;font-size:.94rem}
+    .route{display:grid;grid-template-columns:minmax(0,1fr) 1.15rem minmax(0,1.35fr) 1.15rem minmax(0,1.35fr);gap:.3rem;align-items:center;margin:.55rem 0;font-size:.94rem}
+    .route span{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .route i{text-align:center;font-style:normal;color:var(--accent);font-weight:bold}
+    .route:not(.branch){grid-template-rows:auto}
+    .route .start{background:var(--accent);color:white;grid-row:1 / -1}
+    .route .start b{color:inherit}
+    .branch{grid-template-rows:auto auto}
+    .branch .ev{grid-column:3/6}
+    .branch i:first-of-type{transform:rotate(-30deg)}
+    .branch i:nth-of-type(2){transform:rotate(30deg)}
+    .path-choice{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
+    .path-choice button{font-size:.91rem;background:white;border:1px solid var(--accent);color:var(--accent)}
+    .path-choice button[aria-pressed=true]{background:var(--accent);color:white}
+    .meter-plot{margin:.4rem 0}
+    .meter-plot figcaption{font-size:.9rem}
+    .meter-plot svg{width:100%;display:block;max-width:45rem;margin:auto}
+    @media(max-width:680px){
+      .route{grid-template-columns:1.1rem minmax(0,1fr);grid-template-rows:auto;gap:.35rem}
+      .route .start{grid-column:1/-1;grid-row:auto}
+      .route .ev{grid-column:2}
+      .route i{transform:rotate(90deg)}
+      .branch i:first-of-type,.branch i:nth-of-type(2){transform:none;font-size:0}
+      .branch i:first-of-type::before,.branch i:nth-of-type(2)::before{font-size:.85rem;content:"A"}
+      .branch i:nth-of-type(2)::before{content:"B"}
+      .meter-plot{padding:.5rem .3rem}
+      .meter-plot svg g[font-size]{font-size:35px}
+      .route span{padding:.55rem .65rem}
+      .meter-plot svg{margin-bottom:.4rem}
+    }
+    @media(max-width:480px){.body{padding:.8rem} .step{padding:.65rem} .inputs label{min-width:0} .inputs input[type=text]{width:8rem}}
+  
+    /* Student worksheet. Print task text from the page, never the entered answers. */
+    .paper-only{display:none}
+    @page{
+      size:A4 portrait;margin:17mm 15mm 15mm;
+      @top-left{content:"IMC Krems    /    Physical Chemistry II    /    UE 01";font:600 9pt system-ui;color:#334155}
+      @top-right{content:"Name     ______________________________";font:9pt system-ui;color:#334155}
+      @bottom-right{content:"UE 01     /     " counter(page);font:600 9pt system-ui;color:#334155}
+    }
+    @media print{
+      :root,body{background:white;color:#101827;font:10pt/1.32 system-ui,sans-serif}
+      .wrap,main,.top,.body,.step,details>div,details>summary,.card>header{padding:0}
+      .top .meta,nav,main>.note,#release-form,.status-line,#release-status,.lock-note,.solution,
+      .guided,.resource,.feedback,.format,button,input,select,#practice-restart,#practice-done,
+      .screen-only,#reference-data,.pc2-calc-dock,.pc2-calc-reopen,[data-calculator-launch]{display:none!important}
+      .paper-only,#step-r1b[hidden],#step-r2a[hidden],#step-r2b[hidden]{display:block!important}
+      h1{font-size:16pt;margin:0 0 3mm}
+      p,ol{margin:0 0 1.6mm} ol{padding-left:6mm}
+      a{color:inherit;text-decoration:none}
+      .card,.step,details,.note{margin:0;padding:0;border:none;border-radius:0}
+      .card{margin-bottom:4mm;break-inside:avoid}
+      .card>header{display:flex;align-items:baseline;justify-content:space-between;flex-direction:row-reverse;
+        margin:0 0 2mm;border-bottom:1.2pt solid var(--accent);padding-bottom:1mm;color:var(--accent)}
+      .card>header h2{font-size:12pt;margin:0}
+      .card>header p{font-size:8pt;letter-spacing:.06em;font-weight:650}
+      .body>.note{border-left:2pt solid var(--accent);padding-left:2mm;margin:1.5mm 0}
+      #c1,#h1,#h2{break-before:page}
+      details>summary{display:block;color:#193158;font-size:10pt}
+      details>summary::marker{content:""}
+      .lookup,.lookup details{margin-top:2mm}
+      .lookup>div,.lookup details>div{padding-top:.8mm}
+      .lookup::details-content,.lookup details::details-content,
+      #formula-reference::details-content,.paper-question::details-content{content-visibility:visible}
+      #formula-reference{display:block!important;border-block:1px solid #94a3b8;padding:2mm 0;margin-bottom:4mm}
+      #formula-reference summary,#formula-reference caption,#formula-reference p:last-child,
+      #formula-reference tr>:last-child{display:none}
+      #formula-reference table{font-size:9pt;margin-bottom:1.5mm}
+      #formula-reference td,#formula-reference th{padding:.4mm 1mm}
+      #formula-reference p{font-size:9pt;margin-bottom:1mm}
+      #g1 .paper-question{display:block!important}
+      .paper-question>summary{display:none}
+      .paper-question .paper-prompt{margin-top:2mm}
+      .paper-lines{height:8mm;border-bottom:.6pt solid #94a3b8}
+      .Concept,.Practice{font:9.5pt/1.26 system-ui,sans-serif;margin-bottom:3mm}
+      .Concept p,.Concept ol,.Practice p{margin-bottom:1mm}
+      .Practice>header,.Concept>header{margin-bottom:1.5mm}
+      .paper-fill{display:flex;align-items:end;gap:3mm;font:600 9pt system-ui;height:8mm}
+      .paper-fill::after{content:"";flex:1;border-bottom:.6pt solid #94a3b8}
+      .paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7mm;margin-top:3mm}
+      .paper-grid b,.inputs label{font-size:9pt;font-weight:600}
+      .inputs{gap:5mm;align-items:baseline}
+      .inputs label{display:block;flex:1}
+      .inputs label span{white-space:nowrap;margin-left:2mm}
+      .inputs label span::before{display:inline-block;content:"";width:31mm;border-bottom:.7pt solid #64748b}
+      #step-c1 .prompt{display:none}
+      #step-c1{margin-top:1mm}
+      #step-c1 .inputs label span{display:block;margin:3mm 0 0}
+      #step-c1 .inputs label span::before{width:47mm}
+      .Practice .step{margin:1.5mm 0;position:relative}
+      .Practice .prompt{font-size:9pt;margin:0}
+      .Practice .step:not(#step-r2b) .inputs{position:absolute;right:0;top:0}
+      .Practice .step::after{content:"";display:block;height:8mm;border-bottom:.6pt solid #94a3b8}
+      #step-r2b #path-prompt{display:block!important}
+      #path-prompt>:not(#path-question){display:none!important}
+      #path-question{margin:1mm 0 0}
+      #step-r2b .inputs{margin-top:3mm;gap:3mm}
+      #step-r2b .inputs label:first-child{flex:0 0 78mm}
+      #step-r2b .inputs label span::before{width:28mm}
+      #h1 .body{display:flex;flex-direction:column}
+      #h1 .lookup{order:1;border-top:1pt dashed #64748b;padding-top:3mm;margin-top:6mm;font-size:9.5pt}
+      #check-formula{margin:4mm 0}
+      #check-formula .inputs label span::before{width:48mm}
+      #h2 .cw{margin-top:6mm}
+      #h2 .prompt{margin:0;font-weight:500;min-height:8mm}
+      #h2 .inputs::before{content:"□  Correct     □  Wrong";font-size:9.5pt;white-space:pre}
+      #h2 .inputs::after{content:"";flex:1;border-bottom:.6pt solid #94a3b8}
+      #h2 .cw::after{content:"";display:block;height:9mm;border-bottom:.6pt solid #94a3b8}
+      #h2 .lookup{margin-top:7mm}
+    }
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -88,7 +203,7 @@
 </nav>
 <section class="note" aria-label="How to use this worksheet">
   <p><strong>No lecture preparation required.</strong> Keep track of the units, choose a compatible constant and ask what each result refers to. Write your reasoning on paper first. The calculator evaluates numbers, but it does not track units.</p>
-  <p>Guided steps are always available. In R1 and R2, a correct check opens the next check. The lecturer releases the full in-class solutions and the optional solutions separately. You can start H1 or H2 at any time, in class or at home.</p>
+  <p>Guided steps are always available. Start the online checks with R1. Each correct step opens the next one in order (R1a → R1b → R2a → R2b). The lecturer releases the full in-class solutions and the optional solutions separately. You can start H1 or H2 at any time, in class or at home.</p>
   <noscript><p>The prompts and guided steps are still available. Online checks and solution release need JavaScript.</p></noscript>
 </section>
 <details class="note" id="formula-reference">
@@ -126,12 +241,19 @@
 $$n=\frac{(1.20\,\mathrm{bar})(2.50\,\mathrm L)}{(0.0831446\,\mathrm{L\,bar\,mol^{-1}\,K^{-1}})(298.15\,\mathrm K)}=\boxed{0.121\,\mathrm{mol}}.$$
 <p><strong>Calculator:</strong> Select the gas constant with L and bar in the constants menu, then enter <code>1.20*2.50/(R_Lbar*(25.0+273.15))</code>.</p>
 </div></details>
-<details class="guided"><summary>Step 3 · Verify in SI units</summary><div>
+<div class="paper-only"><div class="paper-grid"><div><b>A · L and bar    (mol)</b><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div></div><div><b>B · SI units    (mol)</b><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div></div></div></div>
+<details class="guided paper-question"><summary>Step 3 · Verify in SI units</summary><div><div class="screen-only">
 <p>Use $p=1.20\times10^5\,\mathrm{Pa}$, $V=2.50\times10^{-3}\,\mathrm{m^3}$ and $R=8.31446\,\mathrm{J\,mol^{-1}\,K^{-1}}$.</p>
 $$n=\frac{(1.20\times10^5\,\mathrm{Pa})(2.50\times10^{-3}\,\mathrm{m^3})}{(8.31446\,\mathrm{J\,mol^{-1}\,K^{-1}})(298.15\,\mathrm K)}=\boxed{0.121\,\mathrm{mol}}.$$
 <p>$1\,\mathrm{Pa\,m^3}=1\,\mathrm J$, whereas $1\,\mathrm{bar\,L}=100\,\mathrm J$. The two values of $R$ represent the same constant in different units.</p>
-<p><strong>Pause and explain.</strong> A student gets $0.00121\,\mathrm{mol}$. Which units did they mix?</p>
+<div class="screen-only unit-pair" role="group" aria-label="Two matched sets for the same gas at 298.15 K">
+<div><b>Litres and bar</b><i>p</i> = 1.20 bar &nbsp; · &nbsp; <i>V</i> = 2.50 L<br><i>R</i> = 0.0831446 L bar mol⁻¹ K⁻¹</div>
+<div><b>SI units</b><i>p</i> = 1.20 × 10⁵ Pa &nbsp; · &nbsp; <i>V</i> = 2.50 × 10⁻³ m³<br><i>R</i> = 8.31446 Pa m³ mol⁻¹ K⁻¹</div>
+</div>
+<p class="screen-only">In both calculations, <i>T</i> = 298.15 K and <i>n</i> = 0.121 mol. By what factor do the numerical values of <i>pV</i> and <i>R</i> each change?</p>
+</div><p class="paper-prompt"><strong>Pause and explain.</strong> A student gets $0.00121\,\mathrm{mol}$. Which units did they mix?</p>
 </div></details>
+<div class="paper-only"><div class="paper-lines"></div></div>
 <p class="resource"><strong>Optional help:</strong> <a href="https://openstax.org/books/chemistry-2e/pages/1-6-mathematical-treatment-of-measurement-results">OpenStax · Dimensional analysis</a> · <a href="calculator.html" target="_blank" rel="noopener">Calculator in a separate tab</a></p>
 </div></section>
 
@@ -141,13 +263,19 @@ $$n=\frac{(1.20\times10^5\,\mathrm{Pa})(2.50\times10^{-3}\,\mathrm{m^3})}{(8.314
 <p>Light has a wavelength of <strong>600.0 nm</strong>. Calculate the energy of <strong>one photon</strong> in joules and the energy of <strong>one mole of these photons</strong> in kilojoules per mole. Use $E_\gamma=hc/\lambda$ and the constants below.</p>
 <p>$h=6.626\,070\,15\times10^{-34}\,\mathrm{J\,s}$, $c=299\,792\,458\,\mathrm{m\,s^{-1}}$, $N_\mathrm A=6.022\,140\,76\times10^{23}\,\mathrm{mol^{-1}}$.</p>
 <p class="note"><strong>Before calculating.</strong> With $c$ in metres per second, what unit should we use for the wavelength? Does $hc/\lambda$ refer to one photon or a mole of photons?</p>
+<div class="paper-only"><div class="paper-grid"><div><b>One photon    (J)</b><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div></div><div><b>One mole of photons    (kJ mol⁻¹)</b><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div></div></div></div>
 <details class="guided"><summary>Step 1 · Calculate the energy of one photon</summary><div>
 $$\lambda=600.0\,\mathrm{nm}=6.000\times10^{-7}\,\mathrm m,\qquad E_\gamma=\frac{hc}{\lambda}=3.310743\ldots\times10^{-19}\,\mathrm J.$$
 <p>The units give $(\mathrm{J\,s})(\mathrm{m\,s^{-1}})/\mathrm m=\mathrm J$. The rounded result for one photon is $3.311\times10^{-19}\,\mathrm J$.</p>
 <p><strong>Calculator:</strong> Enter <code>h*c/(600e-9)</code>. Insert $h$ and $c$ from the constants menu. <strong>EE</strong> enters the <code>e</code> in <code>e-9</code>. Store the unrounded result in <strong>M1</strong>.</p>
 </div></details>
 <details class="guided"><summary>Step 2 · Scale up to a mole</summary><div>
-<p>Multiply by $N_\mathrm A$ to get joules per mole, then convert to kilojoules per mole.</p>
+<div class="route screen-only" role="group" aria-label="From a single photon to molar energy">
+<span class="start"><b>M1 · One photon</b>Energy in J</span>
+<i aria-hidden="true">→</i><span><b>× N<sub>A</sub></b>J per mole of photons</span>
+<i aria-hidden="true">→</i><span><b>÷ 1000</b>kJ per mole of photons</span>
+</div>
+<p>Multiplication by $N_\mathrm A$ gives the energy per mole of photons. Which step changes only the energy unit?</p>
 $$E_{\mathrm{mol}}=N_\mathrm A E_\gamma=1.993776\ldots\times10^5\,\mathrm{J\,mol^{-1}}=\boxed{199.4\,\mathrm{kJ\,mol^{-1}}}.$$
 <p><strong>Calculator:</strong> Clear the expression, recall M1 and append <code>*N_A/1000</code>. Keep the unit and the molar basis in your written answer.</p>
 </div></details>
@@ -164,7 +292,20 @@ $$E_{\mathrm{mol}}=N_\mathrm A E_\gamma=1.993776\ldots\times10^5\,\mathrm{J\,mol
 <li>Roughly how many times longer is the wavelength than the bond length: <strong>4, 40, 4,000 or 1,000,000 times</strong>?</li>
 </ol>
 <p>Use $1\,\mathrm{fm}=10^{-15}\,\mathrm m$, $1\,\mathrm{pm}=10^{-12}\,\mathrm m$ and $1\,\mathrm{nm}=10^{-9}\,\mathrm m$.</p>
+<div class="paper-only"><div class="paper-fill">Shortest to longest</div></div>
 <form id="step-c1" class="step" data-step="c1"><p class="prompt">Check the three lengths in metres.</p><div class="inputs"><label for="answer-nuclear">Nuclear radius<span><input id="answer-nuclear" type="text" autocomplete="off" spellcheck="false" aria-describedby="format-c1"> m</span></label><label for="answer-bond">Bond length<span><input id="answer-bond" type="text" autocomplete="off" spellcheck="false" aria-describedby="format-c1"> m</span></label><label for="answer-light">Light wavelength<span><input id="answer-light" type="text" autocomplete="off" spellcheck="false" aria-describedby="format-c1"> m</span></label><button type="submit" class="check">Check</button></div><p id="format-c1" class="format">Enter numbers only. Scientific notation: <code>2.5e-12</code> or <code>2,5e-12</code>.</p><p class="feedback" role="status"></p></form>
+<details class="lookup screen-only" id="length-scale"><summary>After ranking on paper · Compare the three lengths</summary><div>
+<figure class="meter-plot">
+<svg viewBox="-21 -5 670 135" role="img" aria-label="Logarithmic length scale in metres. From left to right, the radius is between ten to the minus fifteen and ten to the minus fourteen, the bond between ten to the minus ten and ten to the minus nine, and the wavelength between ten to the minus seven and ten to the minus six.">
+<g font-size="24" fill="#1e293b" text-anchor="middle">
+<path d="M26 73H602" stroke="#334155" stroke-width="2"/>
+<path d="M26 67v12" stroke="#64748b" stroke-width="1.5"/><text x="26" y="116">10⁻¹⁵</text><path d="M90 67v12" stroke="#64748b" stroke-width="1.5"/><path d="M154 67v12" stroke="#64748b" stroke-width="1.5"/><path d="M218 67v12" stroke="#64748b" stroke-width="1.5"/><text x="218" y="116">10⁻¹²</text><path d="M282 67v12" stroke="#64748b" stroke-width="1.5"/><path d="M346 67v12" stroke="#64748b" stroke-width="1.5"/><path d="M410 67v12" stroke="#64748b" stroke-width="1.5"/><text x="410" y="116">10⁻⁹</text><path d="M474 67v12" stroke="#64748b" stroke-width="1.5"/><path d="M538 67v12" stroke="#64748b" stroke-width="1.5"/><path d="M602 67v12" stroke="#64748b" stroke-width="1.5"/><text x="602" y="116">10⁻⁶</text><g transform="translate(70.734 0)"><text text-anchor="start" y="28" font-weight="650">5 fm</text><path d="M0 39V71" stroke="#92400e" stroke-width="2"/><circle cy="73" r="6" fill="#92400e"/></g><g transform="translate(357.270 0)"><text text-anchor="middle" y="28" font-weight="650">150 pm</text><path d="M0 39V71" stroke="#92400e" stroke-width="2"/><circle cy="73" r="6" fill="#92400e"/></g><g transform="translate(585.383 0)"><text text-anchor="end" y="28" font-weight="650">550 nm</text><path d="M0 39V71" stroke="#92400e" stroke-width="2"/><circle cy="73" r="6" fill="#92400e"/></g>
+</g></svg>
+<figcaption><strong>Length in metres.</strong> Each tick to the right multiplies the length by ten.</figcaption>
+</figure>
+<p>How many factors of ten fit between the bond length and the wavelength? Between which two powers of ten does their ratio lie?</p>
+</div></details>
+<div class="paper-only"><div class="paper-fill">Wavelength / bond length</div></div>
 <p class="resource"><a href="https://www.bipm.org/en/measurement-units/si-prefixes">Optional help · BIPM SI prefixes</a></p>
 <p class="lock-note" data-lock-note="inclass">The discussion solution is released after in-class practice.</p>
 <details class="solution" data-release="inclass" hidden><summary>Show discussion solution · C1</summary><div>
@@ -175,7 +316,8 @@ $$E_{\mathrm{mol}}=N_\mathrm A E_\gamma=1.993776\ldots\times10^5\,\mathrm{J\,mol
 <section id="c2" class="card Concept">
 <header><p>Concept · reserve</p><h2>C2 · Can the units tell us what $h\nu$ is?</h2></header>
 <div class="body">
-<p>The unit of Planck's constant $h$ is J·s. The unit of frequency $\nu$ is Hz, or s⁻¹. Determine the unit of $h\nu$ and say what kind of quantity it represents.</p>
+<p>The unit of Planck's constant $h$ is J·s. The unit of frequency $\nu$ is Hz, or s⁻¹. Determine the unit of $h\nu$ and say what kind of quantity it represents. Can the unit alone tell you how many photons are involved?</p>
+<div class="paper-only"><div class="paper-lines"></div></div>
 <p class="lock-note" data-lock-note="inclass">The discussion solution is released after in-class practice.</p>
 <details class="solution" data-release="inclass" hidden><summary>Show discussion solution · C2</summary><div>
 <p>$(\mathrm{J\,s})(\mathrm{s^{-1}})=\mathrm J$. The product is an energy. The units alone do not tell us that it refers to one photon; that comes from the physical relation $E_\gamma=h\nu$.</p>
@@ -209,13 +351,31 @@ $$V=\frac{nRT}{p}=\frac{(0.0500626\ldots\,\mathrm{mol})(8.31446\,\mathrm{L\,kPa\
 <p>Light has a wavelength of <strong>$4.70\times10^2\,\mathrm{nm}$</strong>. Calculate the energy of one photon in <strong>J</strong> and <strong>eV</strong>, then calculate the energy of one mole of these photons in <strong>kJ·mol⁻¹</strong>.</p>
 <p>Keep the unrounded result from the calculation in joules for both conversions. Use the constants from G2 and $1\,\mathrm{eV}=1.602\,176\,634\times10^{-19}\,\mathrm J$.</p>
 <p id="r2-start-note" class="lock-note" hidden>You can start on paper now. Complete the R1 checks to use the R2 check fields.</p>
-<form id="step-r2a" class="step" data-step="r2a" hidden><p class="prompt">Step A · Calculate the photon energy in joules.</p><div class="inputs"><label for="answer-photon-j">Energy of one photon<span><input id="answer-photon-j" type="text" autocomplete="off" spellcheck="false" aria-describedby="format-r2a"> J</span></label><button type="submit" class="check">Check</button></div><p id="format-r2a" class="format">Enter numbers only. Scientific notation: <code>2.5e-12</code> or <code>2,5e-12</code>.</p><p class="feedback" role="status"></p></form>
-<form id="step-r2b" class="step" data-step="r2b" hidden><p class="prompt">Step B · Convert the unrounded value to eV and to kJ per mole.</p><div class="inputs"><label for="answer-photon-ev">Energy of one photon<span><input id="answer-photon-ev" type="text" autocomplete="off" spellcheck="false"> eV</span></label><label for="answer-photon-molar">Energy per mole of photons<span><input id="answer-photon-molar" type="text" autocomplete="off" spellcheck="false"> kJ·mol⁻¹</span></label><button type="submit" class="check">Check</button></div><p class="feedback" role="status"></p></form>
+<form id="step-r2a" class="step" data-step="r2a" hidden><p class="prompt">Step A · Calculate the photon energy in joules.</p><div class="inputs"><label for="answer-photon-j">Energy of one photon<span><input id="answer-photon-j" type="text" autocomplete="off" spellcheck="false" aria-describedby="format-r2a"> J</span></label><button type="submit" class="check">Check</button></div><p id="format-r2a" class="format">Enter the full value in joules, including the exponent (for example, <code>3.00e-19</code> or <code>3,00e-19</code>).</p><p class="feedback" role="status"></p></form>
+<form id="step-r2b" class="step" data-step="r2b" hidden><p class="prompt">Step B · Convert the unrounded value to eV and to kJ per mole.</p>
+<div class="screen-only" id="path-prompt">
+<p id="path-question">Which operation takes you from one photon to a mole of photons?</p>
+<div class="path-choice" role="group" aria-labelledby="path-question">
+<button type="button" data-route="ev" aria-pressed="false">÷ (1.602… × 10⁻¹⁹ J/eV)</button>
+<button type="button" data-route="mol" aria-pressed="false">× N<sub>A</sub></button>
+<button type="button" data-route="kilo" aria-pressed="false">÷ 1000</button>
+</div>
+<p class="feedback" role="status" id="path-feedback"></p>
+<div class="route branch" id="branches" role="group" aria-label="Two routes from the same unrounded energy" hidden>
+<span class="start"><b>One photon</b>Unrounded energy in J</span>
+<i aria-hidden="true">→</i><span class="ev"><b>÷ (1.602176634 × 10⁻¹⁹ J/eV)</b>Same photon, energy in eV</span>
+<i aria-hidden="true">→</i><span><b>× N<sub>A</sub></b>J per mole of photons</span>
+<i aria-hidden="true">→</i><span><b>÷ 1000</b>kJ per mole of photons</span>
+</div></div><div class="inputs"><label for="answer-photon-ev">Energy of one photon<span><input id="answer-photon-ev" type="text" autocomplete="off" spellcheck="false"> eV</span></label><label for="answer-photon-molar">Energy per mole of photons<span><input id="answer-photon-molar" type="text" autocomplete="off" spellcheck="false"> kJ·mol⁻¹</span></label><button type="submit" class="check">Check</button></div><p class="feedback" role="status"></p></form>
 <details class="lookup"><summary>Optional extension · Wavenumber</summary><div>
-<p>Calculate the wavenumber in cm⁻¹. Express $\lambda$ in centimetres before taking its reciprocal. This is not part of the required checks.</p>
+<p>Calculate the wavenumber in cm⁻¹. Express $\lambda$ in centimetres before taking its reciprocal.<span class="screen-only"> This is not part of the required checks.</span></p>
 </div></details>
-<p class="resource"><strong>After calculating:</strong> open the <a href="index.html#converter-modal" target="_blank" rel="noopener">Photon &amp; Molar Energy Converter</a> and enter <code>470</code> in its nm field. If testing the joule field instead, note that the converter expects the coefficient in units of $10^{-19}\,\mathrm J$ rather than the full number in joules.</p>
+<div class="resource screen-only" id="converter-help">
+<p><strong>After calculating on paper</strong> · Compare your results in the <a href="index.html#converter-modal" target="_blank" rel="noopener">Photon &amp; Molar Energy Converter ↗</a>. Enter <code>470</code> in the nm field. The converter uses rounded constants.</p>
+<p><strong>Watch the exponent.</strong> CHECK expects the full value in J. The converter already includes ×10⁻¹⁹ J, so enter only the coefficient. <span id="converter-example" hidden>For the rounded R2 result, use <code>4.23e-19</code> here and <code>4.23</code> in the converter.</span></p>
+</div>
 <p id="practice-done" class="note" hidden>Practice checks complete. Compare the units and what each energy refers to, or try H1 or H2.</p>
+<div class="paper-only"><div class="paper-lines"></div></div>
 <p class="lock-note" data-lock-note="inclass">The full solution is released after in-class practice.</p>
 <details class="solution" data-release="inclass" hidden><summary>Show complete solution · R2</summary><div>
 <p>Convert $\lambda$ to $4.70\times10^{-7}\,\mathrm m$ and calculate $E_\gamma=hc/\lambda=4.2264805\ldots\times10^{-19}\,\mathrm J$. The rounded value is $4.23\times10^{-19}\,\mathrm J$ per photon. Use the unrounded value in both conversions below.</p>
@@ -241,13 +401,15 @@ $$V=\frac{nRT}{p}=\frac{(0.0500626\ldots\,\mathrm{mol})(8.31446\,\mathrm{L\,kPa\
 </ol>
 <p>Use $M(\mathrm C)=12.011$, $M(\mathrm H)=1.008$ and $M(\mathrm O)=15.999$, in g·mol⁻¹.</p>
 <p class="resource"><a href="https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas">Optional help · OpenStax empirical and molecular formulas</a></p>
-<details class="lookup"><summary>Optional structure clues · open after finding the formula</summary><div>
+<details class="lookup"><summary>Optional structure clues · use after finding the formula</summary><div>
 <p>One candidate is the sugar whose residue occurs in DNA. Compare your formula with that of D-ribose, $\mathrm{C_5H_{10}O_5}$. How many oxygen atoms are missing?</p>
 <details><summary>Second clue · locate the missing oxygen</summary><div>
 <p>In the Fischer projection of open-chain D-ribose, start at the aldehyde carbon (C1). The hydroxyl groups at C2, C3 and C4 point right. At C2, replace its –OH by H and keep the arrangement at C3 and C4. Sketch the result. The clues, not the combustion data, specify this structure.</p>
 </div></details>
 </div></details>
+<div class="paper-only"><strong>Mass balance and mole ratio</strong><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div></div>
 <form id="check-formula" class="step"><div class="inputs"><label for="answer-empirical">Empirical formula<span><input id="answer-empirical" type="text" autocomplete="off" spellcheck="false"></span></label><label for="answer-molecular">Molecular formula<span><input id="answer-molecular" type="text" autocomplete="off" spellcheck="false"></span></label><button type="submit">Check formulas</button></div><p class="feedback" role="status"></p></form>
+<div class="paper-only"><strong>Oxygen balance, possible structure and limits of the evidence</strong><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div></div>
 <p class="lock-note" data-lock-note="homework">The optional solution is released separately.</p>
 <details class="solution" data-release="homework" hidden><summary>Show complete solution · H1</summary><div>
 <p>One mole of CO₂ contains one mole of C atoms and one mole of H₂O contains two moles of H atoms. Thus $n(\mathrm C)=0.2200/44.009\approx0.004999\,\mathrm{mol}$ and $n(\mathrm H)=2(0.09005/18.015)\approx0.009997\,\mathrm{mol}$.</p>
@@ -261,7 +423,7 @@ $$V=\frac{nRT}{p}=\frac{(0.0500626\ldots\,\mathrm{mol})(8.31446\,\mathrm{L\,kPa\
 <section id="h2" class="card Homework">
 <header><p>Optional challenge</p><h2>H2 · Spot the mistake and fix it</h2></header>
 <div class="body">
-<p>Decide whether each statement is <strong>correct or wrong</strong>. Correct every wrong statement and justify your answer in one sentence. The checks are for practice only.</p>
+<p>Decide whether each statement is <strong>correct or wrong</strong>. Correct every wrong statement and justify your answer in one sentence.<span class="screen-only"> The checks are for practice only.</span></p>
 <form class="step cw" data-cw="1"><p class="prompt" id="statement-1">1. The calculator entry <code>5.0e-7</code> means $5.0\times10^{-7}$.</p><div class="inputs"><select id="cw-1" aria-labelledby="statement-1"><option value="">Choose…</option><option value="C">Correct</option><option value="W">Wrong</option></select><button type="submit" aria-label="Check statement 1">Check</button></div><p class="feedback" role="status"></p></form>
 <form class="step cw" data-cw="2"><p class="prompt" id="statement-2">2. Since $1\,\mathrm{cm}=10^{-2}\,\mathrm m$, it follows that $1\,\mathrm{cm^3}=10^{-2}\,\mathrm{m^3}$.</p><div class="inputs"><select id="cw-2" aria-labelledby="statement-2"><option value="">Choose…</option><option value="C">Correct</option><option value="W">Wrong</option></select><button type="submit" aria-label="Check statement 2">Check</button></div><p class="feedback" role="status"></p></form>
 <form class="step cw" data-cw="3"><p class="prompt" id="statement-3">3. A wavelength of $5.00\times10^2\,\mathrm{nm}$ corresponds to a wavenumber of $2.00\times10^4\,\mathrm{cm^{-1}}$.</p><div class="inputs"><select id="cw-3" aria-labelledby="statement-3"><option value="">Choose…</option><option value="C">Correct</option><option value="W">Wrong</option></select><button type="submit" aria-label="Check statement 3">Check</button></div><p class="feedback" role="status"></p></form>
@@ -271,6 +433,7 @@ $$V=\frac{nRT}{p}=\frac{(0.0500626\ldots\,\mathrm{mol})(8.31446\,\mathrm{L\,kPa\
 <details class="lookup"><summary>Extra challenge for early finishers</summary><div>
 <p>A student reports <strong>2.50 eV per photon</strong> and <strong>120 kJ mol⁻¹</strong> for the same light. Can both values be correct? Show a short calculation without finding the wavelength.</p>
 </div></details>
+<div class="paper-only"><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines"></div></div>
 <p class="lock-note" data-lock-note="homework">Explanations are released with the optional-solutions code.</p>
 <details class="solution" data-release="homework" hidden><summary>Show explanations and extra challenge solution · H2</summary><div>
 <ol>
@@ -367,10 +530,34 @@ window.addEventListener('DOMContentLoaded', () => {
     return nums.every((n, i) => Math.abs(n / checks[id].values[i] - 1) <= 0.01) ? 'pass' : 'retry';
   }
   function feedback(form, kind, message) {
-    const out = form.querySelector('.feedback');
+    const out = form.querySelector(':scope > .feedback');
     out.dataset.kind = kind;
     out.textContent = message;
     return out;
+  }
+  // This prediction is optional and never controls the four practice checks.
+  const pathHints = {
+    ev: 'A joule and an electronvolt both measure energy. How many photons do you still have?',
+    kilo: 'Dividing by 1000 changes joules to kilojoules. Which factor counts the photons in a mole?',
+    mol: 'Exactly. Start both routes from the same unrounded energy. Which route keeps just one photon?'
+  };
+  function showPath(choice) {
+    get('path-prompt').querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.route === choice));
+    });
+    get('branches').hidden = choice !== 'mol';
+    feedback(get('path-prompt'), choice ? (choice === 'mol' ? 'pass' : 'retry') : '', pathHints[choice] || '');
+  }
+  get('path-prompt').querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => showPath(button.dataset.route));
+  });
+  function retryHint(id, raw) {
+    const value = parse(raw[0]);
+    if (id === 'r1b' && Math.abs(value / (nAr * 8.31446261815324 * 20 / 98) - 1) <= 0.01)
+      return 'Did you use 20.0 as the temperature? Which absolute temperature belongs in the gas law?';
+    if (id === 'r2a' && Math.abs(value / (ePhoton * 1e19) - 1) <= 0.01)
+      return 'This looks like the coefficient alone. CHECK needs the full energy in J, including the exponent.';
+    return 'Not correct yet. Recheck the units and the setup.';
   }
   const progress = Object.create(null);
   const previous = read(progressKey);
@@ -391,10 +578,12 @@ window.addEventListener('DOMContentLoaded', () => {
         if (answers) input.value = answers[i];
       });
       form.querySelector('.check').disabled = Boolean(answers);
-      if (answers) feedback(form, 'pass', 'Correct.');
+      if (answers) feedback(form, 'pass', id === 'r1a' ? 'Correct. Keep the unrounded amount of argon for Step B.' : 'Correct.');
       enabled = enabled && Boolean(answers);
     }
     get('r2-start-note').hidden = Boolean(progress.r1b);
+    get('converter-example').hidden = !progress.r2a;
+    if (progress.r2b) showPath('mol');
     get('practice-done').hidden = !progress.r2b;
   }
   get('practice-restart').hidden = false;
@@ -407,12 +596,13 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     write(progressKey, progress);
     get('practice-restart').open = false;
+    showPath(null);
     updateProgress();
     get('practice-restart-status').textContent = 'R1/R2 restarted. Begin with the amount of argon in R1.';
     get('answer-argon-amount').focus();
   });
   document.querySelectorAll('[data-step]').forEach(form => {
-    form.querySelector('.feedback').tabIndex = -1;
+    form.querySelector(':scope > .feedback').tabIndex = -1;
     form.addEventListener('submit', event => {
       event.preventDefault();
       const id = form.dataset.step;
@@ -422,12 +612,12 @@ window.addEventListener('DOMContentLoaded', () => {
       const result = checkNumbers(id, raw);
       if (index >= 0) get('practice-restart-status').textContent = '';
       if (result === 'format') feedback(form, 'retry', notation);
-      else if (result === 'retry') feedback(form, 'retry', 'Not correct yet. Recheck the units and the setup.');
+      else if (result === 'retry') feedback(form, 'retry', retryHint(id, raw));
       else if (index >= 0) {
         progress[id] = raw;
         write(progressKey, progress);
         updateProgress();
-        form.querySelector('.feedback').focus();
+        form.querySelector(':scope > .feedback').focus();
       } else feedback(form, 'pass', 'All three lengths in metres are correct. Check your estimate of their ratio on paper.');
     });
   });
@@ -454,6 +644,17 @@ window.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => { get(link.hash.slice(1)).open = true; });
   });
   if (location.hash === '#formula-reference') get('formula-reference').open = true;
+  // Older browsers can omit the content of closed details on paper.
+  const openedForPrint = new Set();
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('#formula-reference, .paper-question, #r2 details.lookup, #h1 details:not(.solution), #h2 details.lookup').forEach(item => {
+      if (!item.open) { openedForPrint.add(item); item.open = true; }
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    openedForPrint.forEach(item => { item.open = false; });
+    openedForPrint.clear();
+  });
   updateReleases();
   updateProgress();
   if (window.renderMathInElement) {
